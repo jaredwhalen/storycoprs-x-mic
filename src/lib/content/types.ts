@@ -1,6 +1,7 @@
 /** Shapes expected from ArchieML (Google Doc → parse). Loose on purpose for scaffold. */
 
 export type Quote = {
+	id?: string;
 	text?: string;
 	attribution?: string;
 	side?: 'left' | 'right' | 'center' | string;
@@ -8,6 +9,7 @@ export type Quote = {
 };
 
 export type Bar = {
+	id?: string;
 	label?: string;
 	value?: number | string;
 	unit?: string;
@@ -26,6 +28,7 @@ export type Card = {
 };
 
 export type Column = {
+	id?: string;
 	title?: string;
 	body?: string;
 };

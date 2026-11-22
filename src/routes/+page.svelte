@@ -136,7 +136,7 @@
 						/>
 						{#if (section.quotes ?? []).length}
 							<div class="quotes quotes--compact" style:opacity={Math.min(1, Math.max(0, (progress - 0.35) / 0.35))}>
-								{#each section.quotes ?? [] as quote, i (quote.text ?? i)}
+								{#each section.quotes ?? [] as quote, i (quote.id ?? i)}
 									<QuoteBubble
 										text={quote.text}
 										attribution={quote.attribution}
@@ -172,7 +172,7 @@
 							<p class="placeholder-copy on-media-copy">{section.body}</p>
 						{/if}
 						<div class="quotes" style:opacity={0.45 + progress * 0.55}>
-							{#each section.quotes ?? [] as quote, i (quote.text ?? i)}
+							{#each section.quotes ?? [] as quote, i (quote.id ?? i)}
 								<QuoteBubble
 									text={quote.text}
 									attribution={quote.attribution}
@@ -232,7 +232,7 @@
 						<p class="placeholder-copy reveal-child">{section.body}</p>
 					{/if}
 					<div class="quotes">
-						{#each section.quotes ?? [] as quote, i (quote.text ?? i)}
+						{#each section.quotes ?? [] as quote, i (quote.id ?? i)}
 							<QuoteBubble
 								text={quote.text}
 								attribution={quote.attribution}
@@ -246,7 +246,7 @@
 						<p class="placeholder-copy reveal-child">{section.body}</p>
 					{/if}
 					<ul class="columns">
-						{#each section.columns ?? [] as col, i (col.title ?? i)}
+						{#each section.columns ?? [] as col, i (col.id ?? i)}
 							<li>
 								<h3>{col.title ?? '[Placeholder: method]'}</h3>
 								<p class="placeholder-copy">{col.body ?? '[Placeholder: method description]'}</p>

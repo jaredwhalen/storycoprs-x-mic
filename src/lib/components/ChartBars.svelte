@@ -54,7 +54,7 @@
 		<h3 class="chart__title">{title}</h3>
 	{/if}
 	<ul class="chart__list">
-		{#each bars as bar, i (bar.label ?? i)}
+		{#each bars as bar, i (bar.id ?? i)}
 			<li
 				class={['chart__row', { 'chart__row--highlight': Boolean(bar.highlight) }]}
 				style:opacity={barOpacity(i)}

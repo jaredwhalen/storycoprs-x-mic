@@ -76,10 +76,12 @@ headline: [Placeholder: focus groups / Uncertain + Obstructed headline]
 body: [Placeholder: section body]
 background: true
 [.quotes]
+id: focus-uncertain
 text: [Placeholder: Uncertain focus-group quote]
 attribution: [Placeholder: attribution]
 side: left
 featured: false
+id: focus-obstructed
 text: [Placeholder: Obstructed focus-group quote]
 attribution: [Placeholder: attribution]
 side: right
@@ -115,12 +117,16 @@ role: columns
 headline: [Placeholder: methods headline]
 body: [Placeholder: methods intro]
 [.columns]
+id: method-survey
 title: Quantitative survey
 body: [Placeholder: method description]
+id: method-focus
 title: Focus groups
 body: [Placeholder: method description]
+id: method-ads
 title: Advertising tests
 body: [Placeholder: method description]
+id: method-panel
 title: Americans in Conversation panel
 body: [Placeholder: method description]
 []
@@ -158,21 +164,26 @@ headline: I can make a positive difference…
 body: [Placeholder: chart context copy]
 chart_title: [Placeholder: chart title]
 [.bars]
+id: pos-control
 label: Control
 value: 55
 tone: control
+id: pos-jelks
 label: Jelks & Drew
 value: 63
 tone: olive
+id: pos-walls
 label: Walls
 value: 60
 tone: olive
+id: pos-griffin
 label: Griffin
 value: 68
 tone: olive
 highlight: true
 []
 [.quotes]
+id: pos-quote
 text: [Placeholder: quote tied to positive-difference finding]
 attribution: [Placeholder: attribution]
 side: left
@@ -187,21 +198,26 @@ headline: Community involvement feels accessible…
 body: [Placeholder: chart context copy]
 chart_title: [Placeholder: chart title]
 [.bars]
+id: access-control
 label: Control
 value: 54
 tone: control
+id: access-jelks
 label: Jelks & Drew
 value: 58
 tone: olive
+id: access-walls
 label: Walls
 value: 58
 tone: olive
+id: access-griffin
 label: Griffin
 value: 61
 tone: olive
 highlight: true
 []
 [.quotes]
+id: access-quote
 text: [Placeholder: quote tied to accessibility finding]
 attribution: [Placeholder: attribution]
 side: right
@@ -216,20 +232,25 @@ headline: [Placeholder: comfort volunteering across differences]
 body: [Placeholder: “Very comfortable” chart context]
 chart_title: Very comfortable
 [.bars]
+id: comfort-control
 label: Control
 value: 22
 tone: control
+id: comfort-jelks
 label: Jelks & Drew
 value: 26
 tone: olive
+id: comfort-walls
 label: Walls
 value: 29
 tone: olive
+id: comfort-griffin
 label: Griffin
 value: 29
 tone: olive
 []
 [.quotes]
+id: comfort-quote
 text: [Placeholder: quote tied to comfort finding]
 attribution: [Placeholder: attribution]
 side: left
@@ -244,14 +265,17 @@ headline: [Placeholder: Audrey quote feature eyebrow]
 body: [Placeholder: framing copy]
 background: true
 [.quotes]
+id: audrey-featured
 text: [Placeholder: Audrey featured quote]
 attribution: Audrey
 side: center
 featured: true
+id: audrey-support-1
 text: [Placeholder: supporting quote]
 attribution: [Placeholder: attribution]
 side: left
 featured: false
+id: audrey-support-2
 text: [Placeholder: supporting quote]
 attribution: [Placeholder: attribution]
 side: right
@@ -265,10 +289,12 @@ role: quote_feature
 headline: [Placeholder: two large bubbles headline]
 body: [Placeholder: framing copy]
 [.quotes]
+id: large-quote-1
 text: [Placeholder: large quote one]
 attribution: [Placeholder: attribution]
 side: left
 featured: true
+id: large-quote-2
 text: [Placeholder: large quote two]
 attribution: [Placeholder: attribution]
 side: right
@@ -283,6 +309,7 @@ headline: [Placeholder: next-step desire / CTA framing]
 body: [Placeholder: leads into ads — section body]
 background: true
 [.quotes]
+id: next-step-quote
 text: [Placeholder: next-step quote]
 attribution: [Placeholder: attribution]
 side: left
@@ -324,17 +351,20 @@ headline: [Placeholder: regional YouTube CTR headline]
 body: [Placeholder: ~40% higher regional vs national framing]
 chart_title: YouTube CTR
 [.bars]
+id: ctr-regional
 label: Regional
 value: 0.17
 unit: %
 tone: olive
 highlight: true
+id: ctr-national
 label: National
 value: 0.12
 unit: %
 tone: control
 []
 [.quotes]
+id: ctr-quote
 text: [Placeholder: quote tied to regional CTR]
 attribution: [Placeholder: attribution]
 side: right
