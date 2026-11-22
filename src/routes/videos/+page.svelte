@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Nav from '#lib/components/Nav.svelte';
 	import PlaceholderMedia from '#lib/components/PlaceholderMedia.svelte';
+	import { mediaLabel, realText } from '../../lib/content/text.ts';
 	import { appPath } from '../../lib/paths.ts';
 	import type { PageProps } from './$types';
 
@@ -24,12 +25,8 @@
 
 <main class="page">
 	<header class="page__header">
-		<p class="eyebrow"><a href={appPath('/')}>← Back to report</a></p>
+		<p class="back"><a href={appPath('/')}>← Back to report</a></p>
 		<h1>Videos & materials</h1>
-		<p class="placeholder-copy">
-			[Placeholder: video page intro — selection, titles, and descriptions not supplied in the
-			storyline yet. Grid below uses fixture stubs only.]
-		</p>
 	</header>
 
 	<ul class="grid">
@@ -37,23 +34,36 @@
 			<li class="card">
 				<PlaceholderMedia
 					kind="video"
-					label={video.poster || video.title || '[Placeholder: video poster]'}
+					label={mediaLabel(video.poster || video.title, '[Placeholder: video poster]')}
 					aspect="16 / 9"
 					tone="charcoal"
 				/>
 				<div class="card__body">
-					<h2>{video.title ?? '[Placeholder: video title]'}</h2>
-					<p class="meta">
-						{video.cluster ?? '[Placeholder: cluster]'}
-						{#if video.variant}
-							· {video.variant}
-						{/if}
-					</p>
-					<p class="placeholder-copy">{video.description ?? '[Placeholder: description]'}</p>
+					{#if realText(video.title)}
+						<h2>{video.title}</h2>
+					{/if}
+					{#if realText(video.cluster) || realText(video.variant)}
+						<p class="meta">
+							{#if realText(video.cluster)}
+								{video.cluster}
+							{/if}
+							{#if realText(video.cluster) && realText(video.variant)}
+								·
+							{/if}
+							{#if realText(video.variant)}
+								{video.variant}
+							{/if}
+						</p>
+					{/if}
+					{#if realText(video.description)}
+						<p>{video.description}</p>
+					{/if}
 					{#if video.src && /^https?:\/\//.test(video.src)}
 						<a class="btn" href={video.src}>Watch</a>
 					{:else}
-						<span class="btn btn--disabled" aria-disabled="true">[Placeholder: video link]</span>
+						<span class="btn btn--disabled placeholder-copy" aria-disabled="true"
+							>[Placeholder: video link]</span
+						>
 					{/if}
 				</div>
 			</li>
@@ -73,17 +83,17 @@
 		max-width: 40rem;
 	}
 
-	.eyebrow {
+	.back {
 		margin: 0 0 0.75rem;
 		font-size: 0.9rem;
 	}
 
-	.eyebrow a {
+	.back a {
 		color: var(--color-charcoal);
 		text-decoration: none;
 	}
 
-	.eyebrow a:hover {
+	.back a:hover {
 		color: var(--color-oxblood);
 	}
 

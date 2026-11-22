@@ -1,7 +1,7 @@
 <script lang="ts">
 	let {
-		value = '[Placeholder: stat]',
-		label = '[Placeholder: stat label]',
+		value = '',
+		label = '',
 		size = 'lg'
 	}: {
 		value?: string;
@@ -10,10 +10,16 @@
 	} = $props();
 </script>
 
-<div class="stat" data-size={size}>
-	<p class="stat__value">{value}</p>
-	<p class="stat__label">{label}</p>
-</div>
+{#if value || label}
+	<div class="stat" data-size={size}>
+		{#if value}
+			<p class="stat__value">{value}</p>
+		{/if}
+		{#if label}
+			<p class="stat__label">{label}</p>
+		{/if}
+	</div>
+{/if}
 
 <style>
 	.stat {

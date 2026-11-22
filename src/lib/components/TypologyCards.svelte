@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Card } from '../content/types.ts';
+	import { mediaLabel, realText } from '../content/text.ts';
 	import PlaceholderMedia from './PlaceholderMedia.svelte';
 
 	let {
@@ -20,7 +21,7 @@
 
 <div class="typology">
 	{#if intro}
-		<p class="placeholder-copy">{intro}</p>
+		<p>{intro}</p>
 	{/if}
 
 	<ul class="typology__grid">
@@ -36,13 +37,17 @@
 					<div class="card__icon">
 						<PlaceholderMedia
 							kind="icon"
-							label={card.icon ?? '[Placeholder: typology icon]'}
+							label={mediaLabel(card.icon, '[Placeholder: typology icon]')}
 							aspect="1 / 1"
 							tone={card.color === 'oxblood' ? 'oxblood' : card.color === 'slate' ? 'charcoal' : 'olive'}
 						/>
 					</div>
-					<span class="card__label">{card.label ?? '[Placeholder: approach]'}</span>
-					<span class="card__summary">{card.summary ?? '[Placeholder: card summary]'}</span>
+					{#if realText(card.label)}
+						<span class="card__label">{card.label}</span>
+					{/if}
+					{#if realText(card.summary)}
+						<span class="card__summary">{card.summary}</span>
+					{/if}
 				</button>
 			</li>
 		{/each}

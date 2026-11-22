@@ -27,7 +27,7 @@ function normalizeCopy(copy: SiteCopy): SiteCopy {
 	const sections = (copy.sections ?? []).map((section) => ({
 		...section,
 		background: truthy(section.background),
-		cta_href: usableHref(section.cta_href) || section.cta_href,
+		cta_href: usableHref(section.cta_href),
 		quotes: (section.quotes ?? []).map((q) => ({
 			...q,
 			featured: truthy(q.featured)

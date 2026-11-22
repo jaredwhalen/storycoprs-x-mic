@@ -12,6 +12,7 @@
 	import SquiggleDivider from '#lib/components/scrolly/SquiggleDivider.svelte';
 	import StickyPanel from '#lib/components/scrolly/StickyPanel.svelte';
 	import { resolveSectionLayout } from '../lib/content/layoutTypes.ts';
+	import { mediaLabel as resolveMediaLabel, realText } from '../lib/content/text.ts';
 	import type { Section } from '../lib/content/types.ts';
 	import type { PageProps } from './$types';
 
@@ -22,9 +23,8 @@
 	const nav = $derived(copy.nav ?? {});
 	const sections = $derived(copy.sections ?? []);
 
-	function mediaLabel(section: Section): string {
-		if (section.media_note) return section.media_note;
-		if (section.role === 'hero') return '[Placeholder: hero video loop]';
+	function bgMediaLabel(section: Section): string {
+		if (section.media_note) return resolveMediaLabel(section.media_note, '[Placeholder: media]');
 		if (section.role === 'close') return '[Placeholder: closing background image]';
 		return '[Placeholder: section background image]';
 	}
@@ -32,7 +32,9 @@
 
 <svelte:head>
 	<title>{copy.site_title ?? 'StoryCorps Companion Microsite'}</title>
-	<meta name="description" content={copy.site_description ?? ''} />
+	{#if realText(copy.site_description)}
+		<meta name="description" content={realText(copy.site_description)} />
+	{/if}
 </svelte:head>
 
 <Nav
@@ -65,7 +67,7 @@
 					{#if resolved.media}
 						<FullBleedMedia
 							kind={resolved.media.kind}
-							label={mediaLabel(section)}
+							label={bgMediaLabel(section)}
 							tone={resolved.media.tone}
 							overlay={resolved.media.overlay}
 							blend={resolved.media.blend}
@@ -84,30 +86,29 @@
 						width={resolved.panel.width}
 					>
 						{#if section.role === 'hero'}
-							<h1 class="hero-title">{section.headline}</h1>
-							{#if section.dek}
-								<p class="hero-dek placeholder-copy">{section.dek}</p>
+							{#if realText(section.headline)}
+								<h1 class="hero-title">{section.headline}</h1>
 							{/if}
-							{#if section.source}
+							{#if realText(section.body)}
+								<p class="hero-body">{section.body}</p>
+							{/if}
+							{#if realText(section.source)}
 								<p class="source-note hero-source">{section.source}</p>
 							{/if}
 						{:else if section.role === 'stat'}
-							{#if section.headline}
-								<p class="stage-kicker">{section.headline}</p>
-							{/if}
-							{#if section.body}
-								<p class="placeholder-copy stage-lead">{section.body}</p>
-							{/if}
 							<StatCallout value={section.stat_value} label={section.stat_label} size="xl" />
-							{#if section.source}
+							{#if realText(section.body)}
+								<p class="stage-lead">{section.body}</p>
+							{/if}
+							{#if realText(section.source)}
 								<p class="source-note">{section.source}</p>
 							{/if}
 						{:else if section.role === 'stats_pair'}
-							{#if section.headline}
-								<h2>{section.headline}</h2>
+							{#if realText(section.body)}
+								<p>{section.body}</p>
 							{/if}
-							{#if section.body}
-								<p class="placeholder-copy">{section.body}</p>
+							{#if realText(section.headline)}
+								<h2>{section.headline}</h2>
 							{/if}
 							<div class="stats-pair">
 								<StatCallout value={section.stat_value} label={section.stat_label} size="lg" />
@@ -117,18 +118,18 @@
 									size="lg"
 								/>
 							</div>
-							{#if section.source}
+							{#if realText(section.source)}
 								<p class="source-note">{section.source}</p>
 							{/if}
 						{:else if section.role === 'chart'}
-							{#if section.headline}
+							{#if realText(section.headline)}
 								<h2 class="chart-stage-title">{section.headline}</h2>
 							{/if}
-							{#if section.body}
-								<p class="placeholder-copy stage-lead">{section.body}</p>
+							{#if realText(section.body)}
+								<p class="stage-lead">{section.body}</p>
 							{/if}
 							<ChartBars
-								title={section.chart_title ?? section.headline}
+								title={realText(section.chart_title) ?? realText(section.headline)}
 								bars={section.bars ?? []}
 								{progress}
 								scrollTied={resolved.chart.scrollTied}
@@ -139,43 +140,40 @@
 									style:opacity={Math.min(1, Math.max(0, (progress - 0.35) / 0.35))}
 								>
 									{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
-										<QuoteBubble
-											text={quote.text}
-											attribution={quote.attribution}
-											side={quote.side}
-											featured={Boolean(quote.featured)}
-										/>
+										{#if realText(quote.text)}
+											<QuoteBubble
+												text={quote.text}
+												attribution={realText(quote.attribution)}
+												side={quote.side}
+												featured={Boolean(quote.featured)}
+											/>
+										{/if}
 									{/each}
 								</div>
 							{/if}
-							{#if section.source}
+							{#if realText(section.source)}
 								<p class="source-note">{section.source}</p>
 							{/if}
 						{:else if section.role === 'quotes' || section.role === 'quote_feature'}
-							{#if section.headline}
+							{#if realText(section.headline)}
 								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
-							{/if}
-							{#if section.body}
-								<p
-									class={[
-										'placeholder-copy',
-										resolved.textOnMedia && 'on-media-copy'
-									]}
-								>
-									{section.body}
-								</p>
 							{/if}
 							<div class="quotes" style:opacity={0.45 + progress * 0.55}>
 								{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
-									<QuoteBubble
-										text={quote.text}
-										attribution={quote.attribution}
-										side={quote.side}
-										featured={Boolean(quote.featured)}
-									/>
+									{#if realText(quote.text)}
+										<QuoteBubble
+											text={quote.text}
+											attribution={realText(quote.attribution)}
+											side={quote.side}
+											featured={Boolean(quote.featured)}
+										/>
+									{/if}
 								{/each}
 							</div>
-							{#if section.source}
+							{#if realText(section.body)}
+								<p class={resolved.textOnMedia ? 'on-media-copy' : undefined}>{section.body}</p>
+							{/if}
+							{#if realText(section.source)}
 								<p
 									class={['source-note', resolved.textOnMedia && 'on-media-source']}
 								>
@@ -183,29 +181,16 @@
 								</p>
 							{/if}
 						{:else if section.role === 'close'}
-							{#if section.headline}
+							{#if realText(section.headline)}
 								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
 							{/if}
-							{#if section.body}
-								<p
-									class={[
-										'placeholder-copy',
-										resolved.textOnMedia && 'on-media-copy'
-									]}
-								>
-									{section.body}
-								</p>
+							{#if realText(section.body)}
+								<p class={resolved.textOnMedia ? 'on-media-copy' : undefined}>{section.body}</p>
 							{/if}
-							<p
-								class={['placeholder-copy', resolved.textOnMedia && 'on-media-copy']}
-								id="download-report"
+							<a class="btn" href={section.cta_href || '#'} id="download-report"
+								>{realText(section.cta_label) ?? 'Download the report'}</a
 							>
-								{section.cta_note ?? '[Placeholder: report download CTA]'}
-							</p>
-							<a class="btn" href={section.cta_href || '#'}
-								>{section.cta_label ?? 'Download the report'}</a
-							>
-							{#if section.source}
+							{#if realText(section.source)}
 								<p
 									class={['source-note', resolved.textOnMedia && 'on-media-source']}
 								>
@@ -213,20 +198,12 @@
 								</p>
 							{/if}
 						{:else}
-							{#if section.headline}
+							{#if realText(section.headline)}
 								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
 							{/if}
-							{#if section.body}
-								<p
-									class={[
-										'placeholder-copy',
-										resolved.textOnMedia && 'on-media-copy'
-									]}
-								>
-									{section.body}
-								</p>
+							{#if realText(section.body)}
+								<p class={resolved.textOnMedia ? 'on-media-copy' : undefined}>{section.body}</p>
 							{/if}
-							<p class="placeholder-copy">[Placeholder: unknown section role — {section.role}]</p>
 						{/if}
 					</StickyPanel>
 				{/snippet}
@@ -235,40 +212,46 @@
 			<ChapterBlock
 				id={section.id}
 				slug={section.slug}
-				headline={section.headline}
-				source={section.source}
+				headline={realText(section.headline)}
+				source={realText(section.source)}
 			>
 				{#if section.role === 'typology'}
-					<TypologyCards cards={section.cards ?? []} intro={section.body} />
+					<TypologyCards cards={section.cards ?? []} intro={realText(section.body)} />
 				{:else if section.role === 'quotes' || section.role === 'quote_feature'}
-					{#if section.body}
-						<p class="placeholder-copy reveal-child">{section.body}</p>
-					{/if}
 					<div class="quotes">
 						{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
-							<QuoteBubble
-								text={quote.text}
-								attribution={quote.attribution}
-								side={quote.side}
-								featured={Boolean(quote.featured)}
-							/>
+							{#if realText(quote.text)}
+								<QuoteBubble
+									text={quote.text}
+									attribution={realText(quote.attribution)}
+									side={quote.side}
+									featured={Boolean(quote.featured)}
+								/>
+							{/if}
 						{/each}
 					</div>
+					{#if realText(section.body)}
+						<p class="reveal-child">{section.body}</p>
+					{/if}
 				{:else if section.role === 'columns'}
-					{#if section.body}
-						<p class="placeholder-copy reveal-child">{section.body}</p>
+					{#if realText(section.body)}
+						<p class="reveal-child">{section.body}</p>
 					{/if}
 					<ul class="columns">
 						{#each section.columns ?? [] as col, ci (col.id ?? ci)}
 							<li>
-								<h3>{col.title ?? '[Placeholder: method]'}</h3>
-								<p class="placeholder-copy">{col.body ?? '[Placeholder: method description]'}</p>
+								{#if realText(col.title)}
+									<h3>{col.title}</h3>
+								{/if}
+								{#if realText(col.body)}
+									<p>{col.body}</p>
+								{/if}
 							</li>
 						{/each}
 					</ul>
 				{:else if section.role === 'experiment_cards'}
-					{#if section.body}
-						<p class="placeholder-copy reveal-child">{section.body}</p>
+					{#if realText(section.body)}
+						<p class="reveal-child">{section.body}</p>
 					{/if}
 					<ul class="experiment">
 						{#each section.cards ?? [] as card (card.id ?? card.label)}
@@ -279,22 +262,21 @@
 								>
 									<PlaceholderMedia
 										kind="image"
-										label={card.media ?? '[Placeholder: experiment still]'}
+										label={resolveMediaLabel(card.media, '[Placeholder: experiment still]')}
 										aspect="4 / 3"
 										tone="stone"
 									/>
-									<span>{card.label ?? '[Placeholder: card]'}</span>
+									{#if realText(card.label)}
+										<span>{card.label}</span>
+									{/if}
 								</a>
 							</li>
 						{/each}
 					</ul>
 				{:else if section.role === 'regional'}
-					<RegionalPicker markets={section.markets ?? []} intro={section.body} />
-				{:else}
-					{#if section.body}
-						<p class="placeholder-copy">{section.body}</p>
-					{/if}
-					<p class="placeholder-copy">[Placeholder: unknown section role — {section.role}]</p>
+					<RegionalPicker markets={section.markets ?? []} intro={realText(section.body)} />
+				{:else if realText(section.body)}
+					<p>{section.body}</p>
 				{/if}
 			</ChapterBlock>
 		{/if}
@@ -318,10 +300,10 @@
 		text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 	}
 
-	.hero-dek {
-		max-width: 36ch;
+	.hero-body {
+		max-width: 42ch;
 		font-size: clamp(1.05rem, 2vw, 1.25rem);
-		color: color-mix(in srgb, var(--color-cream) 82%, transparent) !important;
+		color: color-mix(in srgb, var(--color-cream) 82%, transparent);
 	}
 
 	.hero-source {
@@ -340,13 +322,6 @@
 
 	.on-media-source {
 		color: color-mix(in srgb, var(--color-cream) 55%, transparent);
-	}
-
-	.stage-kicker {
-		margin: 0 0 0.75rem;
-		font-size: 0.95rem;
-		letter-spacing: 0.02em;
-		opacity: 0.75;
 	}
 
 	.stage-lead {

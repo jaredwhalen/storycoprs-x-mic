@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Market } from '../content/types.ts';
+	import { isPlaceholder, mediaLabel, realText } from '../content/text.ts';
 	import PlaceholderMedia from './PlaceholderMedia.svelte';
 
 	let {
@@ -17,7 +18,7 @@
 
 <div class="regional">
 	{#if intro}
-		<p class="placeholder-copy">{intro}</p>
+		<p>{intro}</p>
 	{/if}
 
 	<div class="regional__pickers" role="tablist" aria-label="Regional markets">
@@ -29,7 +30,7 @@
 				aria-selected={active?.id === market.id}
 				onclick={() => (activeId = market.id ?? null)}
 			>
-				{market.label ?? '[Placeholder: market]'}
+				{realText(market.label) ?? market.label}
 			</button>
 		{/each}
 	</div>
@@ -39,17 +40,26 @@
 			<div class="regional__silhouette">
 				<PlaceholderMedia
 					kind="silhouette"
-					label={active.silhouette ?? '[Placeholder: state silhouette]'}
+					label={mediaLabel(active.silhouette, '[Placeholder: state silhouette]')}
 					aspect="4 / 3"
 					tone="olive"
 				/>
 			</div>
 			<div class="regional__copy">
-				<h3>{active.label ?? '[Placeholder: market]'}</h3>
-				<p class="placeholder-copy">{active.story ?? '[Placeholder: campaign story]'}</p>
-				<a class="btn" href={active.cta_href || '#'}>
-					{active.cta_label ?? '[Placeholder: volunteer opportunity CTA]'}
-				</a>
+				{#if realText(active.label)}
+					<h3>{active.label}</h3>
+				{/if}
+				{#if active.story}
+					<p class={isPlaceholder(active.story) ? 'placeholder-copy' : undefined}>{active.story}</p>
+				{/if}
+				{#if active.cta_label}
+					<a
+						class={['btn', isPlaceholder(active.cta_label) && 'btn--ghost']}
+						href={active.cta_href || '#'}
+					>
+						{active.cta_label}
+					</a>
+				{/if}
 			</div>
 		</div>
 	{/if}

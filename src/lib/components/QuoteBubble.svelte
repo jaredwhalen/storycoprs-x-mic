@@ -1,7 +1,7 @@
 <script lang="ts">
 	let {
-		text = '[Placeholder: quote]',
-		attribution = '[Placeholder: attribution]',
+		text = '',
+		attribution = '',
 		side = 'left',
 		featured = false
 	}: {
@@ -14,15 +14,17 @@
 	const align = $derived(side === 'right' ? 'right' : side === 'center' ? 'center' : 'left');
 </script>
 
-<figure class={['quote', { 'quote--featured': featured }]} data-side={align}>
-	<blockquote>
-		<span class="quote__mark" aria-hidden="true">“</span>
-		<p>{text}</p>
-	</blockquote>
-	{#if attribution}
-		<figcaption>— {attribution}</figcaption>
-	{/if}
-</figure>
+{#if text}
+	<figure class={['quote', { 'quote--featured': featured }]} data-side={align}>
+		<blockquote>
+			<span class="quote__mark" aria-hidden="true">“</span>
+			<p>{text}</p>
+		</blockquote>
+		{#if attribution}
+			<figcaption>— {attribution}</figcaption>
+		{/if}
+	</figure>
+{/if}
 
 <style>
 	.quote {

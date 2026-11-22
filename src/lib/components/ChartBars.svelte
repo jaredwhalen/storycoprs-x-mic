@@ -2,7 +2,7 @@
 	import type { Bar } from '../content/types.ts';
 
 	let {
-		title = '[Placeholder: chart title]',
+		title = '',
 		bars = [],
 		progress = 1,
 		scrollTied = false
@@ -59,7 +59,7 @@
 				class={['chart__row', { 'chart__row--highlight': Boolean(bar.highlight) }]}
 				style:opacity={barOpacity(i)}
 			>
-				<span class="chart__label">{bar.label ?? `[Placeholder: bar ${i + 1}]`}</span>
+				<span class="chart__label">{bar.label ?? ''}</span>
 				<div class="chart__track">
 					<div
 						class="chart__bar"

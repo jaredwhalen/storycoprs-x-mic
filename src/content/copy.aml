@@ -1,10 +1,8 @@
 # StoryCorps × More in Common — companion microsite copy fixture
-# Source of truth will be a Google Doc parsed with ArchieML.
-# Do not invent final copy here — use [Placeholder: …] where client text is missing.
-# Known headlines/stats from the client storyline brief are included as structure samples.
+# Source: admin/StoryCorps Report Web Copy.docx
+# Placeholders only for known-missing media/assets — never invent copy fields.
 
 site_title: StoryCorps Companion Microsite
-site_description: [Placeholder: meta description for the companion report microsite]
 
 nav.watch_label: Watch the videos
 nav.watch_href: /videos
@@ -16,127 +14,139 @@ id: 1
 slug: hero
 role: hero
 headline: Can seeing someone else make a difference help us imagine doing the same?
-dek: [Placeholder: short hero supporting line]
-media_kind: video_loop
-media_note: [Placeholder: silent looping volunteering footage — file not in local folder]
-source: [Placeholder: section source / survey note]
+body: StoryCorps developed 26 videos featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement. Together, StoryCorps and More in Common explored which stories could help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.
 
 id: 2
 slug: learn-across-difference
 role: stat
-headline: [Placeholder: section 2 eyebrow or lead-in]
 stat_value: 66%
 stat_label: of Americans believe they can learn something valuable by connecting with people different from them.
-body: [Placeholder: surrounding copy for the 66% callout]
-source: [Placeholder: section source / survey note]
+body: But interest in connection does not always translate into opportunities to connect.
+source: More in Common, The Connection Opportunity, March 2025.
 
 id: 3
 slug: typology
 role: typology
-headline: [Placeholder: Connection Opportunity typology headline]
-body: [Placeholder: intro copy for six approaches]
+body: More in Common’s Connection Opportunity report identified six approaches to connecting across differences, based on Americans’ interest, how often they interact, and the barriers they experience. Select a card to explore each approach.
 [.cards]
 id: dismissive
 label: Dismissive
 color: olive
 icon: [Placeholder: typology icon]
-summary: [Placeholder: Dismissive card summary]
+summary: Connect infrequently and have little interest in doing more. They tend to feel less belonging in their communities and less confidence interacting with people who are different from them.
+id: reluctant
+label: Reluctant
+color: slate
+icon: [Placeholder: typology icon]
+summary: Connect somewhat often but have little interest in doing more. They tend to feel less community belonging, experience anxiety about interacting across differences, and lack energy for more connection.
 id: uncertain
 label: Uncertain
-color: slate
-icon: [Placeholder: typology icon]
-summary: [Placeholder: Uncertain card summary]
-id: obstructed
-label: Obstructed
 color: oxblood
 icon: [Placeholder: typology icon]
-summary: [Placeholder: Obstructed card summary]
+summary: Have moderate interest in connecting and feel somewhat confident doing so. Their sense of community belonging and curiosity about others are more limited. A lack of opportunity is their main barrier.
 id: open
-label: [Placeholder: fourth approach label]
+label: Open
 color: olive
 icon: [Placeholder: typology icon]
-summary: [Placeholder: card summary]
-id: motivated
-label: [Placeholder: fifth approach label]
+summary: Already connect often and are interested in doing more. They feel some community belonging and responsibility to connect, alongside curiosity and confidence interacting across differences.
+id: obstructed
+label: Obstructed
 color: slate
 icon: [Placeholder: typology icon]
-summary: [Placeholder: card summary]
+summary: Are very interested in connecting and feel confident interacting across differences. They feel connected to their communities, but lack opportunities to meet people from different backgrounds.
 id: eager
 label: Eager
 color: oxblood
 icon: [Placeholder: typology icon]
-summary: [Placeholder: Eager card summary]
+summary: Connect very often and are extremely interested in doing more. They feel strong community belonging and responsibility to connect, and are highly curious and confident interacting across differences.
 []
-source: [Placeholder: section source / survey note]
+source: More in Common, The Connection Opportunity, March 2025.
 
 id: 4
 slug: focus-groups
 role: quotes
-headline: [Placeholder: focus groups / Uncertain + Obstructed headline]
-body: [Placeholder: section body]
+headline: Our focus: the Uncertain and the Obstructed
+body: These groups offer an opportunity to encourage more Americans to seek out volunteering as a way to build meaningful connections across differences, by making it feel more relevant and accessible in their own lives.
 background: true
 [.quotes]
-id: focus-uncertain
-text: [Placeholder: Uncertain focus-group quote]
-attribution: [Placeholder: attribution]
+id: uncertain-candice
+text: I would volunteer, but I guess fear kind of holds me back on meeting new people while volunteering.
+attribution: Candice, 29, Alabama · Uncertain
 side: left
 featured: false
-id: focus-obstructed
-text: [Placeholder: Obstructed focus-group quote]
-attribution: [Placeholder: attribution]
+id: uncertain-ashley
+text: Is it an inviting environment…do they make it easy to jump in?
+attribution: Ashley, 37, Utah · Uncertain
+side: left
+featured: false
+id: uncertain-jennifer
+text: I find it harder to volunteer because I have a disability, a mobility issue. So it took me a lot longer to search and find ways that I could help from home.
+attribution: Jennifer, 55, New Jersey · Uncertain
+side: left
+featured: false
+id: obstructed-jesse
+text: I live in a rural area…there's a lack of things to volunteer for.
+attribution: Jesse, 61, North Carolina · Obstructed
+side: right
+featured: false
+id: obstructed-chris
+text: Some people might have barriers like they don't have transportation or even the money for public transportation or ways to get to volunteer organizations…
+attribution: Chris, 47, Texas · Obstructed
+side: right
+featured: false
+id: obstructed-nicole
+text: A lot of people are confused like, how would I get started? Where would I go?
+attribution: Nicole, 50, Texas · Obstructed
 side: right
 featured: false
 []
-source: [Placeholder: section source / survey note]
+source: More in Common, The Connection Opportunity, March 2025; More in Common/StoryCorps focus groups; May 2026.
 
 id: 5
 slug: connection-parts
 role: stats_pair
-headline: [Placeholder: connection parts headline]
-body: [Placeholder: highlight three phrases — body copy]
+body: Our earlier research points to three important parts of connection: a sense of shared responsibility, opportunities to meet, and feeling part of a community.
 stat_value: 70%
-stat_label: [Placeholder: 70% label]
+stat_label: Believe we share a responsibility to engage with people whose backgrounds and viewpoints differ from our own.
 stat_value_secondary: 26%
-stat_label_secondary: [Placeholder: 26% label]
-source: [Placeholder: section source / survey note]
+stat_label_secondary: Cite a lack of opportunity as a barrier to connecting across differences—the most commonly cited barrier, averaged across the four types of difference studied.
+source: More in Common, The Connection Opportunity, March 2025.
 
 id: 6
 slug: belonging
 role: stats_pair
-headline: [Placeholder: belonging headline]
-body: [Placeholder: side-by-side belonging copy]
+body: Feeling part of a community is associated with greater interest in connecting across differences.
+headline: Interest in connecting across lines of difference
 stat_value: 70%
-stat_label: [Placeholder: high community belonging]
+stat_label: Americans with high local community belonging
 stat_value_secondary: 30%
-stat_label_secondary: [Placeholder: low community belonging]
-source: [Placeholder: section source / survey note]
+stat_label_secondary: Americans with low local community belonging
+source: More in Common, The Connection Opportunity, March 2025.
 
 id: 7
 slug: methods
 role: columns
-headline: [Placeholder: methods headline]
-body: [Placeholder: methods intro]
+headline: Could stories of service make connecting and contributing feel more possible?
+body: StoryCorps and More in Common combined four research approaches to understand what the videos changed, how Americans responded, and how the content performed online, with particular attention to Americans in the Uncertain and Obstructed segments.
 [.columns]
 id: method-survey
-title: Quantitative survey
-body: [Placeholder: method description]
+title: Quantitative Survey
+body: From May 29–June 3, 2026, 3,253 U.S. adults were randomly assigned to watch one of three StoryCorps videos or a control video, allowing us to compare their responses.
 id: method-focus
 title: Focus groups
-body: [Placeholder: method description]
+body: Across nine online sessions, Americans in the Uncertain and Obstructed segments watched a range of StoryCorps videos and discussed their reactions, barriers to involvement, and what made participation feel possible.
 id: method-ads
 title: Advertising tests
-body: [Placeholder: method description]
+body: We tested 14 stories on Meta and YouTube through national campaigns and campaigns in three regional markets, measuring viewing and clicks to linked organizations.
 id: method-panel
 title: Americans in Conversation panel
-body: [Placeholder: method description]
+body: About 200 Americans per activity watched and compared different versions of the content, including shorter and longer videos, animation and documentary, and montage and single-story formats.
 []
-source: [Placeholder: section source / survey note]
 
 id: 8
 slug: experiment-setup
 role: experiment_cards
-headline: [Placeholder: experiment setup headline]
-body: [Placeholder: still-image cards intro]
+body: Americans in the survey were randomly assigned to watch one of three StoryCorps stories or a control video.
 [.cards]
 id: walls
 label: Walls
@@ -152,17 +162,14 @@ href: [Placeholder: link to Jelks & Drew video]
 media: [Placeholder: Jelks & Drew still]
 id: control
 label: Control
-href: [Placeholder: control card — no video]
 media: [Placeholder: Control still]
 []
-source: [Placeholder: section source / survey note]
 
 id: 9
 slug: positive-difference
 role: chart
-headline: I can make a positive difference…
-body: [Placeholder: chart context copy]
-chart_title: [Placeholder: chart title]
+body: After watching the Griffin story, 68% agreed they could make a positive difference in their community, compared with 55% in the control group. That is a 13-percentage-point difference.
+chart_title: I can make a positive difference in my community.
 [.bars]
 id: pos-control
 label: Control
@@ -183,31 +190,40 @@ tone: olive
 highlight: true
 []
 [.quotes]
-id: pos-quote
-text: [Placeholder: quote tied to positive-difference finding]
-attribution: [Placeholder: attribution]
+id: pos-amber
+text: She made a difference in someone's life and that's kind of one of the main things I want to do in life is make any kind of difference, positive difference in someone's life.
+attribution: Amber, 46, California · Obstructed
+side: left
+featured: false
+id: pos-ronald
+text: They inspire me. Now I want to do more and volunteer.
+attribution: Ronald, 60, New Hampshire · Obstructed
+side: right
+featured: false
+id: pos-chris
+text: It does make me want to look for organizations that are doing that in my area.
+attribution: Chris, 47, Texas · Obstructed
 side: left
 featured: false
 []
-source: [Placeholder: section source / survey note]
+source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “I can make a positive difference in my community.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
 
 id: 10
 slug: community-involvement
 role: chart
-headline: Community involvement feels accessible…
-body: [Placeholder: chart context copy]
-chart_title: [Placeholder: chart title]
+body: 61% of Griffin viewers agreed that community involvement felt accessible to someone like them, compared with 54% of the control group.
+chart_title: Community involvement feels accessible to someone like me.
 [.bars]
 id: access-control
 label: Control
 value: 54
 tone: control
-id: access-jelks
-label: Jelks & Drew
-value: 58
-tone: olive
 id: access-walls
 label: Walls
+value: 58
+tone: olive
+id: access-jelks
+label: Jelks & Drew
 value: 58
 tone: olive
 id: access-griffin
@@ -217,139 +233,149 @@ tone: olive
 highlight: true
 []
 [.quotes]
-id: access-quote
-text: [Placeholder: quote tied to accessibility finding]
-attribution: [Placeholder: attribution]
+id: access-audrey
+text: I think watching all your videos reminded me that you don't have to do any one specific thing to volunteer.
+attribution: Audrey, 70, Pennsylvania · Obstructed
+side: right
+featured: false
+id: access-phillip
+text: I could volunteer, pass out meals, like Meals on Wheels stuff.
+attribution: Phillip, 55, Kentucky · Uncertain
+side: left
+featured: false
+id: access-amber
+text: It's something that you can take from the video and actually go out and do.
+attribution: Amber, 46, California · Obstructed
 side: right
 featured: false
 []
-source: [Placeholder: section source / survey note]
+source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “Community involvement feels accessible to someone like me.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
 
 id: 11
 slug: comfort-volunteering
 role: chart
-headline: [Placeholder: comfort volunteering across differences]
-body: [Placeholder: “Very comfortable” chart context]
-chart_title: Very comfortable
+body: After watching Walls or Jelks & Drew, 29% felt very comfortable volunteering alongside someone with very different views or backgrounds, compared with 22% in the control group.
+chart_title: Comfort volunteering across differences
 [.bars]
 id: comfort-control
 label: Control
 value: 22
 tone: control
-id: comfort-jelks
-label: Jelks & Drew
+id: comfort-griffin
+label: Griffin
 value: 26
 tone: olive
 id: comfort-walls
 label: Walls
 value: 29
 tone: olive
-id: comfort-griffin
-label: Griffin
+id: comfort-jelks
+label: Jelks & Drew
 value: 29
 tone: olive
 []
 [.quotes]
-id: comfort-quote
-text: [Placeholder: quote tied to comfort finding]
-attribution: [Placeholder: attribution]
+id: comfort-michele
+text: I like the connections that they all formed with people that they never thought they would have found friendships with.
+attribution: Michele, 38, Maryland · Obstructed
 side: left
 featured: false
 []
-source: [Placeholder: section source / survey note]
+source: Survey question: How comfortable would you feel volunteering alongside someone whose views or background are very different from your own? Showing “Very comfortable.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
 
 id: 12
 slug: audrey
 role: quote_feature
-headline: [Placeholder: Audrey quote feature eyebrow]
-body: [Placeholder: framing copy]
+headline: We heard how the stories helped some Americans see that contributing to their community could begin with something small and familiar.
 background: true
 [.quotes]
 id: audrey-featured
-text: [Placeholder: Audrey featured quote]
-attribution: Audrey
+text: If you think that you volunteer that you have to go out and do miraculous things, you don't. You can walk dogs. You can just say hi to a homeless person. If you cook, you can give food.
+attribution: Audrey, 70, Pennsylvania · Obstructed
 side: center
 featured: true
 id: audrey-support-1
-text: [Placeholder: supporting quote]
-attribution: [Placeholder: attribution]
+text: I mean, you could just be an older lady down the street on the block and teach some neighborhood kids how to bake cookies or something simple.
+attribution: Melanie, 47, Arizona · Uncertain
 side: left
 featured: false
 id: audrey-support-2
-text: [Placeholder: supporting quote]
-attribution: [Placeholder: attribution]
+text: And maybe while you're there delivering on a meal, maybe find something else, some small thing you might be able to help them do or something.
+attribution: Phillip, 55, Kentucky · Uncertain
 side: right
 featured: false
 []
-source: [Placeholder: section source / survey note]
+source: More in Common/StoryCorps focus groups.
 
 id: 13
 slug: large-quotes
 role: quote_feature
-headline: [Placeholder: two large bubbles headline]
-body: [Placeholder: framing copy]
+headline: Americans in our focus groups described wanting a break from division on their feeds and appreciating stories that showed people helping one another.
 [.quotes]
 id: large-quote-1
-text: [Placeholder: large quote one]
-attribution: [Placeholder: attribution]
+text: I scroll past a lot of political stuff that I just don't want to listen to or deal with because I feel like everybody feels like they're on two different sides and I just want everybody to be united.
+attribution: Kimberly, 58, Ohio · Obstructed
 side: left
 featured: true
 id: large-quote-2
-text: [Placeholder: large quote two]
-attribution: [Placeholder: attribution]
+text: I love stories like that where it highlights the good that people can put out into the world.
+attribution: Chris, 47, Texas · Obstructed
 side: right
 featured: true
 []
-source: [Placeholder: section source / survey note]
+source: More in Common/StoryCorps focus groups.
 
 id: 14
 slug: next-steps
 role: quotes
-headline: [Placeholder: next-step desire / CTA framing]
-body: [Placeholder: leads into ads — section body]
+headline: Americans in our focus groups also wanted to know what they could do next.
+body: We brought the stories into real feeds, pairing them with calls to action and links to volunteering opportunities at the featured organizations.
 background: true
 [.quotes]
-id: next-step-quote
-text: [Placeholder: next-step quote]
-attribution: [Placeholder: attribution]
+id: next-amber
+text: I'm just curious about, okay, I saw this video is really touching, so now what can I personally do about it?
+attribution: Amber, 46, California · Obstructed
 side: left
 featured: false
+id: next-kyle
+text: And maybe some resources too, if it's trying to make me want to volunteer, okay, I watched this video, maybe I do want to volunteer, but then maybe I have no idea how to volunteer.
+attribution: Kyle, 39, Minnesota · Uncertain
+side: right
+featured: false
 []
-source: [Placeholder: section source / survey note]
+source: More in Common/StoryCorps focus groups and advertising campaign.
 
 id: 15
 slug: regional-markets
 role: regional
-headline: [Placeholder: regional markets headline]
-body: [Placeholder: interactive LA / FL / AR intro]
+body: We tested 14 stories on Meta and YouTube, running campaigns nationally and in three regional markets to learn what held attention and encouraged Americans to click through.
 [.markets]
 id: la
-label: LA
+label: Louisiana — Shreveport
 silhouette: [Placeholder: LA silhouette]
 story: [Placeholder: campaign story example — LA]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
 id: fl
-label: FL
+label: Florida — Tampa
 silhouette: [Placeholder: FL silhouette]
 story: [Placeholder: campaign story example — Tampa]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
 id: ar
-label: AR
+label: Arkansas — Northwest Arkansas
 silhouette: [Placeholder: AR silhouette]
-story: [Placeholder: campaign story example — Northwest Arkansas / Shreveport cluster as supplied]
+story: [Placeholder: campaign story example — Northwest Arkansas]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
 []
-source: [Placeholder: section source / survey note]
+source: Charts+Darts, More in Common/StoryCorps Playbook Media Insights, October 2026.
 
 id: 16
 slug: regional-ctr
 role: chart
-headline: [Placeholder: regional YouTube CTR headline]
-body: [Placeholder: ~40% higher regional vs national framing]
-chart_title: YouTube CTR
+body: In the campaign analysis’s adjusted comparison, regional campaigns recorded a 0.17% YouTube click-through rate, compared with 0.12% nationally. That is approximately 40% higher.
+chart_title: Regional campaigns generated higher click-through
 [.bars]
 id: ctr-regional
 label: Regional
@@ -364,67 +390,37 @@ unit: %
 tone: control
 []
 [.quotes]
-id: ctr-quote
-text: [Placeholder: quote tied to regional CTR]
-attribution: [Placeholder: attribution]
+id: ctr-mary
+text: If these were things that were happening in my area, I would especially be more interested.
+attribution: Mary, 67, Mississippi · Obstructed
 side: right
 featured: false
+id: ctr-harsha
+text: I mean, if the content is local to me in the area where I stay and there's an opportunity for me to participate, volunteer, give back, then I would most certainly be keen to click on it, explore more and figure out how I can do my bit.
+attribution: Harsha, 53, Oregon · Uncertain
+side: left
+featured: false
 []
-source: [Placeholder: section source / survey note]
+source: Charts+Darts, More in Common/StoryCorps Playbook Media Insights, October 2026. Quotes from focus groups.
 
 id: 17
 slug: close
 role: close
 headline: Help people see what’s possible—and where to begin.
-body: [Placeholder: closing body copy]
+body: Stories of service can strengthen confidence in contributing and comfort connecting across differences. Our findings point toward pairing those stories with relevant local opportunities and a clear next step. Explore the report and practical playbook for findings on audience responses, storytelling choices, advertising performance, and calls to action that connect viewers with opportunities to participate.
 background: true
 cta_label: Download the report
 cta_href: #download-report
-cta_note: [Placeholder: report download CTA — PDF URL missing]
-source: [Placeholder: section source / survey note]
 []
 
 [.videos]
 id: sample-1
-title: [Placeholder: video title]
-description: [Placeholder: brief description — video page copy not in storyline]
-cluster: [Placeholder: story cluster]
-variant: [Placeholder: Animation or Documentary · Long/Short/Clip]
+poster: [Placeholder: video poster]
 src: [Placeholder: video src URL]
-poster: [Placeholder: poster image]
 id: sample-2
-title: [Placeholder: video title]
-description: [Placeholder: brief description]
-cluster: [Placeholder: story cluster]
-variant: [Placeholder: variant]
+poster: [Placeholder: video poster]
 src: [Placeholder: video src URL]
-poster: [Placeholder: poster image]
 id: sample-3
-title: [Placeholder: video title]
-description: [Placeholder: brief description]
-cluster: [Placeholder: story cluster]
-variant: [Placeholder: variant]
+poster: [Placeholder: video poster]
 src: [Placeholder: video src URL]
-poster: [Placeholder: poster image]
-id: sample-4
-title: [Placeholder: video title]
-description: [Placeholder: brief description]
-cluster: [Placeholder: story cluster]
-variant: [Placeholder: variant]
-src: [Placeholder: video src URL]
-poster: [Placeholder: poster image]
-id: sample-5
-title: [Placeholder: video title]
-description: [Placeholder: brief description]
-cluster: [Placeholder: story cluster]
-variant: [Placeholder: variant]
-src: [Placeholder: video src URL]
-poster: [Placeholder: poster image]
-id: sample-6
-title: [Placeholder: video title]
-description: [Placeholder: brief description]
-cluster: [Placeholder: story cluster]
-variant: [Placeholder: variant]
-src: [Placeholder: video src URL]
-poster: [Placeholder: poster image]
 []
