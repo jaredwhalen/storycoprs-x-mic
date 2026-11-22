@@ -1,0 +1,24 @@
+:root {
+	/* Preferred palette — Preferred Color Palette & Chart Visual Direction */
+	--color-olive: #4f6254;
+	--color-oxblood: #7e2b2b;
+	--color-charcoal: #303e48;
+	--color-cream: #f5f0e8;
+	--color-pale-stone: #e6e1d8;
+	--color-white: #ffffff;
+	--color-control: #9a9590;
+
+	--font-sans: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', sans-serif;
+	--font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+	/* Swap for StoryCorps-approved fonts when files/names are supplied */
+
+	--nav-height: 4.25rem;
+	--content-max: 68rem;
+	--section-pad-y: clamp(3rem, 8vw, 6rem);
+	--section-pad-x: clamp(1.25rem, 4vw, 3rem);
+
+	--radius-soft: 0.35rem;
+	--shadow-soft: 0 1px 0 rgba(48, 62, 72, 0.06);
+
+	color-scheme: light;
+}

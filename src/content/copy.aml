@@ -1,0 +1,400 @@
+# StoryCorps × More in Common — companion microsite copy fixture
+# Source of truth will be a Google Doc parsed with ArchieML.
+# Do not invent final copy here — use [Placeholder: …] where client text is missing.
+# Known headlines/stats from the client storyline brief are included as structure samples.
+
+site_title: StoryCorps Companion Microsite
+site_description: [Placeholder: meta description for the companion report microsite]
+
+nav.watch_label: Watch the videos
+nav.watch_href: /videos
+nav.download_label: Download the report
+nav.download_href: #download-report
+
+[.sections]
+id: 1
+slug: hero
+role: hero
+headline: Can seeing someone else make a difference help us imagine doing the same?
+dek: [Placeholder: short hero supporting line]
+media_kind: video_loop
+media_note: [Placeholder: silent looping volunteering footage — file not in local folder]
+source: [Placeholder: section source / survey note]
+
+id: 2
+slug: learn-across-difference
+role: stat
+headline: [Placeholder: section 2 eyebrow or lead-in]
+stat_value: 66%
+stat_label: of Americans believe they can learn something valuable by connecting with people different from them.
+body: [Placeholder: surrounding copy for the 66% callout]
+source: [Placeholder: section source / survey note]
+
+id: 3
+slug: typology
+role: typology
+headline: [Placeholder: Connection Opportunity typology headline]
+body: [Placeholder: intro copy for six approaches]
+[.cards]
+id: dismissive
+label: Dismissive
+color: olive
+icon: [Placeholder: typology icon]
+summary: [Placeholder: Dismissive card summary]
+id: uncertain
+label: Uncertain
+color: slate
+icon: [Placeholder: typology icon]
+summary: [Placeholder: Uncertain card summary]
+id: obstructed
+label: Obstructed
+color: oxblood
+icon: [Placeholder: typology icon]
+summary: [Placeholder: Obstructed card summary]
+id: open
+label: [Placeholder: fourth approach label]
+color: olive
+icon: [Placeholder: typology icon]
+summary: [Placeholder: card summary]
+id: motivated
+label: [Placeholder: fifth approach label]
+color: slate
+icon: [Placeholder: typology icon]
+summary: [Placeholder: card summary]
+id: eager
+label: Eager
+color: oxblood
+icon: [Placeholder: typology icon]
+summary: [Placeholder: Eager card summary]
+[]
+source: [Placeholder: section source / survey note]
+
+id: 4
+slug: focus-groups
+role: quotes
+headline: [Placeholder: focus groups / Uncertain + Obstructed headline]
+body: [Placeholder: section body]
+background: true
+[.quotes]
+text: [Placeholder: Uncertain focus-group quote]
+attribution: [Placeholder: attribution]
+side: left
+featured: false
+text: [Placeholder: Obstructed focus-group quote]
+attribution: [Placeholder: attribution]
+side: right
+featured: false
+[]
+source: [Placeholder: section source / survey note]
+
+id: 5
+slug: connection-parts
+role: stats_pair
+headline: [Placeholder: connection parts headline]
+body: [Placeholder: highlight three phrases — body copy]
+stat_value: 70%
+stat_label: [Placeholder: 70% label]
+stat_value_secondary: 26%
+stat_label_secondary: [Placeholder: 26% label]
+source: [Placeholder: section source / survey note]
+
+id: 6
+slug: belonging
+role: stats_pair
+headline: [Placeholder: belonging headline]
+body: [Placeholder: side-by-side belonging copy]
+stat_value: 70%
+stat_label: [Placeholder: high community belonging]
+stat_value_secondary: 30%
+stat_label_secondary: [Placeholder: low community belonging]
+source: [Placeholder: section source / survey note]
+
+id: 7
+slug: methods
+role: columns
+headline: [Placeholder: methods headline]
+body: [Placeholder: methods intro]
+[.columns]
+title: Quantitative survey
+body: [Placeholder: method description]
+title: Focus groups
+body: [Placeholder: method description]
+title: Advertising tests
+body: [Placeholder: method description]
+title: Americans in Conversation panel
+body: [Placeholder: method description]
+[]
+source: [Placeholder: section source / survey note]
+
+id: 8
+slug: experiment-setup
+role: experiment_cards
+headline: [Placeholder: experiment setup headline]
+body: [Placeholder: still-image cards intro]
+[.cards]
+id: walls
+label: Walls
+href: [Placeholder: link to Walls video]
+media: [Placeholder: Walls still]
+id: griffin
+label: Griffin
+href: [Placeholder: link to Griffin video]
+media: [Placeholder: Griffin still]
+id: jelks-drew
+label: Jelks & Drew
+href: [Placeholder: link to Jelks & Drew video]
+media: [Placeholder: Jelks & Drew still]
+id: control
+label: Control
+href: [Placeholder: control card — no video]
+media: [Placeholder: Control still]
+[]
+source: [Placeholder: section source / survey note]
+
+id: 9
+slug: positive-difference
+role: chart
+headline: I can make a positive difference…
+body: [Placeholder: chart context copy]
+chart_title: [Placeholder: chart title]
+[.bars]
+label: Control
+value: 55
+tone: control
+label: Jelks & Drew
+value: 63
+tone: olive
+label: Walls
+value: 60
+tone: olive
+label: Griffin
+value: 68
+tone: olive
+highlight: true
+[]
+[.quotes]
+text: [Placeholder: quote tied to positive-difference finding]
+attribution: [Placeholder: attribution]
+side: left
+featured: false
+[]
+source: [Placeholder: section source / survey note]
+
+id: 10
+slug: community-involvement
+role: chart
+headline: Community involvement feels accessible…
+body: [Placeholder: chart context copy]
+chart_title: [Placeholder: chart title]
+[.bars]
+label: Control
+value: 54
+tone: control
+label: Jelks & Drew
+value: 58
+tone: olive
+label: Walls
+value: 58
+tone: olive
+label: Griffin
+value: 61
+tone: olive
+highlight: true
+[]
+[.quotes]
+text: [Placeholder: quote tied to accessibility finding]
+attribution: [Placeholder: attribution]
+side: right
+featured: false
+[]
+source: [Placeholder: section source / survey note]
+
+id: 11
+slug: comfort-volunteering
+role: chart
+headline: [Placeholder: comfort volunteering across differences]
+body: [Placeholder: “Very comfortable” chart context]
+chart_title: Very comfortable
+[.bars]
+label: Control
+value: 22
+tone: control
+label: Jelks & Drew
+value: 26
+tone: olive
+label: Walls
+value: 29
+tone: olive
+label: Griffin
+value: 29
+tone: olive
+[]
+[.quotes]
+text: [Placeholder: quote tied to comfort finding]
+attribution: [Placeholder: attribution]
+side: left
+featured: false
+[]
+source: [Placeholder: section source / survey note]
+
+id: 12
+slug: audrey
+role: quote_feature
+headline: [Placeholder: Audrey quote feature eyebrow]
+body: [Placeholder: framing copy]
+background: true
+[.quotes]
+text: [Placeholder: Audrey featured quote]
+attribution: Audrey
+side: center
+featured: true
+text: [Placeholder: supporting quote]
+attribution: [Placeholder: attribution]
+side: left
+featured: false
+text: [Placeholder: supporting quote]
+attribution: [Placeholder: attribution]
+side: right
+featured: false
+[]
+source: [Placeholder: section source / survey note]
+
+id: 13
+slug: large-quotes
+role: quote_feature
+headline: [Placeholder: two large bubbles headline]
+body: [Placeholder: framing copy]
+[.quotes]
+text: [Placeholder: large quote one]
+attribution: [Placeholder: attribution]
+side: left
+featured: true
+text: [Placeholder: large quote two]
+attribution: [Placeholder: attribution]
+side: right
+featured: true
+[]
+source: [Placeholder: section source / survey note]
+
+id: 14
+slug: next-steps
+role: quotes
+headline: [Placeholder: next-step desire / CTA framing]
+body: [Placeholder: leads into ads — section body]
+background: true
+[.quotes]
+text: [Placeholder: next-step quote]
+attribution: [Placeholder: attribution]
+side: left
+featured: false
+[]
+source: [Placeholder: section source / survey note]
+
+id: 15
+slug: regional-markets
+role: regional
+headline: [Placeholder: regional markets headline]
+body: [Placeholder: interactive LA / FL / AR intro]
+[.markets]
+id: la
+label: LA
+silhouette: [Placeholder: LA silhouette]
+story: [Placeholder: campaign story example — LA]
+cta_label: [Placeholder: volunteer opportunity CTA]
+cta_href: #
+id: fl
+label: FL
+silhouette: [Placeholder: FL silhouette]
+story: [Placeholder: campaign story example — Tampa]
+cta_label: [Placeholder: volunteer opportunity CTA]
+cta_href: #
+id: ar
+label: AR
+silhouette: [Placeholder: AR silhouette]
+story: [Placeholder: campaign story example — Northwest Arkansas / Shreveport cluster as supplied]
+cta_label: [Placeholder: volunteer opportunity CTA]
+cta_href: #
+[]
+source: [Placeholder: section source / survey note]
+
+id: 16
+slug: regional-ctr
+role: chart
+headline: [Placeholder: regional YouTube CTR headline]
+body: [Placeholder: ~40% higher regional vs national framing]
+chart_title: YouTube CTR
+[.bars]
+label: Regional
+value: 0.17
+unit: %
+tone: olive
+highlight: true
+label: National
+value: 0.12
+unit: %
+tone: control
+[]
+[.quotes]
+text: [Placeholder: quote tied to regional CTR]
+attribution: [Placeholder: attribution]
+side: right
+featured: false
+[]
+source: [Placeholder: section source / survey note]
+
+id: 17
+slug: close
+role: close
+headline: Help people see what’s possible—and where to begin.
+body: [Placeholder: closing body copy]
+background: true
+cta_label: Download the report
+cta_href: #download-report
+cta_note: [Placeholder: report download CTA — PDF URL missing]
+source: [Placeholder: section source / survey note]
+[]
+
+[.videos]
+id: sample-1
+title: [Placeholder: video title]
+description: [Placeholder: brief description — video page copy not in storyline]
+cluster: [Placeholder: story cluster]
+variant: [Placeholder: Animation or Documentary · Long/Short/Clip]
+src: [Placeholder: video src URL]
+poster: [Placeholder: poster image]
+id: sample-2
+title: [Placeholder: video title]
+description: [Placeholder: brief description]
+cluster: [Placeholder: story cluster]
+variant: [Placeholder: variant]
+src: [Placeholder: video src URL]
+poster: [Placeholder: poster image]
+id: sample-3
+title: [Placeholder: video title]
+description: [Placeholder: brief description]
+cluster: [Placeholder: story cluster]
+variant: [Placeholder: variant]
+src: [Placeholder: video src URL]
+poster: [Placeholder: poster image]
+id: sample-4
+title: [Placeholder: video title]
+description: [Placeholder: brief description]
+cluster: [Placeholder: story cluster]
+variant: [Placeholder: variant]
+src: [Placeholder: video src URL]
+poster: [Placeholder: poster image]
+id: sample-5
+title: [Placeholder: video title]
+description: [Placeholder: brief description]
+cluster: [Placeholder: story cluster]
+variant: [Placeholder: variant]
+src: [Placeholder: video src URL]
+poster: [Placeholder: poster image]
+id: sample-6
+title: [Placeholder: video title]
+description: [Placeholder: brief description]
+cluster: [Placeholder: story cluster]
+variant: [Placeholder: variant]
+src: [Placeholder: video src URL]
+poster: [Placeholder: poster image]
+[]
