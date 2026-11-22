@@ -9,6 +9,7 @@
 	import ChapterBlock from '#lib/components/scrolly/ChapterBlock.svelte';
 	import FullBleedMedia from '#lib/components/scrolly/FullBleedMedia.svelte';
 	import ScrollyStage from '#lib/components/scrolly/ScrollyStage.svelte';
+	import SquiggleDivider from '#lib/components/scrolly/SquiggleDivider.svelte';
 	import StickyPanel from '#lib/components/scrolly/StickyPanel.svelte';
 	import type { PageProps } from './$types';
 
@@ -44,7 +45,10 @@
 />
 
 <main class="tale">
-	{#each sections as section (section.id ?? section.slug)}
+	{#each sections as section, i (section.id ?? section.slug)}
+		{#if i > 0}
+			<SquiggleDivider index={i - 1} />
+		{/if}
 		{#if section.role === 'hero'}
 			<ScrollyStage id={section.id} slug={section.slug} height="145vh" mode="media">
 				{#snippet background()}
