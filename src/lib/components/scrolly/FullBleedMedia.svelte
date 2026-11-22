@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import PlaceholderMedia from '../PlaceholderMedia.svelte';
 	import type { Snippet } from 'svelte';
 
@@ -9,6 +10,12 @@
 		overlay = 'dark',
 		/** Soft cream ramps so media moments blend into adjacent chapters */
 		blend = true,
+		/** Site-root path under `static/` (e.g. `/media/hero/hero-loop.mp4`) */
+		src = '',
+		/** Optional WebM sibling for `<source type="video/webm">` */
+		srcWebm = '',
+		/** Poster still under `static/` */
+		poster = '',
 		children
 	}: {
 		kind?: 'video' | 'bg' | 'image';
@@ -16,8 +23,25 @@
 		tone?: 'stone' | 'olive' | 'oxblood' | 'charcoal';
 		overlay?: 'dark' | 'cream' | 'none';
 		blend?: boolean;
+		src?: string;
+		srcWebm?: string;
+		poster?: string;
 		children?: Snippet;
 	} = $props();
+
+	function staticUrl(path: string): string {
+		if (!path) return '';
+		const cleaned = (path.startsWith('/') ? path.slice(1) : path) as
+			| 'media/hero/hero-loop.mp4'
+			| 'media/hero/hero-loop.webm'
+			| 'media/hero/hero-poster.jpg';
+		return asset(cleaned);
+	}
+
+	const videoSrc = $derived(staticUrl(src));
+	const videoWebm = $derived(staticUrl(srcWebm));
+	const posterSrc = $derived(staticUrl(poster));
+	const hasVideo = $derived(kind === 'video' && Boolean(videoSrc || videoWebm));
 </script>
 
 <div
@@ -26,8 +50,29 @@
 	aria-hidden={children ? undefined : true}
 >
 	<div class="bleed__media">
-		{#if kind === 'video'}
-			<!-- Layout shell for silent looping hero video; real src arrives later -->
+		{#if hasVideo}
+			<video
+				class="bleed__video"
+				poster={posterSrc || undefined}
+				muted
+				loop
+				playsinline
+				autoplay
+				disablepictureinpicture
+				disableremoteplayback
+				preload="metadata"
+				aria-hidden="true"
+				tabindex="-1"
+			>
+				{#if videoWebm}
+					<source src={videoWebm} type="video/webm" />
+				{/if}
+				{#if videoSrc}
+					<source src={videoSrc} type="video/mp4" />
+				{/if}
+			</video>
+		{:else if kind === 'video'}
+			<!-- Layout shell until a real src lands in layout.json -->
 			<div class="bleed__video-shell" role="img" aria-label={label}>
 				<PlaceholderMedia kind="video" {label} fill {tone} />
 				<div class="bleed__video-hint" aria-hidden="true">
@@ -76,6 +121,15 @@
 		border: none;
 		border-radius: 0;
 		padding: 0;
+	}
+
+	.bleed__video {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		pointer-events: none;
 	}
 
 	.bleed__video-shell {

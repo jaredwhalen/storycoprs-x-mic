@@ -27,6 +27,9 @@
 			},
 			"media": {
 				"kind": "video",
+				"src": "/media/hero/hero-loop.mp4",
+				"srcWebm": "/media/hero/hero-loop.webm",
+				"poster": "/media/hero/hero-poster.jpg",
 				"tone": "charcoal",
 				"overlay": "dark",
 				"blend": true

@@ -22,8 +22,12 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# Large client video masters (docs/assets under admin/ stay available)
+# Large client video masters (optimized web copies under static/media stay tracked)
 admin/Videos for Video Page/
+admin/Original Media/
 *.mp4
 *.mov
 *.MOV
+*.webm
+!static/media/**/*.mp4
+!static/media/**/*.webm

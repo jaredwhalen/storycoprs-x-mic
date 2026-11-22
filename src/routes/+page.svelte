@@ -69,6 +69,9 @@
 							tone={resolved.media.tone}
 							overlay={resolved.media.overlay}
 							blend={resolved.media.blend}
+							src={resolved.media.src}
+							srcWebm={resolved.media.srcWebm}
+							poster={resolved.media.poster}
 						/>
 					{:else if resolved.accent}
 						<div class={['accent', `accent--${resolved.accent}`]} aria-hidden="true"></div>

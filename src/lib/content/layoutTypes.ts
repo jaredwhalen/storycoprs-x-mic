@@ -39,6 +39,12 @@ export type MediaLayout = {
 	tone?: MediaTone;
 	overlay?: MediaOverlay;
 	blend?: boolean;
+	/** Site-root path under `static/` for video/image src. */
+	src?: string;
+	/** Optional WebM (or alt) source for video. */
+	srcWebm?: string;
+	/** Poster still path under `static/`. */
+	poster?: string;
 };
 
 export type ChartLayout = {
@@ -91,6 +97,9 @@ export type ResolvedSectionLayout = {
 		tone: MediaTone;
 		overlay: MediaOverlay;
 		blend: boolean;
+		src: string;
+		srcWebm: string;
+		poster: string;
 	} | null;
 	panel: {
 		tone: PanelTone;
@@ -246,13 +255,19 @@ function mergeMedia(
 		kind: 'bg' as const,
 		tone: 'charcoal' as const,
 		overlay: 'dark' as const,
-		blend: true
+		blend: true,
+		src: '',
+		srcWebm: '',
+		poster: ''
 	};
 	return {
 		kind: override.kind ?? seed.kind,
 		tone: override.tone ?? seed.tone,
 		overlay: override.overlay ?? seed.overlay,
-		blend: override.blend ?? seed.blend
+		blend: override.blend ?? seed.blend,
+		src: override.src ?? seed.src ?? '',
+		srcWebm: override.srcWebm ?? seed.srcWebm ?? '',
+		poster: override.poster ?? seed.poster ?? ''
 	};
 }
 
