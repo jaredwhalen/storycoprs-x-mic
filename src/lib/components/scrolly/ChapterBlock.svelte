@@ -44,7 +44,7 @@
 <style>
 	.chapter {
 		position: relative;
-		padding: clamp(3.5rem, 10vw, 7rem) var(--section-pad-x);
+		padding: clamp(4.5rem, 12vw, 9rem) var(--section-pad-x);
 		border: none;
 		background: transparent;
 	}
@@ -55,13 +55,17 @@
 	}
 
 	.chapter__headline {
-		margin: 0 0 1.5rem;
-		font-size: clamp(1.7rem, 3.4vw, 2.55rem);
-		max-width: 22ch;
+		margin: 0 0 2rem;
+		font-family: var(--font-sans);
+		font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+		font-weight: 600;
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
+		max-width: 24ch;
 	}
 
 	.chapter :global(.chapter__body) {
 		display: grid;
-		gap: 1.5rem;
+		gap: 2rem;
 	}
 </style>

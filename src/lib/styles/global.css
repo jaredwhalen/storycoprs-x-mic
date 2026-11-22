@@ -19,8 +19,10 @@ body {
 		var(--color-cream);
 	color: var(--color-charcoal);
 	font-family: var(--font-sans);
-	font-size: 1.0625rem;
-	line-height: 1.6;
+	font-size: var(--type-body);
+	font-weight: 400;
+	line-height: var(--leading-body);
+	letter-spacing: 0.005em;
 	-webkit-font-smoothing: antialiased;
 }
 
@@ -44,12 +46,12 @@ h2,
 h3 {
 	font-family: var(--font-display);
 	font-weight: 600;
-	line-height: 1.2;
-	letter-spacing: -0.01em;
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
 }
 
 p {
-	margin: 0 0 1rem;
+	margin: 0 0 1.15rem;
 }
 
 .sr-only {
@@ -68,15 +70,16 @@ p {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.4rem;
-	padding: 0.65rem 1.15rem;
+	gap: 0.45rem;
+	padding: 0.8rem 1.35rem;
 	border: none;
 	border-radius: var(--radius-soft);
 	background: var(--color-oxblood);
 	color: var(--color-white);
 	font: inherit;
 	font-weight: 600;
-	font-size: 0.95rem;
+	font-size: 0.875rem;
+	letter-spacing: var(--tracking-ui);
 	text-decoration: none;
 	cursor: pointer;
 	transition:
@@ -110,8 +113,9 @@ p {
 }
 
 .source-note {
-	margin-top: 1.75rem;
-	font-size: 0.78rem;
-	line-height: 1.45;
+	margin-top: 2.25rem;
+	font-size: 0.8125rem;
+	line-height: 1.55;
+	letter-spacing: 0.01em;
 	color: color-mix(in srgb, var(--color-charcoal) 65%, transparent);
 }

@@ -24,35 +24,38 @@
 <style>
 	.stat {
 		display: grid;
-		gap: 0.35rem;
-		max-width: 28rem;
+		gap: 0.65rem;
+		max-width: 30rem;
 	}
 
 	.stat__value {
 		margin: 0;
-		font-family: var(--font-display);
+		font-family: var(--font-sans);
 		font-weight: 700;
 		line-height: 0.95;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.04em;
 		color: var(--color-oxblood);
 	}
 
 	.stat[data-size='md'] .stat__value {
-		font-size: clamp(2.4rem, 6vw, 3.4rem);
+		font-size: clamp(2.6rem, 6.5vw, 3.6rem);
 	}
 
 	.stat[data-size='lg'] .stat__value {
-		font-size: clamp(3.4rem, 9vw, 5.4rem);
+		font-size: clamp(3.6rem, 9.5vw, 5.75rem);
 	}
 
 	.stat[data-size='xl'] .stat__value {
-		font-size: clamp(4rem, 11vw, 6.5rem);
+		font-size: clamp(4.25rem, 12vw, 6.75rem);
 	}
 
 	.stat__label {
 		margin: 0;
-		font-size: 1.05rem;
-		line-height: 1.4;
-		max-width: 28ch;
+		font-family: var(--font-sans);
+		font-size: 1.125rem;
+		font-weight: 500;
+		line-height: 1.55;
+		letter-spacing: 0.01em;
+		max-width: 30ch;
 	}
 </style>

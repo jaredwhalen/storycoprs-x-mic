@@ -23,7 +23,7 @@
 <style>
 	.panel {
 		width: min(100%, var(--panel-max, 42rem));
-		padding: clamp(1.25rem, 3vw, 2rem);
+		padding: clamp(1.5rem, 3.5vw, 2.5rem);
 		border-radius: 0.2rem;
 	}
 

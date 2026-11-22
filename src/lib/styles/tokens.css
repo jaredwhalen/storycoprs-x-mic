@@ -8,16 +8,26 @@
 	--color-white: #ffffff;
 	--color-control: #9a9590;
 
-	--font-sans: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', sans-serif;
-	--font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-	/* Swap for StoryCorps-approved fonts when files/names are supplied */
+	/*
+	  Temporary web stack until StoryCorps-approved files/names arrive.
+	  Pattern (not brand claim): storycorps.org uses a geometric sans (Montserrat)
+	  for UI/body with serif reserved for rare display moments.
+	*/
+	--font-sans: 'Montserrat', 'Segoe UI', 'Helvetica Neue', sans-serif;
+	--font-display: var(--font-sans);
+	--font-quote: 'Fraunces', Georgia, 'Times New Roman', serif;
 
-	--nav-height: 4.25rem;
+	--nav-height: 4.75rem;
 	--content-max: 68rem;
-	--section-pad-y: clamp(3rem, 8vw, 6rem);
-	--section-pad-x: clamp(1.25rem, 4vw, 3rem);
+	--section-pad-y: clamp(4rem, 10vw, 8rem);
+	--section-pad-x: clamp(1.5rem, 5vw, 3.5rem);
+	--type-body: 1.125rem;
+	--leading-body: 1.7;
+	--leading-display: 1.18;
+	--tracking-ui: 0.02em;
+	--tracking-display: -0.015em;
 
-	--radius-soft: 0.35rem;
+	--radius-soft: 0.25rem;
 	--shadow-soft: 0 1px 0 rgba(48, 62, 72, 0.06);
 
 	color-scheme: light;

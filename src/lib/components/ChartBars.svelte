@@ -80,9 +80,10 @@
 
 <style>
 	.chart {
-		padding: 1.1rem 0;
+		padding: 1.35rem 0;
 		background: transparent;
 		border: none;
+		font-family: var(--font-sans);
 	}
 
 	.chart--scroll {
@@ -91,8 +92,12 @@
 	}
 
 	.chart__title {
-		margin: 0 0 1rem;
-		font-size: 1.05rem;
+		margin: 0 0 1.35rem;
+		font-family: var(--font-sans);
+		font-size: 1.1rem;
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
+		line-height: 1.35;
 	}
 
 	.chart__list {
@@ -100,23 +105,24 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 0.75rem;
+		gap: 1rem;
 	}
 
 	.chart__row {
 		display: grid;
-		grid-template-columns: minmax(6rem, 9rem) 1fr auto;
-		gap: 0.65rem;
+		grid-template-columns: minmax(6.5rem, 9.5rem) 1fr auto;
+		gap: 0.85rem;
 		align-items: center;
 		transition: opacity 200ms ease;
 	}
 
 	.chart__label {
-		font-size: 0.9rem;
+		font-size: 0.9375rem;
+		letter-spacing: 0.01em;
 	}
 
 	.chart__track {
-		height: 0.85rem;
+		height: 0.95rem;
 		background: color-mix(in srgb, var(--color-pale-stone) 80%, var(--color-charcoal));
 		overflow: hidden;
 	}

@@ -59,6 +59,7 @@
 		background: var(--color-charcoal);
 		color: var(--color-white);
 		box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+		font-family: var(--font-sans);
 	}
 
 	.nav__inner {
@@ -69,26 +70,26 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 1.25rem;
 	}
 
 	.nav__brands {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: 1rem;
 		min-width: 0;
 		text-decoration: none;
 		color: inherit;
 	}
 
 	.nav__logo {
-		width: clamp(5.5rem, 14vw, 8rem);
+		width: clamp(5.75rem, 14vw, 8.5rem);
 	}
 
 	.nav__logo :global(.placeholder) {
 		aspect-ratio: 3 / 1;
-		min-height: 2.1rem;
-		padding: 0.2rem 0.35rem;
+		min-height: 2.25rem;
+		padding: 0.25rem 0.4rem;
 		background: rgba(255, 255, 255, 0.08);
 		border-color: rgba(255, 255, 255, 0.25);
 		color: rgba(255, 255, 255, 0.85);
@@ -96,6 +97,7 @@
 
 	.nav__logo :global(.label) {
 		font-size: 0.55rem;
+		letter-spacing: var(--tracking-ui);
 	}
 
 	.nav__logo :global(.glyph) {
@@ -104,7 +106,7 @@
 
 	.nav__divider {
 		width: 1px;
-		height: 1.6rem;
+		height: 1.75rem;
 		background: rgba(255, 255, 255, 0.35);
 		flex-shrink: 0;
 	}
@@ -113,7 +115,12 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
-		gap: 0.5rem;
+		gap: 0.65rem;
+	}
+
+	.nav__actions :global(.btn) {
+		font-size: 0.8125rem;
+		letter-spacing: var(--tracking-ui);
 	}
 
 	@media (max-width: 720px) {
@@ -125,7 +132,8 @@
 		.nav__inner {
 			flex-direction: column;
 			align-items: stretch;
-			padding-block: 0.65rem;
+			padding-block: 0.85rem;
+			gap: 0.85rem;
 		}
 
 		.nav__actions {

@@ -79,13 +79,14 @@
 	}
 
 	.page__header {
-		margin-bottom: 2rem;
+		margin-bottom: 2.75rem;
 		max-width: 40rem;
 	}
 
 	.back {
-		margin: 0 0 0.75rem;
+		margin: 0 0 1rem;
 		font-size: 0.9rem;
+		letter-spacing: var(--tracking-ui);
 	}
 
 	.back a {
@@ -98,8 +99,12 @@
 	}
 
 	h1 {
-		margin: 0 0 0.75rem;
-		font-size: clamp(1.8rem, 4vw, 2.6rem);
+		margin: 0 0 0.9rem;
+		font-family: var(--font-sans);
+		font-size: clamp(1.95rem, 4vw, 2.75rem);
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
+		line-height: var(--leading-display);
 	}
 
 	.grid {
@@ -108,7 +113,7 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-		gap: 1.25rem;
+		gap: 1.75rem;
 	}
 
 	.card {
@@ -118,15 +123,18 @@
 	}
 
 	.card__body {
-		padding: 1rem 1rem 1.15rem;
+		padding: 1.25rem 1.2rem 1.4rem;
 		display: grid;
-		gap: 0.45rem;
+		gap: 0.6rem;
 		align-content: start;
 	}
 
 	.card__body h2 {
 		margin: 0;
-		font-size: 1.1rem;
+		font-family: var(--font-sans);
+		font-size: 1.15rem;
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
 	}
 
 	.meta {

@@ -292,22 +292,28 @@
 	}
 
 	.hero-title {
-		margin: 0 0 1rem;
+		margin: 0 0 1.35rem;
 		max-width: 16ch;
-		font-size: clamp(2.1rem, 5.5vw, 3.8rem);
-		line-height: 1.08;
+		font-family: var(--font-sans);
+		font-size: clamp(2.25rem, 5.6vw, 3.9rem);
+		font-weight: 600;
+		line-height: 1.12;
+		letter-spacing: var(--tracking-display);
 		color: var(--color-cream);
 		text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 	}
 
 	.hero-body {
 		max-width: 42ch;
-		font-size: clamp(1.05rem, 2vw, 1.25rem);
+		font-size: clamp(1.1rem, 2vw, 1.3rem);
+		font-weight: 400;
+		line-height: 1.65;
+		letter-spacing: 0.01em;
 		color: color-mix(in srgb, var(--color-cream) 82%, transparent);
 	}
 
 	.hero-source {
-		margin-top: 1.5rem;
+		margin-top: 2rem;
 		color: color-mix(in srgb, var(--color-cream) 55%, transparent);
 	}
 
@@ -330,8 +336,12 @@
 	}
 
 	.chart-stage-title {
-		margin: 0 0 0.75rem;
-		font-size: clamp(1.4rem, 3vw, 2rem);
+		margin: 0 0 1.15rem;
+		font-family: var(--font-sans);
+		font-size: clamp(1.5rem, 3.1vw, 2.15rem);
+		font-weight: 600;
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
 		max-width: 28ch;
 		margin-inline: auto;
 	}
@@ -367,20 +377,20 @@
 
 	.quotes {
 		display: grid;
-		gap: 1rem;
-		width: min(100%, 40rem);
+		gap: 1.5rem;
+		width: min(100%, 42rem);
 		margin-inline: auto;
 	}
 
 	.quotes--compact {
-		margin-top: 1rem;
+		margin-top: 1.35rem;
 	}
 
 	.stats-pair {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-		gap: 1.5rem;
-		margin-top: 0.5rem;
+		gap: 2rem;
+		margin-top: 0.75rem;
 	}
 
 	.columns {
@@ -389,12 +399,15 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-		gap: 1.25rem;
+		gap: 1.75rem;
 	}
 
 	.columns h3 {
-		margin: 0 0 0.4rem;
+		margin: 0 0 0.55rem;
+		font-family: var(--font-sans);
 		font-size: 1.05rem;
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
 	}
 
 	.experiment {
@@ -403,15 +416,17 @@
 		padding: 0;
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-		gap: 0.85rem;
+		gap: 1.15rem;
 	}
 
 	.experiment__card {
 		display: grid;
-		gap: 0.5rem;
+		gap: 0.7rem;
 		text-decoration: none;
 		color: inherit;
+		font-family: var(--font-sans);
 		font-weight: 600;
+		letter-spacing: var(--tracking-ui);
 	}
 
 	:global(.stage--stat .stat__value) {

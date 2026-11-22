@@ -42,7 +42,7 @@
 	.section {
 		position: relative;
 		padding: var(--section-pad-y) var(--section-pad-x);
-		border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 10%, transparent);
+		border-bottom: none;
 	}
 
 	.section--bg {
@@ -77,13 +77,17 @@
 	}
 
 	.section__headline {
-		margin: 0 0 1.25rem;
-		font-size: clamp(1.55rem, 3.2vw, 2.35rem);
-		max-width: 22ch;
+		margin: 0 0 1.75rem;
+		font-family: var(--font-sans);
+		font-size: clamp(1.7rem, 3.4vw, 2.55rem);
+		font-weight: 600;
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
+		max-width: 24ch;
 	}
 
 	.section__body {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1.75rem;
 	}
 </style>

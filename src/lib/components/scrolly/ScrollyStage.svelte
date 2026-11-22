@@ -141,7 +141,7 @@
 		z-index: 1;
 		display: grid;
 		align-content: center;
-		padding: clamp(1.25rem, 4vw, 3rem) var(--section-pad-x);
+		padding: clamp(1.75rem, 5vw, 3.75rem) var(--section-pad-x);
 		pointer-events: none;
 		opacity: var(--content-opacity, 1);
 		transform: translate3d(0, var(--content-shift, 0px), 0);

@@ -29,33 +29,33 @@
 <style>
 	.quote {
 		margin: 0;
-		max-width: 36rem;
-		padding: 1.25rem 1.35rem 1.1rem;
+		max-width: 38rem;
+		padding: 1.6rem 1.65rem 1.4rem;
 		background: var(--color-white);
 		border: 2px solid var(--color-olive);
-		border-radius: 1.4rem 1.4rem 1.4rem 0.35rem;
+		border-radius: 1.5rem 1.5rem 1.5rem 0.4rem;
 		box-shadow: var(--shadow-soft);
 	}
 
 	.quote[data-side='right'] {
 		margin-left: auto;
 		border-color: var(--color-oxblood);
-		border-radius: 1.4rem 1.4rem 0.35rem 1.4rem;
+		border-radius: 1.5rem 1.5rem 0.4rem 1.5rem;
 	}
 
 	.quote[data-side='center'] {
 		margin-inline: auto;
 		border-color: var(--color-charcoal);
-		border-radius: 1.5rem;
+		border-radius: 1.65rem;
 		text-align: center;
 	}
 
 	.quote--featured {
-		padding: 1.75rem 1.5rem 1.4rem;
+		padding: 2.15rem 1.85rem 1.75rem;
 	}
 
 	.quote--featured .quote__mark {
-		font-size: clamp(3.5rem, 8vw, 5.5rem);
+		font-size: clamp(3.75rem, 8vw, 5.75rem);
 		line-height: 0.7;
 		opacity: 0.9;
 	}
@@ -66,18 +66,21 @@
 
 	blockquote p {
 		margin: 0;
-		font-family: var(--font-display);
-		font-size: 1.08rem;
-		line-height: 1.45;
+		font-family: var(--font-sans);
+		font-size: 1.125rem;
+		font-weight: 500;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
 	}
 
 	.quote__mark {
 		display: block;
-		font-family: var(--font-display);
-		font-size: 2.4rem;
+		font-family: var(--font-quote);
+		font-size: 2.75rem;
+		font-weight: 700;
 		line-height: 0.8;
 		color: var(--color-olive);
-		margin-bottom: 0.35rem;
+		margin-bottom: 0.55rem;
 	}
 
 	.quote[data-side='right'] .quote__mark {
@@ -89,8 +92,11 @@
 	}
 
 	figcaption {
-		margin-top: 0.85rem;
-		font-size: 0.85rem;
+		margin-top: 1.1rem;
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		font-weight: 500;
+		letter-spacing: var(--tracking-ui);
 		color: color-mix(in srgb, var(--color-charcoal) 70%, transparent);
 	}
 </style>
