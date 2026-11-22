@@ -11,24 +11,22 @@
 	import ScrollyStage from '#lib/components/scrolly/ScrollyStage.svelte';
 	import SquiggleDivider from '#lib/components/scrolly/SquiggleDivider.svelte';
 	import StickyPanel from '#lib/components/scrolly/StickyPanel.svelte';
+	import { resolveSectionLayout } from '../lib/content/layoutTypes.ts';
+	import type { Section } from '../lib/content/types.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const copy = $derived(data.copy);
+	const layoutConfig = $derived(data.layout);
 	const nav = $derived(copy.nav ?? {});
 	const sections = $derived(copy.sections ?? []);
 
-	function isImmersive(role?: string, background?: boolean | string): boolean {
-		const hasBg = Boolean(background);
-		return (
-			role === 'hero' ||
-			role === 'stat' ||
-			role === 'chart' ||
-			role === 'close' ||
-			role === 'stats_pair' ||
-			((role === 'quotes' || role === 'quote_feature') && hasBg)
-		);
+	function mediaLabel(section: Section): string {
+		if (section.media_note) return section.media_note;
+		if (section.role === 'hero') return '[Placeholder: hero video loop]';
+		if (section.role === 'close') return '[Placeholder: closing background image]';
+		return '[Placeholder: section background image]';
 	}
 </script>
 
@@ -46,101 +44,126 @@
 
 <main class="tale">
 	{#each sections as section, i (section.id ?? section.slug)}
-		{#if i > 0}
-			<SquiggleDivider index={i - 1} />
+		{@const resolved = resolveSectionLayout(layoutConfig, section)}
+		{#if resolved.squiggleBefore}
+			<SquiggleDivider
+				index={resolved.squiggle.index ?? i}
+				variant={resolved.squiggle.variant}
+				tone={resolved.squiggle.tone}
+			/>
 		{/if}
-		{#if section.role === 'hero'}
-			<ScrollyStage id={section.id} slug={section.slug} height="145vh" mode="media">
+
+		{#if resolved.treatment === 'stage'}
+			<ScrollyStage
+				id={section.id}
+				slug={section.slug}
+				height={resolved.stage.height}
+				mode={resolved.stage.mode}
+				class={resolved.stageClass}
+			>
 				{#snippet background()}
-					<FullBleedMedia
-						kind="video"
-						label={section.media_note ?? '[Placeholder: hero video loop]'}
-						tone="charcoal"
-						overlay="dark"
-						blend
-					/>
-				{/snippet}
-				{#snippet children(_progress)}
-					<StickyPanel tone="transparent" align="left" width="wide">
-						<h1 class="hero-title">{section.headline}</h1>
-						{#if section.dek}
-							<p class="hero-dek placeholder-copy">{section.dek}</p>
-						{/if}
-						{#if section.source}
-							<p class="source-note hero-source">{section.source}</p>
-						{/if}
-					</StickyPanel>
-				{/snippet}
-			</ScrollyStage>
-		{:else if section.role === 'stat'}
-			<ScrollyStage id={section.id} slug={section.slug} height="135vh" mode="flow" class="stage--stat">
-				{#snippet background()}
-					<div class="accent accent--stat" aria-hidden="true"></div>
-				{/snippet}
-				{#snippet children(_progress)}
-					<StickyPanel tone="transparent" align="center" width="narrow">
-						{#if section.headline}
-							<p class="stage-kicker">{section.headline}</p>
-						{/if}
-						{#if section.body}
-							<p class="placeholder-copy stage-lead">{section.body}</p>
-						{/if}
-						<StatCallout value={section.stat_value} label={section.stat_label} size="xl" />
-						{#if section.source}
-							<p class="source-note">{section.source}</p>
-						{/if}
-					</StickyPanel>
-				{/snippet}
-			</ScrollyStage>
-		{:else if section.role === 'stats_pair'}
-			<ScrollyStage id={section.id} slug={section.slug} height="130vh" mode="flow" class="stage--pair">
-				{#snippet background()}
-					<div class="accent accent--pair" aria-hidden="true"></div>
-				{/snippet}
-				{#snippet children(_progress)}
-					<StickyPanel tone="transparent" align="center" width="wide">
-						{#if section.headline}
-							<h2>{section.headline}</h2>
-						{/if}
-						{#if section.body}
-							<p class="placeholder-copy">{section.body}</p>
-						{/if}
-						<div class="stats-pair">
-							<StatCallout value={section.stat_value} label={section.stat_label} size="lg" />
-							<StatCallout
-								value={section.stat_value_secondary}
-								label={section.stat_label_secondary}
-								size="lg"
-							/>
-						</div>
-						{#if section.source}
-							<p class="source-note">{section.source}</p>
-						{/if}
-					</StickyPanel>
-				{/snippet}
-			</ScrollyStage>
-		{:else if section.role === 'chart'}
-			<ScrollyStage id={section.id} slug={section.slug} height="175vh" mode="flow" class="stage--chart">
-				{#snippet background()}
-					<div class="accent accent--chart" aria-hidden="true"></div>
+					{#if resolved.media}
+						<FullBleedMedia
+							kind={resolved.media.kind}
+							label={mediaLabel(section)}
+							tone={resolved.media.tone}
+							overlay={resolved.media.overlay}
+							blend={resolved.media.blend}
+						/>
+					{:else if resolved.accent}
+						<div class={['accent', `accent--${resolved.accent}`]} aria-hidden="true"></div>
+					{/if}
 				{/snippet}
 				{#snippet children(progress)}
-					<StickyPanel tone="transparent" align="center" width="wide">
-						{#if section.headline}
-							<h2 class="chart-stage-title">{section.headline}</h2>
-						{/if}
-						{#if section.body}
-							<p class="placeholder-copy stage-lead">{section.body}</p>
-						{/if}
-						<ChartBars
-							title={section.chart_title ?? section.headline}
-							bars={section.bars ?? []}
-							{progress}
-							scrollTied
-						/>
-						{#if (section.quotes ?? []).length}
-							<div class="quotes quotes--compact" style:opacity={Math.min(1, Math.max(0, (progress - 0.35) / 0.35))}>
-								{#each section.quotes ?? [] as quote, i (quote.id ?? i)}
+					<StickyPanel
+						tone={resolved.panel.tone}
+						align={resolved.panel.align}
+						width={resolved.panel.width}
+					>
+						{#if section.role === 'hero'}
+							<h1 class="hero-title">{section.headline}</h1>
+							{#if section.dek}
+								<p class="hero-dek placeholder-copy">{section.dek}</p>
+							{/if}
+							{#if section.source}
+								<p class="source-note hero-source">{section.source}</p>
+							{/if}
+						{:else if section.role === 'stat'}
+							{#if section.headline}
+								<p class="stage-kicker">{section.headline}</p>
+							{/if}
+							{#if section.body}
+								<p class="placeholder-copy stage-lead">{section.body}</p>
+							{/if}
+							<StatCallout value={section.stat_value} label={section.stat_label} size="xl" />
+							{#if section.source}
+								<p class="source-note">{section.source}</p>
+							{/if}
+						{:else if section.role === 'stats_pair'}
+							{#if section.headline}
+								<h2>{section.headline}</h2>
+							{/if}
+							{#if section.body}
+								<p class="placeholder-copy">{section.body}</p>
+							{/if}
+							<div class="stats-pair">
+								<StatCallout value={section.stat_value} label={section.stat_label} size="lg" />
+								<StatCallout
+									value={section.stat_value_secondary}
+									label={section.stat_label_secondary}
+									size="lg"
+								/>
+							</div>
+							{#if section.source}
+								<p class="source-note">{section.source}</p>
+							{/if}
+						{:else if section.role === 'chart'}
+							{#if section.headline}
+								<h2 class="chart-stage-title">{section.headline}</h2>
+							{/if}
+							{#if section.body}
+								<p class="placeholder-copy stage-lead">{section.body}</p>
+							{/if}
+							<ChartBars
+								title={section.chart_title ?? section.headline}
+								bars={section.bars ?? []}
+								{progress}
+								scrollTied={resolved.chart.scrollTied}
+							/>
+							{#if (section.quotes ?? []).length}
+								<div
+									class="quotes quotes--compact"
+									style:opacity={Math.min(1, Math.max(0, (progress - 0.35) / 0.35))}
+								>
+									{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
+										<QuoteBubble
+											text={quote.text}
+											attribution={quote.attribution}
+											side={quote.side}
+											featured={Boolean(quote.featured)}
+										/>
+									{/each}
+								</div>
+							{/if}
+							{#if section.source}
+								<p class="source-note">{section.source}</p>
+							{/if}
+						{:else if section.role === 'quotes' || section.role === 'quote_feature'}
+							{#if section.headline}
+								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
+							{/if}
+							{#if section.body}
+								<p
+									class={[
+										'placeholder-copy',
+										resolved.textOnMedia && 'on-media-copy'
+									]}
+								>
+									{section.body}
+								</p>
+							{/if}
+							<div class="quotes" style:opacity={0.45 + progress * 0.55}>
+								{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
 									<QuoteBubble
 										text={quote.text}
 										attribution={quote.attribution}
@@ -149,80 +172,63 @@
 									/>
 								{/each}
 							</div>
-						{/if}
-						{#if section.source}
-							<p class="source-note">{section.source}</p>
-						{/if}
-					</StickyPanel>
-				{/snippet}
-			</ScrollyStage>
-		{:else if (section.role === 'quotes' || section.role === 'quote_feature') && Boolean(section.background)}
-			<ScrollyStage id={section.id} slug={section.slug} height="155vh" mode="media" class="stage--quote-bg">
-				{#snippet background()}
-					<FullBleedMedia
-						kind="bg"
-						label="[Placeholder: section background image]"
-						tone={section.role === 'quote_feature' ? 'olive' : 'oxblood'}
-						overlay="dark"
-						blend
-					/>
-				{/snippet}
-				{#snippet children(progress)}
-					<StickyPanel tone="transparent" align="center" width="wide">
-						{#if section.headline}
-							<h2 class="on-media-title">{section.headline}</h2>
-						{/if}
-						{#if section.body}
-							<p class="placeholder-copy on-media-copy">{section.body}</p>
-						{/if}
-						<div class="quotes" style:opacity={0.45 + progress * 0.55}>
-							{#each section.quotes ?? [] as quote, i (quote.id ?? i)}
-								<QuoteBubble
-									text={quote.text}
-									attribution={quote.attribution}
-									side={quote.side}
-									featured={Boolean(quote.featured)}
-								/>
-							{/each}
-						</div>
-						{#if section.source}
-							<p class="source-note on-media-source">{section.source}</p>
-						{/if}
-					</StickyPanel>
-				{/snippet}
-			</ScrollyStage>
-		{:else if section.role === 'close'}
-			<ScrollyStage id={section.id} slug={section.slug} height="140vh" mode="media" class="stage--close">
-				{#snippet background()}
-					<FullBleedMedia
-						kind="bg"
-						label="[Placeholder: closing background image]"
-						tone="oxblood"
-						overlay="dark"
-						blend
-					/>
-				{/snippet}
-				{#snippet children(_progress)}
-					<StickyPanel tone="transparent" align="center" width="narrow">
-						{#if section.headline}
-							<h2 class="on-media-title">{section.headline}</h2>
-						{/if}
-						{#if section.body}
-							<p class="placeholder-copy on-media-copy">{section.body}</p>
-						{/if}
-						<p class="placeholder-copy on-media-copy" id="download-report">
-							{section.cta_note ?? '[Placeholder: report download CTA]'}
-						</p>
-						<a class="btn" href={section.cta_href || '#'}
-							>{section.cta_label ?? 'Download the report'}</a
-						>
-						{#if section.source}
-							<p class="source-note on-media-source">{section.source}</p>
+							{#if section.source}
+								<p
+									class={['source-note', resolved.textOnMedia && 'on-media-source']}
+								>
+									{section.source}
+								</p>
+							{/if}
+						{:else if section.role === 'close'}
+							{#if section.headline}
+								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
+							{/if}
+							{#if section.body}
+								<p
+									class={[
+										'placeholder-copy',
+										resolved.textOnMedia && 'on-media-copy'
+									]}
+								>
+									{section.body}
+								</p>
+							{/if}
+							<p
+								class={['placeholder-copy', resolved.textOnMedia && 'on-media-copy']}
+								id="download-report"
+							>
+								{section.cta_note ?? '[Placeholder: report download CTA]'}
+							</p>
+							<a class="btn" href={section.cta_href || '#'}
+								>{section.cta_label ?? 'Download the report'}</a
+							>
+							{#if section.source}
+								<p
+									class={['source-note', resolved.textOnMedia && 'on-media-source']}
+								>
+									{section.source}
+								</p>
+							{/if}
+						{:else}
+							{#if section.headline}
+								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
+							{/if}
+							{#if section.body}
+								<p
+									class={[
+										'placeholder-copy',
+										resolved.textOnMedia && 'on-media-copy'
+									]}
+								>
+									{section.body}
+								</p>
+							{/if}
+							<p class="placeholder-copy">[Placeholder: unknown section role — {section.role}]</p>
 						{/if}
 					</StickyPanel>
 				{/snippet}
 			</ScrollyStage>
-		{:else if !isImmersive(section.role, section.background)}
+		{:else}
 			<ChapterBlock
 				id={section.id}
 				slug={section.slug}
@@ -236,7 +242,7 @@
 						<p class="placeholder-copy reveal-child">{section.body}</p>
 					{/if}
 					<div class="quotes">
-						{#each section.quotes ?? [] as quote, i (quote.id ?? i)}
+						{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
 							<QuoteBubble
 								text={quote.text}
 								attribution={quote.attribution}
@@ -250,7 +256,7 @@
 						<p class="placeholder-copy reveal-child">{section.body}</p>
 					{/if}
 					<ul class="columns">
-						{#each section.columns ?? [] as col, i (col.id ?? i)}
+						{#each section.columns ?? [] as col, ci (col.id ?? ci)}
 							<li>
 								<h3>{col.title ?? '[Placeholder: method]'}</h3>
 								<p class="placeholder-copy">{col.body ?? '[Placeholder: method description]'}</p>

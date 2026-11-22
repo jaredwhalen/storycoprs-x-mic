@@ -1,0 +1,247 @@
+{
+	"_comment": "ArchieML (copy.aml / Google Doc) = client copy only. This file = local scrolly/slide presentation controls (stage heights, media tone, panel align, accents, squiggles). Edit by section slug; omit a field to inherit defaults.",
+	"defaults": {
+		"treatment": "chapter",
+		"squiggleBefore": true,
+		"stage": {
+			"height": "140vh",
+			"mode": "flow"
+		},
+		"panel": {
+			"tone": "transparent",
+			"align": "center",
+			"width": "wide"
+		},
+		"chart": {
+			"scrollTied": true
+		},
+		"textOnMedia": false
+	},
+	"sections": {
+		"hero": {
+			"treatment": "stage",
+			"squiggleBefore": false,
+			"stage": {
+				"height": "145vh",
+				"mode": "media"
+			},
+			"media": {
+				"kind": "video",
+				"tone": "charcoal",
+				"overlay": "dark",
+				"blend": true
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "left",
+				"width": "wide"
+			},
+			"textOnMedia": true
+		},
+		"learn-across-difference": {
+			"treatment": "stage",
+			"stage": {
+				"height": "135vh",
+				"mode": "flow"
+			},
+			"stageClass": "stage--stat",
+			"accent": "stat",
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "narrow"
+			}
+		},
+		"typology": {
+			"treatment": "chapter"
+		},
+		"focus-groups": {
+			"treatment": "stage",
+			"stage": {
+				"height": "155vh",
+				"mode": "media"
+			},
+			"stageClass": "stage--quote-bg",
+			"media": {
+				"kind": "bg",
+				"tone": "oxblood",
+				"overlay": "dark",
+				"blend": true
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			},
+			"textOnMedia": true
+		},
+		"connection-parts": {
+			"treatment": "stage",
+			"stage": {
+				"height": "130vh",
+				"mode": "flow"
+			},
+			"stageClass": "stage--pair",
+			"accent": "pair",
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			}
+		},
+		"belonging": {
+			"treatment": "stage",
+			"stage": {
+				"height": "130vh",
+				"mode": "flow"
+			},
+			"stageClass": "stage--pair",
+			"accent": "pair",
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			}
+		},
+		"methods": {
+			"treatment": "chapter"
+		},
+		"experiment-setup": {
+			"treatment": "chapter"
+		},
+		"positive-difference": {
+			"treatment": "stage",
+			"stage": {
+				"height": "175vh",
+				"mode": "flow"
+			},
+			"stageClass": "stage--chart",
+			"accent": "chart",
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			},
+			"chart": {
+				"scrollTied": true
+			}
+		},
+		"community-involvement": {
+			"treatment": "stage",
+			"stage": {
+				"height": "175vh",
+				"mode": "flow"
+			},
+			"stageClass": "stage--chart",
+			"accent": "chart",
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			},
+			"chart": {
+				"scrollTied": true
+			}
+		},
+		"comfort-volunteering": {
+			"treatment": "stage",
+			"stage": {
+				"height": "175vh",
+				"mode": "flow"
+			},
+			"stageClass": "stage--chart",
+			"accent": "chart",
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			},
+			"chart": {
+				"scrollTied": true
+			}
+		},
+		"audrey": {
+			"treatment": "stage",
+			"stage": {
+				"height": "155vh",
+				"mode": "media"
+			},
+			"stageClass": "stage--quote-bg",
+			"media": {
+				"kind": "bg",
+				"tone": "olive",
+				"overlay": "dark",
+				"blend": true
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			},
+			"textOnMedia": true
+		},
+		"large-quotes": {
+			"treatment": "chapter"
+		},
+		"next-steps": {
+			"treatment": "stage",
+			"stage": {
+				"height": "155vh",
+				"mode": "media"
+			},
+			"stageClass": "stage--quote-bg",
+			"media": {
+				"kind": "bg",
+				"tone": "oxblood",
+				"overlay": "dark",
+				"blend": true
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			},
+			"textOnMedia": true
+		},
+		"regional-markets": {
+			"treatment": "chapter"
+		},
+		"regional-ctr": {
+			"treatment": "stage",
+			"stage": {
+				"height": "175vh",
+				"mode": "flow"
+			},
+			"stageClass": "stage--chart",
+			"accent": "chart",
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
+			},
+			"chart": {
+				"scrollTied": true
+			}
+		},
+		"close": {
+			"treatment": "stage",
+			"stage": {
+				"height": "140vh",
+				"mode": "media"
+			},
+			"stageClass": "stage--close",
+			"media": {
+				"kind": "bg",
+				"tone": "oxblood",
+				"overlay": "dark",
+				"blend": true
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "narrow"
+			},
+			"textOnMedia": true
+		}
+	}
+}
