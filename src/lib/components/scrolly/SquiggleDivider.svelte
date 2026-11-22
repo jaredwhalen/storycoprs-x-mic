@@ -66,14 +66,16 @@
 	let drawn = $state(false);
 	let pathLength = $state(900);
 
+	/**
+	 * Measure path length for CSS dash vars only.
+	 * Never set inline strokeDashoffset — that overrides `.squiggle__svg--drawn`
+	 * and leaves the line invisible.
+	 */
 	const observe: Attachment<SVGSVGElement> = (svg) => {
 		const path = svg.querySelector('path');
 		if (!(path instanceof SVGPathElement)) return;
 
-		const length = path.getTotalLength();
-		pathLength = length;
-		path.style.strokeDasharray = String(length);
-		path.style.strokeDashoffset = String(length);
+		pathLength = Math.max(1, path.getTotalLength());
 
 		const reduced =
 			typeof window !== 'undefined' &&
@@ -81,15 +83,13 @@
 
 		if (reduced) {
 			drawn = true;
-			path.style.strokeDashoffset = '0';
 			return;
 		}
 
 		const io = new IntersectionObserver(
 			(entries) => {
 				for (const entry of entries) {
-					const ratio = entry.intersectionRatio;
-					if (entry.isIntersecting && ratio > 0.2) {
+					if (entry.isIntersecting && entry.intersectionRatio > 0.15) {
 						drawn = true;
 						if (once) io.unobserve(svg);
 					} else if (!once && !entry.isIntersecting) {
@@ -97,7 +97,7 @@
 					}
 				}
 			},
-			{ threshold: [0, 0.2, 0.45, 0.7], rootMargin: '0px 0px -8% 0px' }
+			{ threshold: [0, 0.15, 0.35, 0.6], rootMargin: '0px 0px -6% 0px' }
 		);
 
 		io.observe(svg);
@@ -111,9 +111,17 @@
 		class={['squiggle__svg', { 'squiggle__svg--drawn': drawn }]}
 		viewBox="0 0 800 80"
 		preserveAspectRatio="xMidYMid meet"
-		style:--path-length={String(pathLength)}
+		style:--path-length="{pathLength}"
 	>
-		<path {d} fill="none" stroke={stroke} stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+		<path
+			{d}
+			fill="none"
+			stroke={stroke}
+			stroke-width="3.25"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			vector-effect="non-scaling-stroke"
+		/>
 	</svg>
 </div>
 
@@ -121,23 +129,28 @@
 	.squiggle {
 		display: grid;
 		place-items: center;
-		width: min(100%, 44rem);
-		margin: clamp(-0.5rem, -1vw, 0) auto;
-		padding-block: clamp(0.75rem, 2.5vw, 1.75rem);
+		width: min(100%, 48rem);
+		margin-inline: auto;
+		padding-block: clamp(1rem, 3vw, 2rem);
 		padding-inline: var(--section-pad-x);
 		pointer-events: none;
+		position: relative;
+		z-index: 2;
 	}
 
 	.squiggle__svg {
 		width: 100%;
 		height: auto;
+		min-height: 2.75rem;
 		overflow: visible;
+		display: block;
 	}
 
 	.squiggle__svg path {
+		/* CSS-only dash animation — no competing inline styles */
 		stroke-dasharray: var(--path-length);
 		stroke-dashoffset: var(--path-length);
-		transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+		transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.squiggle__svg--drawn path {
