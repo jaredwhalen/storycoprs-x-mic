@@ -29,19 +29,18 @@
 		children?: Snippet;
 	} = $props();
 
+	/** Site-root paths under `static/` → `$app/paths` asset URL. */
 	function staticUrl(path: string): string {
 		if (!path) return '';
-		const cleaned = (path.startsWith('/') ? path.slice(1) : path) as
-			| 'media/hero/hero-loop.mp4'
-			| 'media/hero/hero-loop.webm'
-			| 'media/hero/hero-poster.jpg';
-		return asset(cleaned);
+		const cleaned = path.startsWith('/') ? path.slice(1) : path;
+		return asset(cleaned as Parameters<typeof asset>[0]);
 	}
 
-	const videoSrc = $derived(staticUrl(src));
+	const mediaSrc = $derived(staticUrl(src));
 	const videoWebm = $derived(staticUrl(srcWebm));
 	const posterSrc = $derived(staticUrl(poster));
-	const hasVideo = $derived(kind === 'video' && Boolean(videoSrc || videoWebm));
+	const hasVideo = $derived(kind === 'video' && Boolean(mediaSrc || videoWebm));
+	const hasImage = $derived((kind === 'image' || kind === 'bg') && Boolean(mediaSrc));
 </script>
 
 <div
@@ -67,8 +66,8 @@
 				{#if videoWebm}
 					<source src={videoWebm} type="video/webm" />
 				{/if}
-				{#if videoSrc}
-					<source src={videoSrc} type="video/mp4" />
+				{#if mediaSrc}
+					<source src={mediaSrc} type="video/mp4" />
 				{/if}
 			</video>
 		{:else if kind === 'video'}
@@ -80,6 +79,8 @@
 					<span>muted · silent · no controls</span>
 				</div>
 			</div>
+		{:else if hasImage}
+			<img class="bleed__image" src={mediaSrc} alt="" aria-hidden="true" />
 		{:else}
 			<PlaceholderMedia kind={kind === 'image' ? 'image' : 'bg'} {label} fill {tone} />
 		{/if}
@@ -123,7 +124,8 @@
 		padding: 0;
 	}
 
-	.bleed__video {
+	.bleed__video,
+	.bleed__image {
 		display: block;
 		width: 100%;
 		height: 100%;
