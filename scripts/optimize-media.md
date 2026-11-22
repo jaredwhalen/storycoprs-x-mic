@@ -18,6 +18,49 @@ Log exact commands used to optimize videos and images for the web so they can be
 | 2026-11-22 | cursor agent | `admin/Original Media/hero/storycorps-mic-report-hero-original.mp4` (21 022 061 B, 1920×1080, ~17.8 s, ~9.4 Mbps) | `static/media/hero/hero-loop.mp4` (6 988 344 B, 1280×720, silent H.264) | see commands below | CRF 22 @ 720p to limit macroblocking on angle-grinder sparks; stripped audio |
 | 2026-11-22 | cursor agent | same | `static/media/hero/hero-loop.webm` (6 346 307 B, 1280×720, VP9) | see below | secondary `<source>` |
 | 2026-11-22 | cursor agent | `hero-loop.mp4` | `static/media/hero/hero-poster.jpg` (157 334 B) | see below | frame at ~1 s |
+| 2026-11-22 | cursor agent | `admin/Original Media/typology-icons/*.png` (6× 89×89 RGB, interim low-res) | `static/media/typology/*.png` | see typology commands below | strip + PNG compress; **hi-res replacements still needed** |
+
+## Typology icons — exact commands (2026-11-22)
+
+**Interim low-res (89×89).** Upload order was not card order — mapped by symbolism (wall/X/?/neutral/smile/heart) to Dismissive→Eager script labels. Hi-res masters expected later; re-run strip step (or replace files) when they arrive.
+
+Untouched originals (copy only; `admin/Original Media/` is gitignored):
+
+```bash
+UPLOAD="/path/to/uploads/typology-icons"
+ORIG="admin/Original Media/typology-icons"
+mkdir -p "$ORIG" "static/media/typology"
+
+cp "$UPLOAD/04.png" "$ORIG/dismissive-x.png"              # X → Dismissive
+cp "$UPLOAD/02.png" "$ORIG/reluctant-neutral-face.png"    # neutral face → Reluctant
+cp "$UPLOAD/03.png" "$ORIG/uncertain-question.png"        # ? → Uncertain
+cp "$UPLOAD/05.png" "$ORIG/open-smile.png"                # smile → Open
+cp "$UPLOAD/01.png" "$ORIG/obstructed-wall.png"           # wall → Obstructed
+cp "$UPLOAD/06.png" "$ORIG/eager-heart.png"               # heart → Eager
+```
+
+Web PNGs (no upscale; strip metadata + max PNG compression):
+
+```bash
+ORIG="admin/Original Media/typology-icons"
+WEB="static/media/typology"
+for name in dismissive-x reluctant-neutral-face uncertain-question open-smile obstructed-wall eager-heart; do
+  magick "$ORIG/${name}.png" -strip \
+    -define png:compression-level=9 -define png:compression-filter=5 \
+    "$WEB/${name}.png"
+done
+```
+
+### Typology size summary
+
+| File | Original B | Web B |
+| --- | ---: | ---: |
+| `dismissive-x.png` | 4683 | 4215 |
+| `reluctant-neutral-face.png` | 4064 | 3938 |
+| `uncertain-question.png` | 3628 | 3471 |
+| `open-smile.png` | 3939 | 3821 |
+| `obstructed-wall.png` | 4927 | 4766 |
+| `eager-heart.png` | 3879 | 3720 |
 
 ## Hero loop — exact commands (2026-11-22)
 

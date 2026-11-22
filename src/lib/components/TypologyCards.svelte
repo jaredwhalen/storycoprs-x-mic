@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import type { Card } from '../content/types.ts';
-	import { mediaLabel, realText } from '../content/text.ts';
+	import { isPlaceholder, mediaLabel, realText } from '../content/text.ts';
 	import PlaceholderMedia from './PlaceholderMedia.svelte';
 
 	let {
@@ -17,6 +18,13 @@
 		if (!id) return;
 		selected = selected === id ? null : id;
 	}
+
+	/** Site-root paths from copy (`/media/...`) → `$app/paths` asset URL. */
+	function iconUrl(icon: string | undefined): string | undefined {
+		const path = realText(icon);
+		if (!path || isPlaceholder(path) || !path.startsWith('/')) return undefined;
+		return asset(path.slice(1) as Parameters<typeof asset>[0]);
+	}
 </script>
 
 <div class="typology">
@@ -26,6 +34,7 @@
 
 	<ul class="typology__grid">
 		{#each cards as card (card.id ?? card.label)}
+			{@const src = iconUrl(card.icon)}
 			<li>
 				<button
 					type="button"
@@ -35,12 +44,27 @@
 					aria-pressed={selected === card.id}
 				>
 					<div class="card__icon">
-						<PlaceholderMedia
-							kind="icon"
-							label={mediaLabel(card.icon, '[Placeholder: typology icon]')}
-							aspect="1 / 1"
-							tone={card.color === 'oxblood' ? 'oxblood' : card.color === 'slate' ? 'charcoal' : 'olive'}
-						/>
+						{#if src}
+							<img
+								class="card__icon-img"
+								{src}
+								alt=""
+								width="89"
+								height="89"
+								decoding="async"
+							/>
+						{:else}
+							<PlaceholderMedia
+								kind="icon"
+								label={mediaLabel(card.icon, '[Placeholder: typology icon]')}
+								aspect="1 / 1"
+								tone={card.color === 'oxblood'
+									? 'oxblood'
+									: card.color === 'slate'
+										? 'charcoal'
+										: 'olive'}
+							/>
+						{/if}
 					</div>
 					{#if realText(card.label)}
 						<span class="card__label">{card.label}</span>
@@ -106,6 +130,15 @@
 
 	.card__icon {
 		width: 3rem;
+	}
+
+	.card__icon-img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		object-fit: contain;
+		border-radius: 0.35rem;
 	}
 
 	.card__label {

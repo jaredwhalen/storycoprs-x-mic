@@ -32,32 +32,32 @@ body: More in Common’s Connection Opportunity report identified six approaches
 id: dismissive
 label: Dismissive
 color: olive
-icon: [Placeholder: typology icon]
+icon: /media/typology/dismissive-x.png
 summary: Connect infrequently and have little interest in doing more. They tend to feel less belonging in their communities and less confidence interacting with people who are different from them.
 id: reluctant
 label: Reluctant
 color: slate
-icon: [Placeholder: typology icon]
+icon: /media/typology/reluctant-neutral-face.png
 summary: Connect somewhat often but have little interest in doing more. They tend to feel less community belonging, experience anxiety about interacting across differences, and lack energy for more connection.
 id: uncertain
 label: Uncertain
 color: oxblood
-icon: [Placeholder: typology icon]
+icon: /media/typology/uncertain-question.png
 summary: Have moderate interest in connecting and feel somewhat confident doing so. Their sense of community belonging and curiosity about others are more limited. A lack of opportunity is their main barrier.
 id: open
 label: Open
 color: olive
-icon: [Placeholder: typology icon]
+icon: /media/typology/open-smile.png
 summary: Already connect often and are interested in doing more. They feel some community belonging and responsibility to connect, alongside curiosity and confidence interacting across differences.
 id: obstructed
 label: Obstructed
 color: slate
-icon: [Placeholder: typology icon]
+icon: /media/typology/obstructed-wall.png
 summary: Are very interested in connecting and feel confident interacting across differences. They feel connected to their communities, but lack opportunities to meet people from different backgrounds.
 id: eager
 label: Eager
 color: oxblood
-icon: [Placeholder: typology icon]
+icon: /media/typology/eager-heart.png
 summary: Connect very often and are extremely interested in doing more. They feel strong community belonging and responsibility to connect, and are highly curious and confident interacting across differences.
 []
 source: More in Common, The Connection Opportunity, March 2025.
