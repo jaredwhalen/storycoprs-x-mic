@@ -46,13 +46,14 @@
 <main class="tale">
 	{#each sections as section (section.id ?? section.slug)}
 		{#if section.role === 'hero'}
-			<ScrollyStage id={section.id} slug={section.slug} height="165vh">
+			<ScrollyStage id={section.id} slug={section.slug} height="145vh" mode="media">
 				{#snippet background()}
 					<FullBleedMedia
 						kind="video"
 						label={section.media_note ?? '[Placeholder: hero video loop]'}
 						tone="charcoal"
 						overlay="dark"
+						blend
 					/>
 				{/snippet}
 				{#snippet children(_progress)}
@@ -68,9 +69,9 @@
 				{/snippet}
 			</ScrollyStage>
 		{:else if section.role === 'stat'}
-			<ScrollyStage id={section.id} slug={section.slug} height="160vh" class="stage--stat">
+			<ScrollyStage id={section.id} slug={section.slug} height="135vh" mode="flow" class="stage--stat">
 				{#snippet background()}
-					<div class="wash wash--stat" aria-hidden="true"></div>
+					<div class="accent accent--stat" aria-hidden="true"></div>
 				{/snippet}
 				{#snippet children(_progress)}
 					<StickyPanel tone="transparent" align="center" width="narrow">
@@ -88,12 +89,12 @@
 				{/snippet}
 			</ScrollyStage>
 		{:else if section.role === 'stats_pair'}
-			<ScrollyStage id={section.id} slug={section.slug} height="155vh" class="stage--pair">
+			<ScrollyStage id={section.id} slug={section.slug} height="130vh" mode="flow" class="stage--pair">
 				{#snippet background()}
-					<div class="wash wash--pair" aria-hidden="true"></div>
+					<div class="accent accent--pair" aria-hidden="true"></div>
 				{/snippet}
 				{#snippet children(_progress)}
-					<StickyPanel tone="glass" align="center" width="wide">
+					<StickyPanel tone="transparent" align="center" width="wide">
 						{#if section.headline}
 							<h2>{section.headline}</h2>
 						{/if}
@@ -115,9 +116,9 @@
 				{/snippet}
 			</ScrollyStage>
 		{:else if section.role === 'chart'}
-			<ScrollyStage id={section.id} slug={section.slug} height="210vh" class="stage--chart">
+			<ScrollyStage id={section.id} slug={section.slug} height="175vh" mode="flow" class="stage--chart">
 				{#snippet background()}
-					<div class="wash wash--chart" aria-hidden="true"></div>
+					<div class="accent accent--chart" aria-hidden="true"></div>
 				{/snippet}
 				{#snippet children(progress)}
 					<StickyPanel tone="transparent" align="center" width="wide">
@@ -134,7 +135,7 @@
 							scrollTied
 						/>
 						{#if (section.quotes ?? []).length}
-							<div class="quotes quotes--compact" style:opacity={0.35 + progress * 0.65}>
+							<div class="quotes quotes--compact" style:opacity={Math.min(1, Math.max(0, (progress - 0.35) / 0.35))}>
 								{#each section.quotes ?? [] as quote, i (quote.text ?? i)}
 									<QuoteBubble
 										text={quote.text}
@@ -152,24 +153,25 @@
 				{/snippet}
 			</ScrollyStage>
 		{:else if (section.role === 'quotes' || section.role === 'quote_feature') && Boolean(section.background)}
-			<ScrollyStage id={section.id} slug={section.slug} height="190vh" class="stage--quote-bg">
+			<ScrollyStage id={section.id} slug={section.slug} height="155vh" mode="media" class="stage--quote-bg">
 				{#snippet background()}
 					<FullBleedMedia
 						kind="bg"
 						label="[Placeholder: section background image]"
 						tone={section.role === 'quote_feature' ? 'olive' : 'oxblood'}
 						overlay="dark"
+						blend
 					/>
 				{/snippet}
 				{#snippet children(progress)}
-					<StickyPanel tone="glass" align="center" width="wide">
+					<StickyPanel tone="transparent" align="center" width="wide">
 						{#if section.headline}
-							<h2>{section.headline}</h2>
+							<h2 class="on-media-title">{section.headline}</h2>
 						{/if}
 						{#if section.body}
-							<p class="placeholder-copy">{section.body}</p>
+							<p class="placeholder-copy on-media-copy">{section.body}</p>
 						{/if}
-						<div class="quotes" style:opacity={0.4 + progress * 0.6}>
+						<div class="quotes" style:opacity={0.45 + progress * 0.55}>
 							{#each section.quotes ?? [] as quote, i (quote.text ?? i)}
 								<QuoteBubble
 									text={quote.text}
@@ -180,37 +182,38 @@
 							{/each}
 						</div>
 						{#if section.source}
-							<p class="source-note">{section.source}</p>
+							<p class="source-note on-media-source">{section.source}</p>
 						{/if}
 					</StickyPanel>
 				{/snippet}
 			</ScrollyStage>
 		{:else if section.role === 'close'}
-			<ScrollyStage id={section.id} slug={section.slug} height="170vh" class="stage--close">
+			<ScrollyStage id={section.id} slug={section.slug} height="140vh" mode="media" class="stage--close">
 				{#snippet background()}
 					<FullBleedMedia
 						kind="bg"
 						label="[Placeholder: closing background image]"
 						tone="oxblood"
 						overlay="dark"
+						blend
 					/>
 				{/snippet}
 				{#snippet children(_progress)}
-					<StickyPanel tone="ink" align="center" width="narrow">
+					<StickyPanel tone="transparent" align="center" width="narrow">
 						{#if section.headline}
-							<h2>{section.headline}</h2>
+							<h2 class="on-media-title">{section.headline}</h2>
 						{/if}
 						{#if section.body}
-							<p class="placeholder-copy">{section.body}</p>
+							<p class="placeholder-copy on-media-copy">{section.body}</p>
 						{/if}
-						<p class="placeholder-copy" id="download-report">
+						<p class="placeholder-copy on-media-copy" id="download-report">
 							{section.cta_note ?? '[Placeholder: report download CTA]'}
 						</p>
 						<a class="btn" href={section.cta_href || '#'}
 							>{section.cta_label ?? 'Download the report'}</a
 						>
 						{#if section.source}
-							<p class="source-note">{section.source}</p>
+							<p class="source-note on-media-source">{section.source}</p>
 						{/if}
 					</StickyPanel>
 				{/snippet}
@@ -221,13 +224,12 @@
 				slug={section.slug}
 				headline={section.headline}
 				source={section.source}
-				tone={section.role === 'typology' || section.role === 'regional' ? 'olive-wash' : 'cream'}
 			>
 				{#if section.role === 'typology'}
 					<TypologyCards cards={section.cards ?? []} intro={section.body} />
 				{:else if section.role === 'quotes' || section.role === 'quote_feature'}
 					{#if section.body}
-						<p class="placeholder-copy">{section.body}</p>
+						<p class="placeholder-copy reveal-child">{section.body}</p>
 					{/if}
 					<div class="quotes">
 						{#each section.quotes ?? [] as quote, i (quote.text ?? i)}
@@ -241,7 +243,7 @@
 					</div>
 				{:else if section.role === 'columns'}
 					{#if section.body}
-						<p class="placeholder-copy">{section.body}</p>
+						<p class="placeholder-copy reveal-child">{section.body}</p>
 					{/if}
 					<ul class="columns">
 						{#each section.columns ?? [] as col, i (col.title ?? i)}
@@ -253,7 +255,7 @@
 					</ul>
 				{:else if section.role === 'experiment_cards'}
 					{#if section.body}
-						<p class="placeholder-copy">{section.body}</p>
+						<p class="placeholder-copy reveal-child">{section.body}</p>
 					{/if}
 					<ul class="experiment">
 						{#each section.cards ?? [] as card (card.id ?? card.label)}
@@ -289,6 +291,9 @@
 <style>
 	.tale {
 		display: block;
+		/* Continuous cream river — sections float on one surface */
+		background: transparent;
+		overflow-x: clip;
 	}
 
 	.hero-title {
@@ -311,6 +316,19 @@
 		color: color-mix(in srgb, var(--color-cream) 55%, transparent);
 	}
 
+	.on-media-title {
+		color: var(--color-cream);
+		text-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+	}
+
+	.on-media-copy {
+		color: color-mix(in srgb, var(--color-cream) 80%, transparent) !important;
+	}
+
+	.on-media-source {
+		color: color-mix(in srgb, var(--color-cream) 55%, transparent);
+	}
+
 	.stage-kicker {
 		margin: 0 0 0.75rem;
 		font-size: 0.95rem;
@@ -330,29 +348,32 @@
 		margin-inline: auto;
 	}
 
-	.wash {
+	/* Soft accents only — never opaque slide fills */
+	.accent {
 		position: absolute;
 		inset: 0;
+		pointer-events: none;
 	}
 
-	.wash--stat {
+	.accent--stat {
+		background: radial-gradient(
+			ellipse 55% 45% at 50% 42%,
+			rgba(126, 43, 43, 0.1),
+			transparent 70%
+		);
+	}
+
+	.accent--pair {
 		background:
-			radial-gradient(ellipse 70% 55% at 50% 35%, rgba(126, 43, 43, 0.14), transparent 70%),
-			linear-gradient(180deg, var(--color-cream), var(--color-pale-stone));
+			radial-gradient(ellipse 40% 40% at 22% 45%, rgba(79, 98, 84, 0.1), transparent 68%),
+			radial-gradient(ellipse 36% 36% at 78% 55%, rgba(126, 43, 43, 0.07), transparent 65%);
 	}
 
-	.wash--pair {
-		background:
-			radial-gradient(ellipse 60% 50% at 20% 40%, rgba(79, 98, 84, 0.16), transparent 65%),
-			radial-gradient(ellipse 50% 45% at 85% 60%, rgba(126, 43, 43, 0.1), transparent 60%),
-			var(--color-cream);
-	}
-
-	.wash--chart {
-		background: linear-gradient(
-			160deg,
-			color-mix(in srgb, var(--color-olive) 12%, var(--color-cream)),
-			var(--color-cream)
+	.accent--chart {
+		background: radial-gradient(
+			ellipse 50% 42% at 50% 40%,
+			rgba(79, 98, 84, 0.08),
+			transparent 72%
 		);
 	}
 

@@ -80,14 +80,14 @@
 
 <style>
 	.chart {
-		padding: 1.25rem 1.35rem;
-		background: color-mix(in srgb, var(--color-white) 80%, var(--color-pale-stone));
-		border: 1px solid color-mix(in srgb, var(--color-charcoal) 12%, transparent);
+		padding: 1.1rem 0;
+		background: transparent;
+		border: none;
 	}
 
 	.chart--scroll {
-		background: color-mix(in srgb, var(--color-cream) 88%, var(--color-white));
-		box-shadow: 0 18px 48px rgba(48, 62, 72, 0.14);
+		background: transparent;
+		box-shadow: none;
 	}
 
 	.chart__title {

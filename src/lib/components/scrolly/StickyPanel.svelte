@@ -51,22 +51,23 @@
 	}
 
 	.panel[data-tone='cream'] {
-		background: color-mix(in srgb, var(--color-cream) 92%, transparent);
+		background: color-mix(in srgb, var(--color-cream) 78%, transparent);
 		color: var(--color-charcoal);
-		box-shadow: 0 12px 40px rgba(48, 62, 72, 0.12);
+		box-shadow: none;
 	}
 
 	.panel[data-tone='ink'] {
-		background: color-mix(in srgb, var(--color-charcoal) 88%, transparent);
+		background: color-mix(in srgb, var(--color-charcoal) 72%, transparent);
 		color: var(--color-cream);
-		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+		box-shadow: none;
 	}
 
 	.panel[data-tone='glass'] {
-		background: color-mix(in srgb, var(--color-white) 78%, transparent);
-		backdrop-filter: blur(8px);
+		background: color-mix(in srgb, var(--color-cream) 70%, transparent);
+		backdrop-filter: blur(6px);
 		color: var(--color-charcoal);
-		border: 1px solid color-mix(in srgb, var(--color-charcoal) 12%, transparent);
+		border: 1px solid color-mix(in srgb, var(--color-charcoal) 8%, transparent);
+		box-shadow: none;
 	}
 
 	.panel[data-tone='transparent'] {

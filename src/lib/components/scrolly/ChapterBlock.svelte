@@ -1,39 +1,42 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import Reveal from './Reveal.svelte';
 
 	let {
 		id,
 		slug,
 		headline,
 		source,
-		tone = 'cream',
 		children
 	}: {
 		id?: number | string;
 		slug?: string;
 		headline?: string;
 		source?: string;
-		tone?: 'cream' | 'stone' | 'olive-wash';
 		children?: Snippet;
 	} = $props();
 
 	const anchor = $derived(slug ? `section-${slug}` : id != null ? `section-${id}` : undefined);
 </script>
 
-<section class="chapter" id={anchor} data-section-id={id} data-tone={tone}>
+<section class="chapter" id={anchor} data-section-id={id}>
 	<div class="chapter__inner">
 		{#if headline}
-			<h2 class="chapter__headline">{headline}</h2>
+			<Reveal y={24}>
+				<h2 class="chapter__headline">{headline}</h2>
+			</Reveal>
 		{/if}
 
 		{#if children}
-			<div class="chapter__body">
+			<Reveal y={32} delay={80} stagger class="chapter__body">
 				{@render children()}
-			</div>
+			</Reveal>
 		{/if}
 
 		{#if source}
-			<p class="source-note">{source}</p>
+			<Reveal y={16} delay={160}>
+				<p class="source-note">{source}</p>
+			</Reveal>
 		{/if}
 	</div>
 </section>
@@ -41,24 +44,9 @@
 <style>
 	.chapter {
 		position: relative;
-		padding: clamp(4.5rem, 12vw, 8rem) var(--section-pad-x);
+		padding: clamp(3.5rem, 10vw, 7rem) var(--section-pad-x);
 		border: none;
-	}
-
-	.chapter[data-tone='cream'] {
 		background: transparent;
-	}
-
-	.chapter[data-tone='stone'] {
-		background: color-mix(in srgb, var(--color-pale-stone) 70%, transparent);
-	}
-
-	.chapter[data-tone='olive-wash'] {
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--color-olive) 10%, transparent),
-			color-mix(in srgb, var(--color-pale-stone) 45%, transparent)
-		);
 	}
 
 	.chapter__inner {
@@ -72,7 +60,7 @@
 		max-width: 22ch;
 	}
 
-	.chapter__body {
+	.chapter :global(.chapter__body) {
 		display: grid;
 		gap: 1.5rem;
 	}
