@@ -50,7 +50,7 @@ Wired in `src/content/layout.json` → `focus-groups.media.src` = `/media/sectio
 
 ## Typology icons — exact commands (2026-11-22)
 
-**Interim low-res (89×89).** Upload order was not card order — mapped by symbolism (wall/X/?/neutral/smile/heart) to Dismissive→Eager script labels. Hi-res masters expected later; re-run strip step (or replace files) when they arrive.
+**Interim low-res (89×89).** Mapping recovered with Dismissive=X from screenshot (`04.png`); web files renamed to **card ids**. Hi-res masters expected later; re-run strip step when they arrive.
 
 Untouched originals (copy only; `admin/Original Media/` is gitignored):
 
@@ -59,12 +59,12 @@ UPLOAD="/path/to/uploads/typology-icons"
 ORIG="admin/Original Media/typology-icons"
 mkdir -p "$ORIG" "static/media/typology"
 
-cp "$UPLOAD/04.png" "$ORIG/dismissive-x.png"              # X → Dismissive
-cp "$UPLOAD/02.png" "$ORIG/reluctant-neutral-face.png"    # neutral face → Reluctant
-cp "$UPLOAD/03.png" "$ORIG/uncertain-question.png"        # ? → Uncertain
-cp "$UPLOAD/05.png" "$ORIG/open-smile.png"                # smile → Open
-cp "$UPLOAD/01.png" "$ORIG/obstructed-wall.png"           # wall → Obstructed
-cp "$UPLOAD/06.png" "$ORIG/eager-heart.png"               # heart → Eager
+cp "$UPLOAD/04.png" "$ORIG/dismissive.png"   # X — screenshot-confirmed Dismissive
+cp "$UPLOAD/02.png" "$ORIG/reluctant.png"    # neutral face
+cp "$UPLOAD/03.png" "$ORIG/uncertain.png"    # ?
+cp "$UPLOAD/05.png" "$ORIG/open.png"         # smile
+cp "$UPLOAD/01.png" "$ORIG/obstructed.png"   # wall
+cp "$UPLOAD/06.png" "$ORIG/eager.png"        # heart
 ```
 
 Web PNGs (no upscale; strip metadata + max PNG compression):
@@ -72,7 +72,7 @@ Web PNGs (no upscale; strip metadata + max PNG compression):
 ```bash
 ORIG="admin/Original Media/typology-icons"
 WEB="static/media/typology"
-for name in dismissive-x reluctant-neutral-face uncertain-question open-smile obstructed-wall eager-heart; do
+for name in dismissive reluctant uncertain open obstructed eager; do
   magick "$ORIG/${name}.png" -strip \
     -define png:compression-level=9 -define png:compression-filter=5 \
     "$WEB/${name}.png"
@@ -83,12 +83,12 @@ done
 
 | File | Original B | Web B |
 | --- | ---: | ---: |
-| `dismissive-x.png` | 4683 | 4215 |
-| `reluctant-neutral-face.png` | 4064 | 3938 |
-| `uncertain-question.png` | 3628 | 3471 |
-| `open-smile.png` | 3939 | 3821 |
-| `obstructed-wall.png` | 4927 | 4766 |
-| `eager-heart.png` | 3879 | 3720 |
+| `dismissive.png` | 4683 | 4215 |
+| `reluctant.png` | 4064 | 3938 |
+| `uncertain.png` | 3628 | 3471 |
+| `open.png` | 3939 | 3821 |
+| `obstructed.png` | 4927 | 4766 |
+| `eager.png` | 3879 | 3720 |
 
 ## Hero loop — exact commands (2026-11-22)
 

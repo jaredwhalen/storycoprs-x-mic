@@ -66,12 +66,14 @@
 							/>
 						{/if}
 					</div>
-					{#if realText(card.label)}
-						<span class="card__label">{card.label}</span>
-					{/if}
-					{#if realText(card.summary)}
-						<span class="card__summary">{card.summary}</span>
-					{/if}
+					<div class="card__body">
+						{#if realText(card.label)}
+							<span class="card__label">{card.label}</span>
+						{/if}
+						{#if realText(card.summary)}
+							<span class="card__summary">{card.summary}</span>
+						{/if}
+					</div>
 				</button>
 			</li>
 		{/each}
@@ -79,21 +81,27 @@
 </div>
 
 <style>
+	.typology {
+		display: grid;
+		gap: 1.5rem;
+	}
+
 	.typology__grid {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-		gap: 0.75rem;
+		grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+		gap: 1rem;
 	}
 
 	.card {
 		width: 100%;
 		min-height: 100%;
 		display: grid;
-		gap: 0.55rem;
-		padding: 0.85rem;
+		grid-template-rows: auto 1fr;
+		padding: 0;
+		overflow: hidden;
 		text-align: left;
 		border: 1px solid color-mix(in srgb, var(--color-charcoal) 18%, transparent);
 		background: var(--color-white);
@@ -116,29 +124,49 @@
 		box-shadow: 0 0 0 1px var(--color-oxblood);
 	}
 
-	.card[data-color='olive'] {
-		border-top: 3px solid var(--color-olive);
-	}
-
-	.card[data-color='oxblood'] {
-		border-top: 3px solid var(--color-oxblood);
-	}
-
-	.card[data-color='slate'] {
-		border-top: 3px solid var(--color-charcoal);
-	}
-
 	.card__icon {
-		width: 3rem;
+		position: relative;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		overflow: hidden;
+	}
+
+	.card__icon::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		bottom: 0;
+		height: 3px;
+		pointer-events: none;
+	}
+
+	.card[data-color='olive'] .card__icon::after {
+		background: var(--color-olive);
+	}
+
+	.card[data-color='oxblood'] .card__icon::after {
+		background: var(--color-oxblood);
+	}
+
+	.card[data-color='slate'] .card__icon::after {
+		background: var(--color-charcoal);
 	}
 
 	.card__icon-img {
 		display: block;
 		width: 100%;
-		height: auto;
-		aspect-ratio: 1 / 1;
-		object-fit: contain;
-		border-radius: 0.35rem;
+		height: 100%;
+		object-fit: cover;
+		/* Source PNGs include rounded corners; scale past the frame so color fills edge-to-edge. */
+		transform: scale(1.14);
+		transform-origin: center;
+	}
+
+	.card__body {
+		display: grid;
+		gap: 0.35rem;
+		padding: 0.85rem;
+		align-content: start;
 	}
 
 	.card__label {
