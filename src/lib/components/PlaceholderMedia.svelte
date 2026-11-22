@@ -5,12 +5,15 @@
 		kind = 'image',
 		label = '[Placeholder: media]',
 		aspect = '16 / 9',
-		tone = 'stone'
+		tone = 'stone',
+		fill = false
 	}: {
 		kind?: Kind;
 		label?: string;
 		aspect?: string;
 		tone?: 'stone' | 'olive' | 'oxblood' | 'charcoal';
+		/** Stretch to parent instead of locking aspect ratio (full-bleed stages). */
+		fill?: boolean;
 	} = $props();
 
 	const fills: Record<string, string> = {
@@ -22,7 +25,7 @@
 </script>
 
 <div
-	class="placeholder"
+	class={['placeholder', { 'placeholder--fill': fill }]}
 	style:--aspect={aspect}
 	style:--fill={fills[tone] ?? fills.stone}
 	role="img"
@@ -67,6 +70,14 @@
 		color: var(--color-charcoal);
 		border: 1px dashed color-mix(in srgb, var(--color-charcoal) 25%, transparent);
 		text-align: center;
+	}
+
+	.placeholder--fill {
+		aspect-ratio: auto;
+		height: 100%;
+		min-height: 100%;
+		border: none;
+		border-radius: 0;
 	}
 
 	.glyph {
