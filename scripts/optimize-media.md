@@ -19,6 +19,34 @@ Log exact commands used to optimize videos and images for the web so they can be
 | 2026-11-22 | cursor agent | same | `static/media/hero/hero-loop.webm` (6 346 307 B, 1280×720, VP9) | see below | secondary `<source>` |
 | 2026-11-22 | cursor agent | `hero-loop.mp4` | `static/media/hero/hero-poster.jpg` (157 334 B) | see below | frame at ~1 s |
 | 2026-11-22 | cursor agent | `admin/Original Media/typology-icons/*.png` (6× 89×89 RGB, interim low-res) | `static/media/typology/*.png` | see typology commands below | strip + PNG compress; **hi-res replacements still needed** |
+| 2026-11-22 | cursor agent | `admin/Original Media/section-4/focus-groups-canva-screenshot.png` (1754×1173 RGBA, ~2.45 MB; Canva premium screenshot) | `static/media/section-4/focus-groups.jpg` + `.webp` | see §4 commands below | interim; **need licensed hi-res or replacement** |
+
+## Section 4 focus-groups background — exact commands (2026-11-22)
+
+**Interim Canva screenshot** (premium asset could not be downloaded). Master archived under `admin/Original Media/section-4/` (gitignored). Replace before launch with a properly licensed file.
+
+```bash
+UPLOAD="/path/to/uploads/section-4/focus-groups-canva-screenshot.png"
+ORIG="admin/Original Media/section-4"
+WEB="static/media/section-4"
+mkdir -p "$ORIG" "$WEB"
+cp "$UPLOAD" "$ORIG/focus-groups-canva-screenshot.png"
+
+magick "$ORIG/focus-groups-canva-screenshot.png" -strip -resize '1600x>' -quality 82 \
+  "$WEB/focus-groups.jpg"
+magick "$ORIG/focus-groups-canva-screenshot.png" -strip -resize '1600x>' -quality 80 \
+  "$WEB/focus-groups.webp"
+```
+
+Wired in `src/content/layout.json` → `focus-groups.media.src` = `/media/section-4/focus-groups.jpg` (jpg for broad fallback; webp kept alongside).
+
+### Section 4 size summary
+
+| File | Bytes |
+| --- | ---: |
+| Original PNG (screenshot) | 2 571 612 (~2.45 MB) |
+| `focus-groups.jpg` (1600×1070) | 172 175 (~168 KB) |
+| `focus-groups.webp` (1600×1070) | 89 420 (~87 KB) |
 
 ## Typology icons — exact commands (2026-11-22)
 

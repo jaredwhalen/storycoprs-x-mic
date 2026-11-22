@@ -61,3 +61,4 @@ User-facing prototype notes live in the Project store:
 
 - `docs/prototype-scaffold.md` — what was scaffolded
 - `docs/prototype-todo.md` — actionable next steps for Jared
+- `docs/client-notes.md` — asset/licensing asks for client check-in

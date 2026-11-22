@@ -66,7 +66,8 @@
 			},
 			"stageClass": "stage--quote-bg",
 			"media": {
-				"kind": "bg",
+				"kind": "image",
+				"src": "/media/section-4/focus-groups.jpg",
 				"tone": "oxblood",
 				"overlay": "dark",
 				"blend": true
