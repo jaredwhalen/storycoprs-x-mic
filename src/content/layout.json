@@ -1,10 +1,10 @@
 {
-	"_comment": "ArchieML (copy.aml / Google Doc) = client copy only. This file = local scrolly/slide presentation controls (stage heights, media tone, panel align, accents, squiggles). Edit by section slug; omit a field to inherit defaults.",
+	"_comment": "ArchieML (copy.aml / Google Doc) = client copy only. This file = local scrolly/slide presentation controls (stage heights (svh; each section is a sticky slide in ScrollyStage), media tone, panel align, accents, squiggles). Edit by section slug; omit a field to inherit defaults.",
 	"defaults": {
-		"treatment": "chapter",
+		"treatment": "stage",
 		"squiggleBefore": true,
 		"stage": {
-			"height": "140vh",
+			"height": "150svh",
 			"mode": "flow"
 		},
 		"panel": {
@@ -22,7 +22,7 @@
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
-				"height": "145vh",
+				"height": "140svh",
 				"mode": "media"
 			},
 			"media": {
@@ -44,7 +44,7 @@
 		"learn-across-difference": {
 			"treatment": "stage",
 			"stage": {
-				"height": "135vh",
+				"height": "150svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--stat",
@@ -56,12 +56,16 @@
 			}
 		},
 		"typology": {
-			"treatment": "chapter"
+			"treatment": "stage",
+			"stage": {
+				"height": "160svh",
+				"mode": "flow"
+			}
 		},
 		"focus-groups": {
 			"treatment": "stage",
 			"stage": {
-				"height": "155vh",
+				"height": "280svh",
 				"mode": "media"
 			},
 			"stageClass": "stage--quote-bg",
@@ -82,7 +86,7 @@
 		"connection-parts": {
 			"treatment": "stage",
 			"stage": {
-				"height": "130vh",
+				"height": "150svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--pair",
@@ -96,7 +100,7 @@
 		"belonging": {
 			"treatment": "stage",
 			"stage": {
-				"height": "130vh",
+				"height": "150svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--pair",
@@ -108,15 +112,23 @@
 			}
 		},
 		"methods": {
-			"treatment": "chapter"
+			"treatment": "stage",
+			"stage": {
+				"height": "160svh",
+				"mode": "flow"
+			}
 		},
 		"experiment-setup": {
-			"treatment": "chapter"
+			"treatment": "stage",
+			"stage": {
+				"height": "160svh",
+				"mode": "flow"
+			}
 		},
 		"positive-difference": {
 			"treatment": "stage",
 			"stage": {
-				"height": "175vh",
+				"height": "180svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--chart",
@@ -133,7 +145,7 @@
 		"community-involvement": {
 			"treatment": "stage",
 			"stage": {
-				"height": "175vh",
+				"height": "180svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--chart",
@@ -150,7 +162,7 @@
 		"comfort-volunteering": {
 			"treatment": "stage",
 			"stage": {
-				"height": "175vh",
+				"height": "180svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--chart",
@@ -167,7 +179,7 @@
 		"audrey": {
 			"treatment": "stage",
 			"stage": {
-				"height": "155vh",
+				"height": "220svh",
 				"mode": "media"
 			},
 			"stageClass": "stage--quote-bg",
@@ -185,12 +197,16 @@
 			"textOnMedia": true
 		},
 		"large-quotes": {
-			"treatment": "chapter"
+			"treatment": "stage",
+			"stage": {
+				"height": "220svh",
+				"mode": "flow"
+			}
 		},
 		"next-steps": {
 			"treatment": "stage",
 			"stage": {
-				"height": "155vh",
+				"height": "240svh",
 				"mode": "media"
 			},
 			"stageClass": "stage--quote-bg",
@@ -208,12 +224,16 @@
 			"textOnMedia": true
 		},
 		"regional-markets": {
-			"treatment": "chapter"
+			"treatment": "stage",
+			"stage": {
+				"height": "160svh",
+				"mode": "flow"
+			}
 		},
 		"regional-ctr": {
 			"treatment": "stage",
 			"stage": {
-				"height": "175vh",
+				"height": "180svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--chart",
@@ -230,7 +250,7 @@
 		"close": {
 			"treatment": "stage",
 			"stage": {
-				"height": "140vh",
+				"height": "150svh",
 				"mode": "media"
 			},
 			"stageClass": "stage--close",

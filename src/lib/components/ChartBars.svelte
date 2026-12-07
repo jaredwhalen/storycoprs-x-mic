@@ -1,196 +1,179 @@
 <script lang="ts">
-	import type { Bar } from '../content/types.ts';
+	import type { Bar } from '#lib/content/types.ts';
 
 	let {
-		title = '',
+		title,
 		bars = [],
-		progress = 1,
-		scrollTied = false
+		unit = '%'
 	}: {
 		title?: string;
 		bars?: Bar[];
-		/** 0–1 stage progress; when scrollTied, drives bar fill. */
-		progress?: number;
-		scrollTied?: boolean;
+		/** Fallback unit when a bar does not define one. */
+		unit?: string;
 	} = $props();
 
-	const max = $derived(
-		Math.max(
-			1,
-			...bars.map((b) => {
-				const n = typeof b.value === 'number' ? b.value : Number(b.value);
-				return Number.isFinite(n) ? n : 0;
-			})
-		)
-	);
+	let visible = $state(false);
 
-	const reveal = $derived(scrollTied ? Math.min(1, Math.max(0, progress)) : 1);
-
-	function widthPct(value: Bar['value']): number {
-		const n = typeof value === 'number' ? value : Number(value);
-		if (!Number.isFinite(n)) return 0;
-		const target = Math.max(2, Math.round((n / max) * 100));
-		return Math.round(target * reveal);
+	/** Grow bars once the chart scrolls into view. */
+	function revealOnView(node: HTMLElement) {
+		if (typeof IntersectionObserver === 'undefined') {
+			visible = true;
+			return;
+		}
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (entry?.isIntersecting) {
+					visible = true;
+					observer.disconnect();
+				}
+			},
+			{ threshold: 0.35 }
+		);
+		observer.observe(node);
+		return () => observer.disconnect();
 	}
 
-	function displayValue(bar: Bar): string {
-		const unit = bar.unit ?? '%';
-		const n = typeof bar.value === 'number' ? bar.value : Number(bar.value);
-		if (!Number.isFinite(n)) return String(bar.value ?? '');
-		return `${n}${unit}`;
+	const values = $derived(bars.map((b) => Number(b.value) || 0));
+	/** Whole-number percentages scale against 100; small decimals (e.g. CTR) scale to the max. */
+	const scaleMax = $derived.by(() => {
+		const top = Math.max(0, ...values);
+		return top > 1 ? 100 : top * 1.05 || 1;
+	});
+
+	function width(value: number | string | undefined): number {
+		return Math.min(100, ((Number(value) || 0) / scaleMax) * 100);
 	}
 
-	function barOpacity(index: number): number {
-		if (!scrollTied) return 1;
-		const start = index / Math.max(1, bars.length);
-		const span = 1 / Math.max(1, bars.length);
-		const local = Math.min(1, Math.max(0, (reveal - start) / span));
-		return 0.35 + local * 0.65;
+	function highlighted(bar: Bar): boolean {
+		return bar.highlight === true || bar.highlight === 'true';
 	}
 </script>
 
-<div class={['chart', { 'chart--scroll': scrollTied }]} style:--reveal={String(reveal)}>
+<figure class="chart" {@attach revealOnView}>
 	{#if title}
-		<h3 class="chart__title">{title}</h3>
+		<figcaption class="chart__title">{title}</figcaption>
 	{/if}
-	<ul class="chart__list">
+	<ul class="chart__rows">
 		{#each bars as bar, i (bar.id ?? i)}
-			<li
-				class={['chart__row', { 'chart__row--highlight': Boolean(bar.highlight) }]}
-				style:opacity={barOpacity(i)}
-			>
-				<span class="chart__label">{bar.label ?? ''}</span>
-				<div class="chart__track">
-					<div
-						class="chart__bar"
-						data-tone={bar.tone ?? 'olive'}
-						style:width="{widthPct(bar.value)}%"
-					></div>
-				</div>
-				<span class={['chart__value', { 'chart__value--dim': scrollTied && reveal < 0.2 }]}>
-					{displayValue(bar)}
+			<li class={['row', highlighted(bar) && 'row--highlight']}>
+				<span class="row__label">{bar.label}</span>
+				<span class="row__track">
+					<span
+						class={['row__bar', `row__bar--${bar.tone === 'control' ? 'control' : (bar.tone ?? 'olive')}`]}
+						style:width="{visible ? width(bar.value) : 0}%"
+						style:transition-delay="{i * 90}ms"
+					></span>
 				</span>
+				<span class="row__value">{bar.value}{bar.unit ?? unit}</span>
 			</li>
 		{/each}
 	</ul>
-	{#if scrollTied}
-		<p class="chart__note">Bars fill as you scroll through this stage.</p>
-	{/if}
-</div>
+</figure>
 
 <style>
 	.chart {
-		padding: 1.35rem 0;
-		background: transparent;
-		border: none;
-		font-family: var(--font-sans);
-	}
-
-	.chart--scroll {
-		background: transparent;
-		box-shadow: none;
+		margin: 0;
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--color-white);
+		box-shadow: var(--shadow-card);
 	}
 
 	.chart__title {
-		margin: 0 0 1.35rem;
-		font-family: var(--font-sans);
-		font-size: 1.1rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-display);
-		line-height: 1.35;
+		margin-bottom: var(--space-5);
+		font-size: 1.125rem;
+		font-weight: var(--fw-bold);
+		line-height: var(--lh-snug);
 	}
 
-	.chart__list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: 1rem;
+	.chart__rows {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
 	}
 
-	.chart__row {
+	.row {
 		display: grid;
-		grid-template-columns: minmax(6.5rem, 9.5rem) 1fr auto;
-		gap: 0.85rem;
+		grid-template-columns: minmax(5.5rem, 8.5rem) minmax(0, 1fr) 3.75rem;
 		align-items: center;
-		transition: opacity 200ms ease;
+		gap: var(--space-4);
+		font-size: var(--fs-sm);
 	}
 
-	.chart__label {
-		font-size: 0.9375rem;
-		letter-spacing: 0.01em;
+	.row__label {
+		font-weight: var(--fw-semibold);
 	}
 
-	.chart__track {
-		height: 0.95rem;
-		background: color-mix(in srgb, var(--color-pale-stone) 80%, var(--color-charcoal));
+	.row__track {
+		height: 2.25rem;
+		border-radius: var(--radius-pill);
+		background: rgba(48, 62, 72, 0.07);
 		overflow: hidden;
 	}
 
-	.chart__bar {
+	.row__bar {
+		display: block;
 		height: 100%;
-		min-width: 0;
-		background: linear-gradient(90deg, #3d4e42, var(--color-olive));
-		transition: width 120ms linear;
+		border-radius: var(--radius-pill);
+		background: var(--color-olive);
+		transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	.chart__bar[data-tone='control'] {
+	.row__bar--control {
 		background: var(--color-control);
 	}
 
-	.chart__bar[data-tone='oxblood'] {
+	.row__bar--oxblood {
 		background: var(--color-oxblood);
 	}
 
-	.chart__row--highlight .chart__label {
-		font-weight: 700;
-	}
-
-	.chart__value {
-		font-variant-numeric: tabular-nums;
-		font-weight: 600;
-		font-size: 0.92rem;
-		min-width: 3.2rem;
+	.row__value {
+		font-size: 1.125rem;
+		font-weight: var(--fw-bold);
 		text-align: right;
-		transition: opacity 200ms ease;
 	}
 
-	.chart__value--dim {
-		opacity: 0.35;
+	.row--highlight .row__label {
+		font-weight: var(--fw-bold);
 	}
 
-	.chart__note {
-		margin: 0.9rem 0 0;
-		font-size: 0.75rem;
-		font-style: italic;
-		opacity: 0.7;
+	.row--highlight .row__track {
+		box-shadow: 0 0 0 3px var(--color-cream), 0 0 0 5px var(--color-olive);
+	}
+
+	.row--highlight .row__value {
+		color: var(--color-olive);
+		font-size: 1.375rem;
 	}
 
 	@media (max-width: 560px) {
-		.chart__row {
-			grid-template-columns: 1fr auto;
+		.chart {
+			padding: var(--space-5) var(--space-4);
+		}
+
+		.row {
+			grid-template-columns: minmax(0, 1fr) 3.5rem;
 			grid-template-areas:
 				'label value'
 				'track track';
+			gap: var(--space-2) var(--space-3);
 		}
 
-		.chart__label {
+		.row__label {
 			grid-area: label;
 		}
 
-		.chart__value {
+		.row__value {
 			grid-area: value;
 		}
 
-		.chart__track {
+		.row__track {
 			grid-area: track;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.chart__bar,
-		.chart__row,
-		.chart__value {
+		.row__bar {
 			transition: none;
 		}
 	}

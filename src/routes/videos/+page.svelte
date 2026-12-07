@@ -1,151 +1,162 @@
 <script lang="ts">
+	import Decor from '#lib/components/Decor.svelte';
 	import Nav from '#lib/components/Nav.svelte';
-	import PlaceholderMedia from '#lib/components/PlaceholderMedia.svelte';
-	import { mediaLabel, realText } from '../../lib/content/text.ts';
-	import { appPath } from '../../lib/paths.ts';
+	import { assetUrl, appPath } from '#lib/paths.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	const copy = $derived(data.copy);
-	const nav = $derived(copy.nav ?? {});
+	const siteTitle = $derived(data.copy.site_title ?? 'StoryCorps Companion');
 	const videos = $derived(data.videos ?? []);
 </script>
 
 <svelte:head>
-	<title>Videos & materials — {copy.site_title ?? 'StoryCorps Companion'}</title>
+	<title>Videos &amp; materials — {siteTitle}</title>
 </svelte:head>
 
-<Nav
-	watchLabel={nav.watch_label}
-	watchHref={nav.watch_href}
-	downloadLabel={nav.download_label}
-	downloadHref={nav.download_href}
-/>
+<Nav nav={data.copy.nav} />
 
 <main class="page">
-	<header class="page__header">
-		<p class="back"><a href={appPath('/')}>← Back to report</a></p>
-		<h1>Videos & materials</h1>
-	</header>
+	<div class="page__decor" aria-hidden="true">
+		<Decor name="spiral-oxblood-tr" top="0" right="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+		<Decor name="wave-olive-bl" bottom="0" left="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+	</div>
 
-	<ul class="grid">
-		{#each videos as video (video.id ?? video.title)}
-			<li class="card">
-				<PlaceholderMedia
-					kind="video"
-					label={mediaLabel(video.poster || video.title, '[Placeholder: video poster]')}
-					aspect="16 / 9"
-					tone="charcoal"
-				/>
-				<div class="card__body">
-					{#if realText(video.title)}
-						<h2>{video.title}</h2>
-					{/if}
-					{#if realText(video.cluster) || realText(video.variant)}
-						<p class="meta">
-							{#if realText(video.cluster)}
-								{video.cluster}
+	<div class="page__inner">
+		<p><a class="back" href={appPath('/')}>← Back to the report</a></p>
+		<h1>Videos &amp; materials</h1>
+
+		{#if videos.length > 0}
+			<ul class="grid">
+				{#each videos as video, i (video.id ?? i)}
+					<li class="video">
+						{#if video.src}
+							<!-- svelte-ignore a11y_media_has_caption -->
+							<video
+								class="video__frame"
+								controls
+								preload="metadata"
+								src={assetUrl(video.src)}
+								poster={video.poster ? assetUrl(video.poster) : undefined}
+							></video>
+						{:else}
+							<div class="video__frame video__frame--empty">
+								<span class="video__play" aria-hidden="true">
+									<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+										<path
+											d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"
+										/>
+									</svg>
+								</span>
+							</div>
+						{/if}
+						<div class="video__meta">
+							<h2>{video.title ?? `Video ${i + 1}`}</h2>
+							{#if video.description}
+								<p>{video.description}</p>
 							{/if}
-							{#if realText(video.cluster) && realText(video.variant)}
-								·
+							{#if !video.src}
+								<p class="video__soon">Coming soon</p>
 							{/if}
-							{#if realText(video.variant)}
-								{video.variant}
-							{/if}
-						</p>
-					{/if}
-					{#if realText(video.description)}
-						<p>{video.description}</p>
-					{/if}
-					{#if video.src && /^https?:\/\//.test(video.src)}
-						<a class="btn" href={video.src}>Watch</a>
-					{:else}
-						<span class="btn btn--disabled placeholder-copy" aria-disabled="true"
-							>[Placeholder: video link]</span
-						>
-					{/if}
-				</div>
-			</li>
-		{/each}
-	</ul>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p>No videos yet.</p>
+		{/if}
+	</div>
 </main>
 
 <style>
 	.page {
-		max-width: var(--content-max);
-		margin-inline: auto;
-		padding: var(--section-pad-y) var(--section-pad-x);
+		position: relative;
+		overflow: clip;
+		min-height: calc(100svh - var(--nav-height));
+		padding: var(--space-8) var(--gutter) var(--space-9);
+		background: var(--color-cream);
 	}
 
-	.page__header {
-		margin-bottom: 2.75rem;
-		max-width: 40rem;
+	.page__decor {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	.page__inner {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-6);
+		width: min(100%, var(--wide));
+		margin-inline: auto;
 	}
 
 	.back {
-		margin: 0 0 1rem;
-		font-size: 0.9rem;
-		letter-spacing: var(--tracking-ui);
-	}
-
-	.back a {
-		color: var(--color-charcoal);
+		display: inline-block;
+		font-size: var(--fs-sm);
+		font-weight: var(--fw-semibold);
 		text-decoration: none;
+		border-bottom: 2px solid var(--color-oxblood);
 	}
 
-	.back a:hover {
+	.back:hover {
 		color: var(--color-oxblood);
 	}
 
-	h1 {
-		margin: 0 0 0.9rem;
-		font-family: var(--font-sans);
-		font-size: clamp(1.95rem, 4vw, 2.75rem);
-		font-weight: 600;
-		letter-spacing: var(--tracking-display);
-		line-height: var(--leading-display);
-	}
-
 	.grid {
-		list-style: none;
-		margin: 0;
-		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-		gap: 1.75rem;
+		grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+		gap: var(--space-6);
 	}
 
-	.card {
+	.video {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--color-white);
+		box-shadow: var(--shadow-card);
+	}
+
+	.video__frame {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		background: var(--color-charcoal);
+		object-fit: cover;
+	}
+
+	.video__frame--empty {
 		display: grid;
-		background: color-mix(in srgb, var(--color-white) 70%, var(--color-pale-stone));
-		border: 1px solid color-mix(in srgb, var(--color-charcoal) 12%, transparent);
+		place-items: center;
+		color: var(--color-cream);
 	}
 
-	.card__body {
-		padding: 1.25rem 1.2rem 1.4rem;
+	.video__play {
 		display: grid;
-		gap: 0.6rem;
-		align-content: start;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		padding-left: 0.2rem;
+		border-radius: 50%;
+		background: var(--color-oxblood);
+		color: var(--color-white);
 	}
 
-	.card__body h2 {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-size: 1.15rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-display);
+	.video__meta {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		padding: var(--space-5);
 	}
 
-	.meta {
-		margin: 0;
-		font-size: 0.8rem;
-		opacity: 0.75;
+	.video__meta h2 {
+		font-size: 1.125rem;
 	}
 
-	.btn--disabled {
-		opacity: 0.55;
-		pointer-events: none;
-		justify-self: start;
+	.video__soon {
+		font-size: var(--fs-sm);
+		color: var(--color-ink-muted);
 	}
 </style>

@@ -1,445 +1,502 @@
 <script lang="ts">
 	import ChartBars from '#lib/components/ChartBars.svelte';
+	import Decor, { type DecorName } from '#lib/components/Decor.svelte';
+	import ExperimentCards from '#lib/components/ExperimentCards.svelte';
+	import MethodColumns from '#lib/components/MethodColumns.svelte';
 	import Nav from '#lib/components/Nav.svelte';
-	import PlaceholderMedia from '#lib/components/PlaceholderMedia.svelte';
-	import QuoteBubble from '#lib/components/QuoteBubble.svelte';
+	import QuoteList from '#lib/components/QuoteList.svelte';
 	import RegionalPicker from '#lib/components/RegionalPicker.svelte';
+	import RichText from '#lib/components/RichText.svelte';
+	import ScrollyStage from '#lib/components/ScrollyStage.svelte';
+	import SectionShell from '#lib/components/SectionShell.svelte';
 	import StatCallout from '#lib/components/StatCallout.svelte';
 	import TypologyCards from '#lib/components/TypologyCards.svelte';
-	import ChapterBlock from '#lib/components/scrolly/ChapterBlock.svelte';
-	import FullBleedMedia from '#lib/components/scrolly/FullBleedMedia.svelte';
-	import ScrollyStage from '#lib/components/scrolly/ScrollyStage.svelte';
-	import SquiggleDivider from '#lib/components/scrolly/SquiggleDivider.svelte';
-	import StickyPanel from '#lib/components/scrolly/StickyPanel.svelte';
-	import { resolveSectionLayout } from '../lib/content/layoutTypes.ts';
-	import { mediaLabel as resolveMediaLabel, realText } from '../lib/content/text.ts';
-	import type { Section } from '../lib/content/types.ts';
+	import { resolveSectionLayout } from '#lib/content/layoutTypes.ts';
+	import { numberMarks, type MarkSpec } from '#lib/content/rich.ts';
+	import type { Section } from '#lib/content/types.ts';
+	import { assetUrl } from '#lib/paths.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const copy = $derived(data.copy);
-	const layoutConfig = $derived(data.layout);
-	const nav = $derived(copy.nav ?? {});
+	const title = $derived(copy.site_title ?? 'StoryCorps Companion');
 	const sections = $derived(copy.sections ?? []);
 
-	function bgMediaLabel(section: Section): string {
-		if (section.media_note) return resolveMediaLabel(section.media_note, '[Placeholder: media]');
-		if (section.role === 'close') return '[Placeholder: closing background image]';
-		return '[Placeholder: section background image]';
+	const hero = $derived(data.layout?.sections?.hero?.media);
+	const heroMp4 = $derived(assetUrl(hero?.src || '/media/hero/hero-loop.mp4'));
+	const heroWebm = $derived(assetUrl(hero?.srcWebm || '/media/hero/hero-loop.webm'));
+	const heroPoster = $derived(assetUrl(hero?.poster || '/media/hero/hero-poster.jpg'));
+
+	/** "Quantitative Survey" chip in the experiment section reuses the methods column title. */
+	const surveyTitle = $derived(
+		sections.find((s) => s.slug === 'methods')?.columns?.[0]?.title
+	);
+
+	/** Emphasis / pills applied to plain ArchieML strings by phrase. */
+	const HERO_MARKS: MarkSpec[] = [
+		{ phrase: '26 videos', tone: 'bold' },
+		{ phrase: 'volunteering as an accessible and meaningful way to connect', tone: 'bold' }
+	];
+	const PARTS_MARKS: MarkSpec[] = [
+		{ phrase: 'a sense of shared responsibility', tone: 'charcoal' },
+		{ phrase: 'opportunities to meet', tone: 'oxblood' },
+		{ phrase: 'feeling part of a community', tone: 'olive' }
+	];
+	const FOCUS_MARKS: MarkSpec[] = [
+		{ phrase: 'Uncertain', tone: 'uncertain' },
+		{ phrase: 'Obstructed', tone: 'obstructed' }
+	];
+
+	/** Flourish drawn above a section (on cream) — keyed by slug. */
+	const DIVIDER_BEFORE: Record<string, DecorName> = {
+		'learn-across-difference': 'divider-wave-top',
+		typology: 'divider-olive-single-teardrop',
+		methods: 'divider-wave-top',
+		'regional-markets': 'divider-olive-single-teardrop'
+	};
+
+	function splitWidth(section: Section): { a: number; b: number } {
+		const a = Number.parseFloat(section.stat_value ?? '') || 0;
+		const b = Number.parseFloat(section.stat_value_secondary ?? '') || 0;
+		return { a, b };
 	}
 </script>
 
 <svelte:head>
-	<title>{copy.site_title ?? 'StoryCorps Companion Microsite'}</title>
-	{#if realText(copy.site_description)}
-		<meta name="description" content={realText(copy.site_description)} />
+	<title>{title}</title>
+	{#if copy.site_description}
+		<meta name="description" content={copy.site_description} />
 	{/if}
 </svelte:head>
 
-<Nav
-	watchLabel={nav.watch_label}
-	watchHref={nav.watch_href}
-	downloadLabel={nav.download_label}
-	downloadHref={nav.download_href}
-/>
+<Nav nav={copy.nav} />
 
-<main class="tale">
-	{#each sections as section, i (section.id ?? section.slug)}
-		{@const resolved = resolveSectionLayout(layoutConfig, section)}
-		{#if resolved.squiggleBefore}
-			<SquiggleDivider
-				index={resolved.squiggle.index ?? i}
-				variant={resolved.squiggle.variant}
-				tone={resolved.squiggle.tone}
-			/>
-		{/if}
+<main>
+	{#each sections as section (section.id ?? section.slug)}
+		{@const slug = section.slug}
+		{@const divider = slug ? DIVIDER_BEFORE[slug] : undefined}
+		{@const resolved = resolveSectionLayout(data.layout, section)}
+		{@const height = resolved.stage.height}
 
-		{#if resolved.treatment === 'stage'}
-			<ScrollyStage
-				id={section.id}
-				slug={section.slug}
-				height={resolved.stage.height}
-				mode={resolved.stage.mode}
-				class={resolved.stageClass}
-			>
-				{#snippet background()}
-					{#if resolved.media}
-						<FullBleedMedia
-							kind={resolved.media.kind}
-							label={bgMediaLabel(section)}
-							tone={resolved.media.tone}
-							overlay={resolved.media.overlay}
-							blend={resolved.media.blend}
-							src={resolved.media.src}
-							srcWebm={resolved.media.srcWebm}
-							poster={resolved.media.poster}
-						/>
-					{:else if resolved.accent}
-						<div class={['accent', `accent--${resolved.accent}`]} aria-hidden="true"></div>
-					{/if}
-				{/snippet}
-				{#snippet children(progress)}
-					<StickyPanel
-						tone={resolved.panel.tone}
-						align={resolved.panel.align}
-						width={resolved.panel.width}
-					>
-						{#if section.role === 'hero'}
-							{#if realText(section.headline)}
-								<h1 class="hero-title">{section.headline}</h1>
-							{/if}
-							{#if realText(section.body)}
-								<p class="hero-body">{section.body}</p>
-							{/if}
-							{#if realText(section.source)}
-								<p class="source-note hero-source">{section.source}</p>
-							{/if}
-						{:else if section.role === 'stat'}
-							<StatCallout value={section.stat_value} label={section.stat_label} size="xl" />
-							{#if realText(section.body)}
-								<p class="stage-lead">{section.body}</p>
-							{/if}
-							{#if realText(section.source)}
-								<p class="source-note">{section.source}</p>
-							{/if}
-						{:else if section.role === 'stats_pair'}
-							{#if realText(section.body)}
-								<p>{section.body}</p>
-							{/if}
-							{#if realText(section.headline)}
-								<h2>{section.headline}</h2>
-							{/if}
-							<div class="stats-pair">
-								<StatCallout value={section.stat_value} label={section.stat_label} size="lg" />
-								<StatCallout
-									value={section.stat_value_secondary}
-									label={section.stat_label_secondary}
-									size="lg"
-								/>
-							</div>
-							{#if realText(section.source)}
-								<p class="source-note">{section.source}</p>
-							{/if}
-						{:else if section.role === 'chart'}
-							{#if realText(section.headline)}
-								<h2 class="chart-stage-title">{section.headline}</h2>
-							{/if}
-							{#if realText(section.body)}
-								<p class="stage-lead">{section.body}</p>
-							{/if}
-							<ChartBars
-								title={realText(section.chart_title) ?? realText(section.headline)}
-								bars={section.bars ?? []}
-								{progress}
-								scrollTied={resolved.chart.scrollTied}
-							/>
-							{#if (section.quotes ?? []).length}
-								<div
-									class="quotes quotes--compact"
-									style:opacity={Math.min(1, Math.max(0, (progress - 0.35) / 0.35))}
-								>
-									{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
-										{#if realText(quote.text)}
-											<QuoteBubble
-												text={quote.text}
-												attribution={realText(quote.attribution)}
-												side={quote.side}
-												featured={Boolean(quote.featured)}
-											/>
-										{/if}
-									{/each}
-								</div>
-							{/if}
-							{#if realText(section.source)}
-								<p class="source-note">{section.source}</p>
-							{/if}
-						{:else if section.role === 'quotes' || section.role === 'quote_feature'}
-							{#if realText(section.headline)}
-								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
-							{/if}
-							<div class="quotes" style:opacity={0.45 + progress * 0.55}>
-								{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
-									{#if realText(quote.text)}
-										<QuoteBubble
-											text={quote.text}
-											attribution={realText(quote.attribution)}
-											side={quote.side}
-											featured={Boolean(quote.featured)}
-										/>
-									{/if}
-								{/each}
-							</div>
-							{#if realText(section.body)}
-								<p class={resolved.textOnMedia ? 'on-media-copy' : undefined}>{section.body}</p>
-							{/if}
-							{#if realText(section.source)}
-								<p
-									class={['source-note', resolved.textOnMedia && 'on-media-source']}
-								>
-									{section.source}
-								</p>
-							{/if}
-						{:else if section.role === 'close'}
-							{#if realText(section.headline)}
-								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
-							{/if}
-							{#if realText(section.body)}
-								<p class={resolved.textOnMedia ? 'on-media-copy' : undefined}>{section.body}</p>
-							{/if}
-							<a class="btn" href={section.cta_href || '#'} id="download-report"
-								>{realText(section.cta_label) ?? 'Download the report'}</a
-							>
-							{#if realText(section.source)}
-								<p
-									class={['source-note', resolved.textOnMedia && 'on-media-source']}
-								>
-									{section.source}
-								</p>
-							{/if}
-						{:else}
-							{#if realText(section.headline)}
-								<h2 class={resolved.textOnMedia ? 'on-media-title' : undefined}>{section.headline}</h2>
-							{/if}
-							{#if realText(section.body)}
-								<p class={resolved.textOnMedia ? 'on-media-copy' : undefined}>{section.body}</p>
-							{/if}
-						{/if}
-					</StickyPanel>
-				{/snippet}
-			</ScrollyStage>
-		{:else}
-			<ChapterBlock
-				id={section.id}
-				slug={section.slug}
-				headline={realText(section.headline)}
-				source={realText(section.source)}
-			>
-				{#if section.role === 'typology'}
-					<TypologyCards cards={section.cards ?? []} intro={realText(section.body)} />
-				{:else if section.role === 'quotes' || section.role === 'quote_feature'}
-					<div class="quotes">
-						{#each section.quotes ?? [] as quote, qi (quote.id ?? qi)}
-							{#if realText(quote.text)}
-								<QuoteBubble
-									text={quote.text}
-									attribution={realText(quote.attribution)}
-									side={quote.side}
-									featured={Boolean(quote.featured)}
-								/>
-							{/if}
-						{/each}
+		{#if section.role === 'hero'}
+			<ScrollyStage id={slug} {height} class="hero">
+				{#snippet backdrop()}
+					<div class="hero__media" style:--poster="url({heroPoster})">
+						<video autoplay muted loop playsinline preload="metadata" poster={heroPoster}>
+							<source src={heroWebm} type="video/webm" />
+							<source src={heroMp4} type="video/mp4" />
+						</video>
 					</div>
-					{#if realText(section.body)}
-						<p class="reveal-child">{section.body}</p>
-					{/if}
-				{:else if section.role === 'columns'}
-					{#if realText(section.body)}
-						<p class="reveal-child">{section.body}</p>
-					{/if}
-					<ul class="columns">
-						{#each section.columns ?? [] as col, ci (col.id ?? ci)}
-							<li>
-								{#if realText(col.title)}
-									<h3>{col.title}</h3>
-								{/if}
-								{#if realText(col.body)}
-									<p>{col.body}</p>
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				{:else if section.role === 'experiment_cards'}
-					{#if realText(section.body)}
-						<p class="reveal-child">{section.body}</p>
-					{/if}
-					<ul class="experiment">
-						{#each section.cards ?? [] as card (card.id ?? card.label)}
-							<li>
-								<a
-									class="experiment__card"
-									href={card.href && card.href.startsWith('http') ? card.href : '#'}
-								>
-									<PlaceholderMedia
-										kind="image"
-										label={resolveMediaLabel(card.media, '[Placeholder: experiment still]')}
-										aspect="4 / 3"
-										tone="stone"
-									/>
-									{#if realText(card.label)}
-										<span>{card.label}</span>
-									{/if}
-								</a>
-							</li>
-						{/each}
-					</ul>
-				{:else if section.role === 'regional'}
-					<RegionalPicker markets={section.markets ?? []} intro={realText(section.body)} />
-				{:else if realText(section.body)}
-					<p>{section.body}</p>
+					<div class="hero__overlay"></div>
+					<Decor
+						name="corner-lower-right-olive"
+						top="28%"
+						left="8%"
+						width="clamp(8rem, 18vw, 16rem)"
+						flip
+						hideOnMobile
+					/>
+				{/snippet}
+				<div class="hero__inner">
+					<h1 class="hero__title">{section.headline}</h1>
+					<p class="hero__body">
+						<RichText text={section.body} marks={HERO_MARKS} />
+					</p>
+					<div class="hero__divider" aria-hidden="true">
+						<Decor name="divider-olive-double-teardrop" inline />
+					</div>
+				</div>
+			</ScrollyStage>
+		{:else if section.role === 'stat'}
+			<SectionShell {slug} {height} {divider} source={section.source}>
+				{#snippet decor()}
+					<Decor name="spiral-oxblood-tr" top="0" right="0" width="clamp(10rem, 22vw, 20rem)" hideOnMobile />
+					<Decor name="wave-olive-bl" bottom="0" left="0" width="clamp(10rem, 22vw, 20rem)" hideOnMobile />
+				{/snippet}
+				<StatCallout value={section.stat_value} label={section.stat_label} tone="charcoal" />
+				{#if section.body}
+					<div class="stat-box highlight-box lead">
+						<p>{section.body}</p>
+					</div>
 				{/if}
-			</ChapterBlock>
+			</SectionShell>
+		{:else if section.role === 'typology'}
+			<SectionShell {slug} {height} {divider} width="wide" source={section.source}>
+				{#snippet decor()}
+					<Decor name="corner-blue-tr" top="0" right="0" width="clamp(8rem, 16vw, 15rem)" hideOnMobile />
+				{/snippet}
+				<p class="column lead">{section.body}</p>
+				<TypologyCards cards={section.cards} />
+			</SectionShell>
+		{:else if section.slug === 'focus-groups'}
+			<SectionShell {slug} {height} {divider} width="wide" source={section.source}>
+				{#snippet decor()}
+					<Decor name="spiral-oxblood-tl" top="0" left="0" width="clamp(10rem, 24vw, 22rem)" hideOnMobile />
+				{/snippet}
+				<h2 class="focus__title column">
+					<RichText text={section.headline} marks={FOCUS_MARKS} />
+				</h2>
+				<div class="focus__split">
+					<p class="lead">{section.body}</p>
+					{#if section.background}
+						<img
+							class="focus__blob"
+							src={assetUrl('/media/figma/decor/focus-groups-blob.png')}
+							width="698"
+							height="706"
+							alt="Participants seated in a circle during a focus group conversation"
+							loading="lazy"
+						/>
+					{/if}
+				</div>
+				<div class="quotes-wrap">
+					<QuoteList quotes={section.quotes} interleave />
+				</div>
+			</SectionShell>
+		{:else if section.role === 'stats_pair' && section.slug === 'belonging'}
+			{@const split = splitWidth(section)}
+			<SectionShell {slug} {height} {divider} source={section.source}>
+				{#snippet decor()}
+					<Decor name="wave-olive-bl" bottom="0" left="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+					<Decor name="wave-olive-br" bottom="0" right="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+				{/snippet}
+				<p class="lead">{section.body}</p>
+				{#if section.headline}
+					<p class="eyebrow"><span class="chip">{section.headline}</span></p>
+				{/if}
+				<div class="pair">
+					<StatCallout
+						size="lg"
+						tone="olive"
+						value={section.stat_value}
+						label={section.stat_label}
+					/>
+					<StatCallout
+						size="lg"
+						tone="charcoal"
+						value={section.stat_value_secondary}
+						label={section.stat_label_secondary}
+					/>
+				</div>
+				<div
+					class="split"
+					role="img"
+					aria-label="{section.stat_value} {section.stat_label}; {section.stat_value_secondary} {section.stat_label_secondary}"
+				>
+					<span class="split__a" style:flex-grow={split.a}></span>
+					<span class="split__b" style:flex-grow={split.b}></span>
+				</div>
+			</SectionShell>
+		{:else if section.role === 'stats_pair'}
+			<SectionShell {slug} {height} {divider} source={section.source}>
+				{#snippet decor()}
+					<Decor name="wave-olive-bl" bottom="0" left="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+					<Decor name="wave-olive-br" bottom="0" right="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+				{/snippet}
+				<p class="lead">
+					<RichText text={section.body} marks={PARTS_MARKS} />
+				</p>
+				<div class="pair">
+					<StatCallout
+						size="lg"
+						tone="olive"
+						value={section.stat_value}
+						label={section.stat_label}
+					/>
+					<StatCallout
+						size="lg"
+						tone="oxblood"
+						value={section.stat_value_secondary}
+						label={section.stat_label_secondary}
+					/>
+				</div>
+			</SectionShell>
+		{:else if section.role === 'columns'}
+			<SectionShell {slug} {height} {divider} width="wide" source={section.source}>
+				<div class="column stack">
+					<h2>{section.headline}</h2>
+					<p class="lead">{section.body}</p>
+				</div>
+				<MethodColumns columns={section.columns} />
+			</SectionShell>
+		{:else if section.role === 'experiment_cards'}
+			<SectionShell {slug} {height} {divider} width="wide" source={section.source}>
+				<div class="column stack">
+					{#if surveyTitle}
+						<p><span class="chip">{surveyTitle}</span></p>
+					{/if}
+					<p class="lead">{section.body}</p>
+				</div>
+				<ExperimentCards cards={section.cards} />
+			</SectionShell>
+		{:else if section.role === 'chart'}
+			<SectionShell {slug} {height} {divider} source={section.source}>
+				{#snippet decor()}
+					{#if slug === 'positive-difference'}
+						<Decor name="corner-blue-tr" top="0" right="0" width="clamp(8rem, 16vw, 15rem)" hideOnMobile />
+					{:else if slug === 'community-involvement'}
+						<Decor name="spiral-oxblood-tr" top="0" right="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+					{:else if slug === 'comfort-volunteering'}
+						<Decor name="navy-tall-serpentine" top="2rem" left="0" width="clamp(9rem, 18vw, 16rem)" flip hideOnMobile />
+					{:else}
+						<Decor name="wave-olive-bl" bottom="0" left="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+					{/if}
+				{/snippet}
+				<p class="lead">
+					<RichText text={section.body} marks={numberMarks(section.body)} />
+				</p>
+				<ChartBars title={section.chart_title} bars={section.bars} />
+				<QuoteList quotes={section.quotes} />
+			</SectionShell>
+		{:else if section.slug === 'audrey'}
+			<SectionShell {slug} {height} {divider} tone="charcoal" width="wide" source={section.source}>
+				{#snippet decor()}
+					<Decor name="corner-lower-right-olive" right="0" bottom="0" width="clamp(10rem, 22vw, 19rem)" hideOnMobile />
+				{/snippet}
+				<Decor name="divider-olive-double-teardrop" inline />
+				<h2 class="column on-dark">{section.headline}</h2>
+				<div class="quotes-wrap">
+					<QuoteList quotes={section.quotes} />
+				</div>
+			</SectionShell>
+		{:else if section.slug === 'large-quotes'}
+			<SectionShell {slug} {height} {divider} width="wide" source={section.source}>
+				{#snippet decor()}
+					<Decor name="spiral-oxblood-tr" top="0" right="0" width="clamp(9rem, 20vw, 18rem)" hideOnMobile />
+				{/snippet}
+				<h2 class="column">{section.headline}</h2>
+				<div class="quotes-wrap quotes-wrap--large">
+					<QuoteList quotes={section.quotes} />
+				</div>
+			</SectionShell>
+		{:else if section.slug === 'next-steps'}
+			<SectionShell {slug} {height} {divider} tone="olive" width="wide" source={section.source}>
+				<div class="column stack">
+					<h2>{section.headline}</h2>
+					<p class="lead">{section.body}</p>
+				</div>
+				<div class="quotes-wrap">
+					<QuoteList quotes={section.quotes} />
+				</div>
+			</SectionShell>
+		{:else if section.role === 'regional'}
+			<SectionShell {slug} {height} {divider} width="wide" source={section.source}>
+				<p class="column lead">{section.body}</p>
+				<RegionalPicker markets={section.markets} />
+			</SectionShell>
+		{:else if section.role === 'close'}
+			<span id="download-report"></span>
+			<SectionShell {slug} {height} {divider} tone="charcoal">
+				{#snippet decor()}
+					<Decor name="corner-lower-right-olive" right="0" bottom="0" width="clamp(10rem, 22vw, 19rem)" hideOnMobile />
+					<Decor name="spiral-oxblood-tl" top="0" left="0" width="clamp(10rem, 24vw, 22rem)" hideOnMobile />
+				{/snippet}
+				<div class="stack close">
+					<h2>{section.headline}</h2>
+					<p class="lead">{section.body}</p>
+					{#if section.cta_label}
+						<p>
+							<a class="btn" href={section.cta_href || '#download-report'}>
+								<img
+									src={assetUrl('/media/figma/nav/icon-download.svg')}
+									width="24"
+									height="24"
+									alt=""
+								/>
+								{section.cta_label}
+							</a>
+						</p>
+					{/if}
+				</div>
+			</SectionShell>
 		{/if}
 	{/each}
 </main>
 
 <style>
-	.tale {
-		display: block;
-		/* Continuous cream river — sections float on one surface */
-		background: transparent;
-		overflow-x: clip;
+	/* Hero (stage root class is applied inside ScrollyStage) */
+	:global(.hero) {
+		background: var(--color-charcoal);
+		color: var(--color-white);
 	}
 
-	.hero-title {
-		margin: 0 0 1.35rem;
-		max-width: 16ch;
-		font-family: var(--font-sans);
-		font-size: clamp(2.25rem, 5.6vw, 3.9rem);
-		font-weight: 600;
-		line-height: 1.12;
-		letter-spacing: var(--tracking-display);
-		color: var(--color-cream);
-		text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-	}
-
-	.hero-body {
-		max-width: 42ch;
-		font-size: clamp(1.1rem, 2vw, 1.3rem);
-		font-weight: 400;
-		line-height: 1.65;
-		letter-spacing: 0.01em;
-		color: color-mix(in srgb, var(--color-cream) 82%, transparent);
-	}
-
-	.hero-source {
-		margin-top: 2rem;
-		color: color-mix(in srgb, var(--color-cream) 55%, transparent);
-	}
-
-	.on-media-title {
-		color: var(--color-cream);
-		text-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
-	}
-
-	.on-media-copy {
-		color: color-mix(in srgb, var(--color-cream) 80%, transparent) !important;
-	}
-
-	.on-media-source {
-		color: color-mix(in srgb, var(--color-cream) 55%, transparent);
-	}
-
-	.stage-lead {
-		margin-inline: auto;
-		max-width: 42ch;
-	}
-
-	.chart-stage-title {
-		margin: 0 0 1.15rem;
-		font-family: var(--font-sans);
-		font-size: clamp(1.5rem, 3.1vw, 2.15rem);
-		font-weight: 600;
-		line-height: var(--leading-display);
-		letter-spacing: var(--tracking-display);
-		max-width: 28ch;
-		margin-inline: auto;
-	}
-
-	/* Soft accents only — never opaque slide fills */
-	.accent {
+	.hero__media {
 		position: absolute;
 		inset: 0;
-		pointer-events: none;
+		background: var(--poster) center / cover no-repeat;
 	}
 
-	.accent--stat {
-		background: radial-gradient(
-			ellipse 55% 45% at 50% 42%,
-			rgba(126, 43, 43, 0.1),
-			transparent 70%
-		);
+	.hero__media video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
-	.accent--pair {
+	.hero__overlay {
+		position: absolute;
+		inset: 0;
 		background:
-			radial-gradient(ellipse 40% 40% at 22% 45%, rgba(79, 98, 84, 0.1), transparent 68%),
-			radial-gradient(ellipse 36% 36% at 78% 55%, rgba(126, 43, 43, 0.07), transparent 65%);
+			linear-gradient(90deg, rgba(48, 62, 72, 0.88) 0%, rgba(48, 62, 72, 0.55) 70%, rgba(48, 62, 72, 0.4) 100%),
+			rgba(48, 62, 72, 0.25);
 	}
 
-	.accent--chart {
-		background: radial-gradient(
-			ellipse 50% 42% at 50% 40%,
-			rgba(79, 98, 84, 0.08),
-			transparent 72%
-		);
+	.hero__inner {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-6);
+		width: min(100%, calc(var(--column) + 2 * var(--gutter)));
+		margin-inline: auto;
+		padding: var(--space-6) var(--gutter);
+		text-align: center;
+		z-index: 1;
 	}
 
-	.quotes {
-		display: grid;
-		gap: 1.5rem;
+	.hero__title {
+		font-size: var(--fs-h1);
+		line-height: 1.15;
+		text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+	}
+
+	.hero__body {
+		font-size: var(--fs-lead);
+		line-height: 1.55;
+		color: var(--color-cream);
+		text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+	}
+
+	.hero__divider {
 		width: min(100%, 42rem);
-		margin-inline: auto;
+		margin-top: var(--space-4);
+		opacity: 0.95;
 	}
 
-	.quotes--compact {
-		margin-top: 1.35rem;
+	.hero__body :global(strong) {
+		color: var(--color-white);
 	}
 
-	.stats-pair {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-		gap: 2rem;
-		margin-top: 0.75rem;
+	@media (prefers-reduced-motion: reduce) {
+		.hero__media video {
+			display: none;
+		}
 	}
 
-	.columns {
-		list-style: none;
+	/* Shared section bits */
+	.stack {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-5);
+	}
+
+	.stack > p,
+	.stack > h2 {
 		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-		gap: 1.75rem;
 	}
 
-	.columns h3 {
-		margin: 0 0 0.55rem;
-		font-family: var(--font-sans);
-		font-size: 1.05rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-display);
+	.on-dark {
+		color: var(--color-cream);
 	}
 
-	.experiment {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-		gap: 1.15rem;
-	}
-
-	.experiment__card {
-		display: grid;
-		gap: 0.7rem;
-		text-decoration: none;
-		color: inherit;
-		font-family: var(--font-sans);
-		font-weight: 600;
-		letter-spacing: var(--tracking-ui);
-	}
-
-	:global(.stage--stat .stat__value) {
-		justify-self: center;
-	}
-
-	:global(.stage--stat .stat) {
-		margin-inline: auto;
-		justify-items: center;
+	.eyebrow {
 		text-align: center;
 	}
 
-	:global(.stage--stat .stat__label) {
-		max-width: 28ch;
+	.stat-box {
+		position: relative;
+		overflow: hidden;
+		padding: var(--space-6) var(--space-7);
+		padding-right: clamp(var(--space-7), 20vw, 12rem);
+		text-wrap: pretty;
+	}
+
+	.pair {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-7) var(--space-6);
+		align-items: start;
+	}
+
+	.split {
+		display: flex;
+		height: 1.25rem;
+		border-radius: var(--radius-pill);
+		overflow: hidden;
+		gap: 4px;
+	}
+
+	.split__a {
+		flex-basis: 0;
+		background: var(--color-olive);
+	}
+
+	.split__b {
+		flex-basis: 0;
+		background: var(--color-charcoal);
+	}
+
+	.focus__title {
+		text-align: center;
+	}
+
+	.focus__title :global(.mark) {
+		font-size: 0.7em;
+		vertical-align: 0.12em;
+	}
+
+	.focus__split {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+		align-items: center;
+		gap: var(--space-7);
+		width: min(100%, 56rem);
+		margin-inline: auto;
+	}
+
+	.focus__blob {
+		width: 100%;
+		height: auto;
+	}
+
+	.quotes-wrap {
+		width: min(100%, 54rem);
+		margin-inline: auto;
+	}
+
+	.quotes-wrap--large {
+		width: min(100%, 60rem);
+	}
+
+	.close {
+		align-items: center;
+		text-align: center;
+	}
+
+	.close h2 {
+		font-size: var(--fs-h1);
+	}
+
+	@media (max-width: 720px) {
+		.pair {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.focus__split {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.focus__blob {
+			max-width: 22rem;
+			margin-inline: auto;
+		}
+
+		.stat-box {
+			padding: var(--space-5);
+		}
+
+		.hero__overlay {
+			background: rgba(48, 62, 72, 0.78);
+		}
 	}
 </style>

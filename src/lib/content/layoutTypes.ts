@@ -122,7 +122,7 @@ const BUILTIN_DEFAULTS: ResolvedSectionLayout = {
 	treatment: 'chapter',
 	squiggleBefore: true,
 	squiggle: {},
-	stage: { height: '140vh', mode: 'flow' },
+	stage: { height: '150svh', mode: 'flow' },
 	stageClass: '',
 	accent: null,
 	media: null,
@@ -150,7 +150,7 @@ function roleFallback(section: SectionLike): SectionLayoutConfig {
 			return {
 				treatment: 'stage',
 				squiggleBefore: false,
-				stage: { height: '145vh', mode: 'media' },
+				stage: { height: '150svh', mode: 'media' },
 				media: { kind: 'video', tone: 'charcoal', overlay: 'dark', blend: true },
 				panel: { tone: 'transparent', align: 'left', width: 'wide' },
 				textOnMedia: true
@@ -158,7 +158,7 @@ function roleFallback(section: SectionLike): SectionLayoutConfig {
 		case 'stat':
 			return {
 				treatment: 'stage',
-				stage: { height: '135vh', mode: 'flow' },
+				stage: { height: '150svh', mode: 'flow' },
 				stageClass: 'stage--stat',
 				accent: 'stat',
 				panel: { tone: 'transparent', align: 'center', width: 'narrow' }
@@ -166,7 +166,7 @@ function roleFallback(section: SectionLike): SectionLayoutConfig {
 		case 'stats_pair':
 			return {
 				treatment: 'stage',
-				stage: { height: '130vh', mode: 'flow' },
+				stage: { height: '150svh', mode: 'flow' },
 				stageClass: 'stage--pair',
 				accent: 'pair',
 				panel: { tone: 'transparent', align: 'center', width: 'wide' }
@@ -174,7 +174,7 @@ function roleFallback(section: SectionLike): SectionLayoutConfig {
 		case 'chart':
 			return {
 				treatment: 'stage',
-				stage: { height: '175vh', mode: 'flow' },
+				stage: { height: '160svh', mode: 'flow' },
 				stageClass: 'stage--chart',
 				accent: 'chart',
 				panel: { tone: 'transparent', align: 'center', width: 'wide' },
@@ -185,7 +185,7 @@ function roleFallback(section: SectionLike): SectionLayoutConfig {
 			if (hasBg) {
 				return {
 					treatment: 'stage',
-					stage: { height: '155vh', mode: 'media' },
+					stage: { height: '180svh', mode: 'media' },
 					stageClass: 'stage--quote-bg',
 					media: {
 						kind: 'bg',
@@ -201,7 +201,7 @@ function roleFallback(section: SectionLike): SectionLayoutConfig {
 		case 'close':
 			return {
 				treatment: 'stage',
-				stage: { height: '140vh', mode: 'media' },
+				stage: { height: '150svh', mode: 'media' },
 				stageClass: 'stage--close',
 				media: { kind: 'bg', tone: 'oxblood', overlay: 'dark', blend: true },
 				panel: { tone: 'transparent', align: 'center', width: 'narrow' },

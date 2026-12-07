@@ -28,15 +28,14 @@ See `.env.example`.
 
 | Area | Location |
 | --- | --- |
-| Scroll report (17 section stubs) | `src/routes/+page.svelte` |
-| Videos / materials page | `src/routes/videos/+page.svelte` |
+| Home / videos stubs (UI cleared for Figma rebuild) | `src/routes/` |
 | ArchieML copy fixture | `src/content/copy.aml` |
+| Local presentation layout map | `src/content/layout.json` |
 | Parse + Google Doc stub | `src/lib/content/loadCopy.server.ts`, `fetchDoc.ts` |
-| UI components | `src/lib/components/` |
-| Palette tokens | `src/lib/styles/tokens.css` |
+| Optimized static media | `static/media/` |
 | Media optimize log | `scripts/optimize-media.md` |
 
-Copy is **not** hardcoded in components. Components render data from ArchieML. Missing client copy/media uses obvious `[Placeholder: …]` text or generic SVG/color placeholders.
+Frontend UI was cleared pending a Figma rebuild. ArchieML loading, layout config, and static assets remain. Copy is still loaded via `loadCopy()` — not hardcoded in routes.
 
 `admin/` is untouched (SOW, storyline doc, logos, videos). Large video masters are gitignored.
 
