@@ -4,7 +4,7 @@
 		"treatment": "stage",
 		"squiggleBefore": false,
 		"stage": {
-			"height": "150svh",
+			"height": "125svh",
 			"mode": "flow"
 		},
 		"panel": {
@@ -48,7 +48,7 @@
 			"squiggleBefore": false,
 			"squiggle": { "variant": "spiral", "tone": "oxblood" },
 			"stage": {
-				"height": "160svh",
+				"height": "130svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--stat",
@@ -65,7 +65,7 @@
 			"squiggleBefore": true,
 			"squiggle": { "variant": "wave", "tone": "charcoal" },
 			"stage": {
-				"height": "160svh",
+				"height": "130svh",
 				"mode": "flow"
 			}
 		},
@@ -98,7 +98,7 @@
 			"squiggleBefore": true,
 			"squiggle": { "variant": "meander", "tone": "olive" },
 			"stage": {
-				"height": "180svh",
+				"height": "140svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--pair",
@@ -115,7 +115,7 @@
 			"squiggleBefore": true,
 			"squiggle": { "variant": "loop-left", "tone": "oxblood" },
 			"stage": {
-				"height": "180svh",
+				"height": "140svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--pair",
@@ -132,7 +132,7 @@
 			"squiggleBefore": true,
 			"squiggle": { "variant": "ribbon", "tone": "olive" },
 			"stage": {
-				"height": "180svh",
+				"height": "140svh",
 				"mode": "flow"
 			}
 		},
@@ -141,7 +141,7 @@
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
-				"height": "180svh",
+				"height": "140svh",
 				"mode": "flow"
 			}
 		},
@@ -151,7 +151,7 @@
 			"_comment": "Beats 1–3 (positive-difference → community-involvement → comfort-volunteering) share one sticky stage.",
 			"treatment": "stage",
 			"stage": {
-				"height": "420svh",
+				"height": "320svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--chart",
@@ -236,7 +236,7 @@
 			"squiggleBefore": true,
 			"squiggle": { "variant": "wave", "tone": "olive" },
 			"stage": {
-				"height": "150svh",
+				"height": "125svh",
 				"mode": "flow"
 			},
 			"panel": {
@@ -251,7 +251,7 @@
 			"squiggleBefore": true,
 			"squiggle": { "variant": "ribbon", "tone": "charcoal" },
 			"stage": {
-				"height": "150svh",
+				"height": "125svh",
 				"mode": "flow"
 			},
 			"panel": {
