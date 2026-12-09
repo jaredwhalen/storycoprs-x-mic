@@ -116,17 +116,33 @@ b {
 .lead {
 	font-size: var(--fs-lead);
 	line-height: var(--lh-snug);
+	text-align: left;
 }
 
-/* Highlight pills / marks */
+/* Centered italic kicker above stats / flat charts (Sections 6 & 16). */
+.stat-title {
+	margin: 0;
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-semibold);
+	font-style: italic;
+	line-height: 1.4;
+	text-align: center;
+	text-wrap: pretty;
+	color: var(--color-charcoal);
+}
+
+/*
+ * Rectangular text highlight — reuse on <mark class="mark"> or any .mark.
+ * Sharp corners; clones per line when a phrase wraps.
+ */
 mark,
 .mark {
 	background: none;
 	color: inherit;
-	padding: 0.05em 0.5em 0.1em;
-	border-radius: var(--radius-pill);
+	/* Vertical pad stays under ~0.35em so it fits in line-height ≈ 1.55 without overlap. */
+	padding: 0.1em 0.38em 0.14em;
+	border-radius: 0;
 	font-weight: var(--fw-bold);
-	white-space: nowrap;
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
 }
@@ -156,16 +172,18 @@ mark,
 	color: var(--color-white);
 }
 
-/* Block highlight (charcoal box with cream text) */
-.highlight-box {
+/* Same rectangular highlighter for full-sentence bands. */
+.highlight-lines {
 	background: var(--color-charcoal);
 	color: var(--color-cream);
-	padding: var(--space-5) var(--space-6);
-	border-radius: var(--radius-card);
+	padding: 0.1em 0.38em 0.14em;
+	border-radius: 0;
 	font-weight: var(--fw-semibold);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
 }
 
-/* Source footnotes */
+/* Source footnotes (rendered by FixedSource at viewport bottom-left) */
 .source {
 	font-size: var(--fs-xs);
 	line-height: 1.5;
@@ -176,6 +194,11 @@ mark,
 
 .source--light {
 	color: rgba(245, 240, 232, 0.78);
+}
+
+/* Mobile expandable source panel (chip UI in FixedSource.svelte) */
+.source__panel {
+	text-wrap: pretty;
 }
 
 /* Pills / chips */

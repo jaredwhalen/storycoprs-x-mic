@@ -13,7 +13,7 @@ export type Segment = {
 /**
  * Split copy into plain / emphasized segments by matching known phrases (case-insensitive,
  * first occurrence each). Lets us keep ArchieML copy as plain strings while still rendering
- * bold spans and highlight pills without `{@html}`.
+ * bold spans and rectangular highlight marks without `{@html}`.
  */
 export function segmentText(text: string | undefined, marks: MarkSpec[] = []): Segment[] {
 	if (!text) return [];

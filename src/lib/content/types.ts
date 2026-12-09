@@ -25,6 +25,8 @@ export type Card = {
 	summary?: string;
 	href?: string;
 	media?: string;
+	video_src?: string;
+	video_caption?: string;
 };
 
 export type Column = {
@@ -40,6 +42,8 @@ export type Market = {
 	story?: string;
 	cta_label?: string;
 	cta_href?: string;
+	video_src?: string;
+	video_caption?: string;
 };
 
 export type Section = {
@@ -58,6 +62,8 @@ export type Section = {
 	stat_value_secondary?: string;
 	stat_label_secondary?: string;
 	chart_title?: string;
+	/** Caption under the bars (e.g. scale / response option). */
+	chart_label?: string;
 	cta_label?: string;
 	cta_href?: string;
 	cta_note?: string;

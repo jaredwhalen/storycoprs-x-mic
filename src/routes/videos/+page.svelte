@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Decor from '#lib/components/Decor.svelte';
-	import Nav from '#lib/components/Nav.svelte';
+	import Decor from '#lib/components/shared/Decor.svelte';
+	import Nav from '#lib/components/shared/Nav.svelte';
 	import { assetUrl, appPath } from '#lib/paths.ts';
 	import type { PageProps } from './$types';
 

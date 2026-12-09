@@ -14,7 +14,8 @@ id: 1
 slug: hero
 role: hero
 headline: Can seeing someone else make a difference help us imagine doing the same?
-body: StoryCorps developed 26 videos featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement. Together, StoryCorps and More in Common explored which stories could help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.
+body: StoryCorps developed 26 videos featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement.
+dek: Together, StoryCorps and More in Common explored which stories could help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.
 
 id: 2
 slug: learn-across-difference
@@ -31,33 +32,33 @@ body: More in Common’s Connection Opportunity report identified six approaches
 [.cards]
 id: dismissive
 label: Dismissive
-color: olive
-icon: /media/typology/dismissive.png
+color: #333482
+icon: /media/typology/Dismissive.svg
 summary: Connect infrequently and have little interest in doing more. They tend to feel less belonging in their communities and less confidence interacting with people who are different from them.
 id: reluctant
 label: Reluctant
-color: slate
-icon: /media/typology/reluctant.png
+color: #C1AC23
+icon: /media/typology/Reluctant.svg
 summary: Connect somewhat often but have little interest in doing more. They tend to feel less community belonging, experience anxiety about interacting across differences, and lack energy for more connection.
 id: uncertain
 label: Uncertain
-color: oxblood
-icon: /media/typology/uncertain.png
+color: #427A9E
+icon: /media/typology/Uncertain.svg
 summary: Have moderate interest in connecting and feel somewhat confident doing so. Their sense of community belonging and curiosity about others are more limited. A lack of opportunity is their main barrier.
 id: open
 label: Open
-color: olive
-icon: /media/typology/open.png
+color: #469FC2
+icon: /media/typology/Open.svg
 summary: Already connect often and are interested in doing more. They feel some community belonging and responsibility to connect, alongside curiosity and confidence interacting across differences.
 id: obstructed
 label: Obstructed
-color: slate
-icon: /media/typology/obstructed.png
+color: #508B7E
+icon: /media/typology/Obstructed.svg
 summary: Are very interested in connecting and feel confident interacting across differences. They feel connected to their communities, but lack opportunities to meet people from different backgrounds.
 id: eager
 label: Eager
-color: oxblood
-icon: /media/typology/eager.png
+color: #9E3678
+icon: /media/typology/Eager.svg
 summary: Connect very often and are extremely interested in doing more. They feel strong community belonging and responsibility to connect, and are highly curious and confident interacting across differences.
 []
 source: More in Common, The Connection Opportunity, March 2025.
@@ -150,19 +151,19 @@ body: Americans in the survey were randomly assigned to watch one of three Story
 [.cards]
 id: walls
 label: Walls
-href: [Placeholder: link to Walls video]
-media: [Placeholder: Walls still]
+video_src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
+media: /media/section-8/walls.png
 id: griffin
 label: Griffin
-href: [Placeholder: link to Griffin video]
-media: [Placeholder: Griffin still]
+video_src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
+media: /media/section-8/griffin.png
 id: jelks-drew
 label: Jelks & Drew
-href: [Placeholder: link to Jelks & Drew video]
-media: [Placeholder: Jelks & Drew still]
+video_src: /media/videos/Jelks&Drew_Documentary_Long_Final_7.29.26.mp4
+media: /media/section-8/jelks-drew.png
 id: control
 label: Control
-media: [Placeholder: Control still]
+media: /media/section-8/control.png
 []
 
 id: 9
@@ -170,30 +171,31 @@ slug: positive-difference
 role: chart
 body: After watching the Griffin story, 68% agreed they could make a positive difference in their community, compared with 55% in the control group. That is a 13-percentage-point difference.
 chart_title: I can make a positive difference in my community.
+chart_label: Showing agreement with the statement “I can make a positive difference in my community” (5–7 on a seven-point scale)
 [.bars]
-id: pos-control
+id: griffin
+label: Griffin
+value: 68
+tone: oxblood
+highlight: true
+id: walls
+label: Walls
+value: 63
+tone: charcoal
+id: jelks-drew
+label: Jelks & Drew
+value: 60
+tone: olive
+id: control
 label: Control
 value: 55
 tone: control
-id: pos-jelks
-label: Jelks & Drew
-value: 63
-tone: olive
-id: pos-walls
-label: Walls
-value: 60
-tone: olive
-id: pos-griffin
-label: Griffin
-value: 68
-tone: olive
-highlight: true
 []
 [.quotes]
 id: pos-amber
 text: She made a difference in someone's life and that's kind of one of the main things I want to do in life is make any kind of difference, positive difference in someone's life.
 attribution: Amber, 46, California · Obstructed
-side: left
+side: right
 featured: false
 id: pos-ronald
 text: They inspire me. Now I want to do more and volunteer.
@@ -203,34 +205,35 @@ featured: false
 id: pos-chris
 text: It does make me want to look for organizations that are doing that in my area.
 attribution: Chris, 47, Texas · Obstructed
-side: left
+side: right
 featured: false
 []
-source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “I can make a positive difference in my community.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “I can make a positive difference in my community.” Agreement = 5–7 on a seven-point scale. More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
 
 id: 10
 slug: community-involvement
 role: chart
 body: 61% of Griffin viewers agreed that community involvement felt accessible to someone like them, compared with 54% of the control group.
 chart_title: Community involvement feels accessible to someone like me.
+chart_label: Showing agreement with the statement “Community involvement feels accessible to someone like me.” (5–7 on a seven-point scale)
 [.bars]
-id: access-control
-label: Control
-value: 54
-tone: control
-id: access-walls
+id: griffin
+label: Griffin
+value: 61
+tone: oxblood
+highlight: true
+id: walls
 label: Walls
 value: 58
-tone: olive
-id: access-jelks
+tone: charcoal
+id: jelks-drew
 label: Jelks & Drew
 value: 58
 tone: olive
-id: access-griffin
-label: Griffin
-value: 61
-tone: olive
-highlight: true
+id: control
+label: Control
+value: 54
+tone: control
 []
 [.quotes]
 id: access-audrey
@@ -249,36 +252,37 @@ attribution: Amber, 46, California · Obstructed
 side: right
 featured: false
 []
-source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “Community involvement feels accessible to someone like me.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “Community involvement feels accessible to someone like me.” Agreement = 5–7 on a seven-point scale. More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
 
 id: 11
 slug: comfort-volunteering
 role: chart
 body: After watching Walls or Jelks & Drew, 29% felt very comfortable volunteering alongside someone with very different views or backgrounds, compared with 22% in the control group.
-chart_title: Comfort volunteering across differences
+chart_title: How comfortable would you feel volunteering alongside someone whose views or background are very different from your own?
+chart_label: Showing “Very comfortable.”
 [.bars]
-id: comfort-control
-label: Control
-value: 22
-tone: control
-id: comfort-griffin
-label: Griffin
-value: 26
-tone: olive
-id: comfort-walls
-label: Walls
-value: 29
-tone: olive
-id: comfort-jelks
+id: jelks-drew
 label: Jelks & Drew
 value: 29
 tone: olive
+id: walls
+label: Walls
+value: 29
+tone: charcoal
+id: griffin
+label: Griffin
+value: 26
+tone: oxblood
+id: control
+label: Control
+value: 22
+tone: control
 []
 [.quotes]
 id: comfort-michele
 text: I like the connections that they all formed with people that they never thought they would have found friendships with.
 attribution: Michele, 38, Maryland · Obstructed
-side: left
+side: right
 featured: false
 []
 source: Survey question: How comfortable would you feel volunteering alongside someone whose views or background are very different from your own? Showing “Very comfortable.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
@@ -335,15 +339,15 @@ background: true
 id: next-amber
 text: I'm just curious about, okay, I saw this video is really touching, so now what can I personally do about it?
 attribution: Amber, 46, California · Obstructed
-side: left
+side: right
 featured: false
 id: next-kyle
 text: And maybe some resources too, if it's trying to make me want to volunteer, okay, I watched this video, maybe I do want to volunteer, but then maybe I have no idea how to volunteer.
 attribution: Kyle, 39, Minnesota · Uncertain
-side: right
+side: left
 featured: false
 []
-source: More in Common/StoryCorps focus groups and advertising campaign.
+source: More in Common/StoryCorps focus groups.
 
 id: 15
 slug: regional-markets
@@ -352,19 +356,22 @@ body: We tested 14 stories on Meta and YouTube, running campaigns nationally and
 [.markets]
 id: la
 label: Louisiana — Shreveport
-silhouette: [Placeholder: LA silhouette]
+silhouette: /media/section-15/louisiana.svg
+video_src: /media/videos/Friendship House Montage_Documentary_Final_7.26.29.mp4
 story: [Placeholder: campaign story example — LA]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
 id: fl
 label: Florida — Tampa
-silhouette: [Placeholder: FL silhouette]
+silhouette: /media/section-15/florida.svg
+video_src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
 story: [Placeholder: campaign story example — Tampa]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
 id: ar
 label: Arkansas — Northwest Arkansas
-silhouette: [Placeholder: AR silhouette]
+silhouette: /media/section-15/arkansas.svg
+video_src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
 story: [Placeholder: campaign story example — Northwest Arkansas]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
@@ -387,7 +394,7 @@ id: ctr-national
 label: National
 value: 0.12
 unit: %
-tone: control
+tone: sage
 []
 [.quotes]
 id: ctr-mary
@@ -406,8 +413,9 @@ source: Charts+Darts, More in Common/StoryCorps Playbook Media Insights, October
 id: 17
 slug: close
 role: close
-headline: Help people see what’s possible—and where to begin.
-body: Stories of service can strengthen confidence in contributing and comfort connecting across differences. Our findings point toward pairing those stories with relevant local opportunities and a clear next step. Explore the report and practical playbook for findings on audience responses, storytelling choices, advertising performance, and calls to action that connect viewers with opportunities to participate.
+headline: Help people see what’s possible — and where to begin.
+body: Stories of service can strengthen confidence in contributing and comfort connecting across differences. Our findings point toward pairing those stories with relevant local opportunities and a clear next step.
+dek: Explore the report and practical playbook for findings on audience responses, storytelling choices, advertising performance, and calls to action that connect viewers with opportunities to participate.
 background: true
 cta_label: Download the report
 cta_href: #download-report

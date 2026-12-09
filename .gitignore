@@ -25,6 +25,8 @@ vite.config.ts.timestamp-*
 # Large client video masters (optimized web copies under static/media stay tracked)
 admin/Videos for Video Page/
 admin/Original Media/
+archive/videos-originals/
+archive/encode-logs/
 *.mp4
 *.mov
 *.MOV

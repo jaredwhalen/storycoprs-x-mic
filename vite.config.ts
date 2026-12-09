@@ -28,5 +28,9 @@ export default defineConfig({
 				base
 			}
 		})
-	]
+	],
+	/* Lucide ships raw .svelte icons — Vite must compile them for SSR. */
+	ssr: {
+		noExternal: ['@lucide/svelte']
+	}
 });

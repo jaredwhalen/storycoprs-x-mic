@@ -22,7 +22,7 @@
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
-				"height": "140svh",
+				"height": "100svh",
 				"mode": "media"
 			},
 			"media": {
@@ -44,7 +44,7 @@
 		"learn-across-difference": {
 			"treatment": "stage",
 			"stage": {
-				"height": "150svh",
+				"height": "160svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--stat",
@@ -58,15 +58,15 @@
 		"typology": {
 			"treatment": "stage",
 			"stage": {
-				"height": "160svh",
+				"height": "240svh",
 				"mode": "flow"
 			}
 		},
 		"focus-groups": {
 			"treatment": "stage",
 			"stage": {
-				"height": "280svh",
-				"mode": "media"
+				"height": "auto",
+				"mode": "flow"
 			},
 			"stageClass": "stage--quote-bg",
 			"media": {
@@ -86,7 +86,7 @@
 		"connection-parts": {
 			"treatment": "stage",
 			"stage": {
-				"height": "150svh",
+				"height": "180svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--pair",
@@ -100,7 +100,7 @@
 		"belonging": {
 			"treatment": "stage",
 			"stage": {
-				"height": "150svh",
+				"height": "180svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--pair",
@@ -114,21 +114,22 @@
 		"methods": {
 			"treatment": "stage",
 			"stage": {
-				"height": "160svh",
+				"height": "180svh",
 				"mode": "flow"
 			}
 		},
 		"experiment-setup": {
 			"treatment": "stage",
 			"stage": {
-				"height": "160svh",
+				"height": "180svh",
 				"mode": "flow"
 			}
 		},
 		"positive-difference": {
+			"_comment": "Beats 1–3 (positive-difference → community-involvement → comfort-volunteering) share one sticky stage.",
 			"treatment": "stage",
 			"stage": {
-				"height": "180svh",
+				"height": "420svh",
 				"mode": "flow"
 			},
 			"stageClass": "stage--chart",
@@ -143,119 +144,91 @@
 			}
 		},
 		"community-involvement": {
+			"_comment": "Content only — beat 2 inside PositiveDifference (no own stage).",
 			"treatment": "stage",
 			"stage": {
-				"height": "180svh",
+				"height": "0svh",
 				"mode": "flow"
-			},
-			"stageClass": "stage--chart",
-			"accent": "chart",
-			"panel": {
-				"tone": "transparent",
-				"align": "center",
-				"width": "wide"
-			},
-			"chart": {
-				"scrollTied": true
 			}
 		},
 		"comfort-volunteering": {
+			"_comment": "Content only — beat 3 inside PositiveDifference (no own stage).",
 			"treatment": "stage",
 			"stage": {
-				"height": "180svh",
+				"height": "0svh",
 				"mode": "flow"
-			},
-			"stageClass": "stage--chart",
-			"accent": "chart",
-			"panel": {
-				"tone": "transparent",
-				"align": "center",
-				"width": "wide"
-			},
-			"chart": {
-				"scrollTied": true
 			}
 		},
 		"audrey": {
 			"treatment": "stage",
 			"stage": {
-				"height": "220svh",
-				"mode": "media"
-			},
-			"stageClass": "stage--quote-bg",
-			"media": {
-				"kind": "bg",
-				"tone": "olive",
-				"overlay": "dark",
-				"blend": true
+				"height": "auto",
+				"mode": "flow"
 			},
 			"panel": {
 				"tone": "transparent",
 				"align": "center",
 				"width": "wide"
-			},
-			"textOnMedia": true
+			}
 		},
 		"large-quotes": {
 			"treatment": "stage",
 			"stage": {
-				"height": "220svh",
+				"height": "auto",
 				"mode": "flow"
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
 			}
 		},
 		"next-steps": {
 			"treatment": "stage",
 			"stage": {
-				"height": "240svh",
-				"mode": "media"
-			},
-			"stageClass": "stage--quote-bg",
-			"media": {
-				"kind": "bg",
-				"tone": "oxblood",
-				"overlay": "dark",
-				"blend": true
+				"height": "auto",
+				"mode": "flow"
 			},
 			"panel": {
 				"tone": "transparent",
 				"align": "center",
 				"width": "wide"
-			},
-			"textOnMedia": true
+			}
 		},
 		"regional-markets": {
 			"treatment": "stage",
 			"stage": {
-				"height": "160svh",
+				"height": "150svh",
 				"mode": "flow"
+			},
+			"panel": {
+				"tone": "transparent",
+				"align": "center",
+				"width": "wide"
 			}
 		},
 		"regional-ctr": {
 			"treatment": "stage",
 			"stage": {
-				"height": "180svh",
+				"height": "150svh",
 				"mode": "flow"
 			},
-			"stageClass": "stage--chart",
-			"accent": "chart",
 			"panel": {
 				"tone": "transparent",
 				"align": "center",
 				"width": "wide"
-			},
-			"chart": {
-				"scrollTied": true
 			}
 		},
 		"close": {
 			"treatment": "stage",
 			"stage": {
-				"height": "150svh",
+				"height": "100svh",
 				"mode": "media"
 			},
 			"stageClass": "stage--close",
 			"media": {
 				"kind": "bg",
+				"src": "/media/section-17/hands-bg.jpg",
 				"tone": "oxblood",
 				"overlay": "dark",
 				"blend": true
