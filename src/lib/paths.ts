@@ -35,11 +35,8 @@ function encodeStaticPath(path: string): string {
 			} catch {
 				/* keep raw segment */
 			}
-			/*
-			 * Vite static serves filenames with literal `&` (200) but 404s on `%26`.
-			 * Still percent-encode spaces and other unsafe chars.
-			 */
-			return encodeURIComponent(decoded).replace(/%26/g, '&');
+			/* Percent-encode spaces, `&`, etc. Required for GitHub Pages / real HTTP hosts. */
+			return encodeURIComponent(decoded);
 		})
 		.join('/');
 }

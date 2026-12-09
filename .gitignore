@@ -33,6 +33,9 @@ archive/encode-logs/
 *.webm
 !static/media/**/*.mp4
 !static/media/**/*.webm
+# GitHub Pages publish folder (copied from build/)
+!docs/media/**/*.mp4
+!docs/media/**/*.webm
 
 # Cursor IDE
 .cursor/
