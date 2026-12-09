@@ -1,63 +1,52 @@
-# StoryCorps Companion Microsite
+# StoryCorps × More in Common
 
-Coded prototype for the More in Common × StoryCorps companion report site. Static SvelteKit app (GitHub Pages–ready) sitting alongside client materials in `admin/`.
+Companion microsite for the StoryCorps × More in Common report. Built with SvelteKit and deployed as a static site.
 
-## Run locally
+## Development
 
 ```sh
 npm install
 npm run dev
 ```
 
-Production build:
-
 ```sh
 npm run build
 npm run preview
 ```
 
-Optional subdirectory base path (GitHub Pages / storycorps.org path):
+## Deploy (GitHub Pages)
+
+The site is published from the `docs/` folder on `main` to:
+
+https://jaredwhalen.github.io/storycoprs-x-mic/
 
 ```sh
-BASE_PATH=/your-subdir npm run build
+make github
 ```
 
-See `.env.example`.
+That builds with `BASE_PATH=/storycoprs-x-mic`, copies `build/` → `docs/`, adds `.nojekyll`, commits, and pushes. In the repo settings, set Pages source to **Deploy from a branch** → `main` / `/docs`.
 
-## What’s in the scaffold
+## Copy
 
-| Area | Location |
+Site copy is authored in ArchieML and loaded at build time from `src/content/copy.aml`.
+
+**Source of truth:** [StoryCorps × More in Common — web copy (Google Doc)](https://docs.google.com/document/d/1Y8958c-axEqEOVjDJdRsMdWQqbgJsOw6K5MGqMSVizE/edit?usp=sharing)
+
+After editing the doc, sync the local fixture (`src/content/copy.aml`) so builds stay up to date. Optional env vars for a live fetch are documented in `.env.example` (`COPY_GOOGLE_DOC_ID`, `COPY_PUBLISHED_URL`).
+
+## Project layout
+
+| Path | Purpose |
 | --- | --- |
-| Home / videos stubs (UI cleared for Figma rebuild) | `src/routes/` |
-| ArchieML copy fixture | `src/content/copy.aml` |
-| Local presentation layout map | `src/content/layout.json` |
-| Parse + Google Doc stub | `src/lib/content/loadCopy.server.ts`, `fetchDoc.ts` |
-| Optimized static media | `static/media/` |
-| Media optimize log | `scripts/optimize-media.md` |
-
-Frontend UI was cleared pending a Figma rebuild. ArchieML loading, layout config, and static assets remain. Copy is still loaded via `loadCopy()` — not hardcoded in routes.
-
-`admin/` is untouched (SOW, storyline doc, logos, videos). Large video masters are gitignored.
-
-## ArchieML / Google Doc pipeline
-
-1. Keep the website copy Google Doc in ArchieML shape (see fixture for expected keys: `nav.*`, `[.sections]`, `[.videos]`, nested `[.quotes]` / `[.bars]` / `[.cards]` / `[.markets]`).
-2. At build time, fetch the doc (Docs API or “publish to web” plain text) — stub in `src/lib/content/fetchDoc.ts`.
-3. Write/overwrite `src/content/copy.aml` (or point `loadCopy` at the fetched string).
-4. Set `COPY_GOOGLE_DOC_ID` and/or `COPY_PUBLISHED_URL` when wiring the real fetch (see stub).
-
-Until then, `loadCopy()` always uses the local fixture so the site builds offline.
+| `src/routes/` | Home scrolly report and `/videos` collection |
+| `src/content/copy.aml` | ArchieML copy fixture (from the Google Doc) |
+| `src/content/layout.json` | Section presentation / media layout |
+| `src/lib/components/` | Report sections and shared UI |
+| `static/media/` | Optimized images, video, and brand assets |
+| `admin/` | Client source materials (not part of the web build) |
 
 ## Stack
 
-- SvelteKit + `@sveltejs/adapter-static` (`fallback: 404.html`, `prerender`, `trailingSlash: 'always'`)
-- Configurable `paths.base` via `BASE_PATH`
-- `archieml` for copy parsing
-
-## Project docs (Agent Store)
-
-User-facing prototype notes live in the Project store:
-
-- `docs/prototype-scaffold.md` — what was scaffolded
-- `docs/prototype-todo.md` — actionable next steps for Jared
-- `docs/client-notes.md` — asset/licensing asks for client check-in
+- SvelteKit with `@sveltejs/adapter-static`
+- ArchieML (`archieml`) for copy
+- `BASE_PATH` for subdirectory hosting
