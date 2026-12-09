@@ -3,7 +3,7 @@
 	import { splitAttribution } from '#lib/content/rich.ts';
 	import { tick } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { ChevronDown, ChevronRight, Quote as QuoteIcon } from '@lucide/svelte';
+	import { ChevronRight, Quote as QuoteIcon, X } from '@lucide/svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 	import { overlapsMainContent } from '#lib/cornerOverlap.ts';
@@ -428,7 +428,7 @@
 				onclick={togglePanel}
 				onpointerdown={(e) => e.stopPropagation()}
 			>
-				<QuoteIcon size={18} strokeWidth={2.25} aria-hidden="true" />
+				<X size={18} strokeWidth={2.25} aria-hidden="true" />
 			</button>
 
 			<div
@@ -454,7 +454,7 @@
 					aria-label="Hide quote"
 					onclick={closePanel}
 				>
-					<ChevronDown size={18} strokeWidth={2.25} aria-hidden="true" />
+					<X size={16} strokeWidth={2.25} aria-hidden="true" />
 				</button>
 				{@render quoteShell()}
 			</div>
@@ -507,32 +507,31 @@
 
 	.cycling-quote__close {
 		position: absolute;
-		top: 0;
-		right: 0;
+		top: 0.3rem;
+		right: 0.25rem;
 		z-index: 4;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 1.5rem;
-		height: 1.5rem;
+		width: 1rem;
+		height: 1rem;
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-radius: 50%;
+		border-radius: 0;
+		font: inherit;
+		font-size: 0.6875rem;
+		font-weight: var(--fw-regular);
+		letter-spacing: 0.04em;
+		line-height: 1;
 		cursor: pointer;
-		color: var(--color-charcoal);
+		pointer-events: auto;
+		color: color-mix(in srgb, var(--color-charcoal) 62%, transparent);
 		background: transparent;
-		opacity: 0.72;
-	}
-
-	.cycling-quote__close:hover,
-	.cycling-quote__close:focus-visible {
-		opacity: 1;
-	}
-
-	.cycling-quote__close:focus-visible {
-		outline: 2px solid var(--color-oxblood, #6b1f2a);
-		outline-offset: 2px;
+		box-shadow: none;
+		transition:
+			color 140ms ease,
+			font-weight 140ms ease;
 	}
 
 	/* Compact type + frame for desktop corner only (mobile uses the chip popover). */
