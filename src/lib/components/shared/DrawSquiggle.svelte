@@ -155,11 +155,10 @@
 	import type { ClassValue } from 'svelte/elements';
 
 	/**
-	 * Shared visual weight: scale stroke by each shape’s viewBox width so every
-	 * squiggle looks the same thickness when drawn at the same CSS size.
+	 * Fixed screen-pixel stroke so every desktop flourish matches, regardless of
+	 * CSS size / viewBox (scaling stroke with the SVG made wide waves look heavier).
 	 */
-	const STROKE_REF_WIDTH = 1084;
-	const STROKE_REF = 7;
+	const STROKE_PX = 4;
 
 	let {
 		shape,
@@ -208,7 +207,6 @@
 
 	const spec = $derived(SHAPES[shape]);
 	const span = $derived(Math.max(0.001, to - from));
-	const strokeWidth = $derived((STROKE_REF * spec.width) / STROKE_REF_WIDTH);
 
 	let length = $state(0);
 	let reduced = $state(false);
@@ -248,7 +246,8 @@
 		]}
 		d={spec.d}
 		{stroke}
-		stroke-width={strokeWidth}
+		stroke-width={STROKE_PX}
+		vector-effect="non-scaling-stroke"
 		stroke-linecap="round"
 		stroke-linejoin="round"
 		style:--len={length}

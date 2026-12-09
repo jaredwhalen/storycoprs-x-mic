@@ -148,12 +148,13 @@
 		height: auto;
 		pointer-events: none;
 		z-index: 1;
+		opacity: 1;
 	}
 
 	.hero__inner :global(.hero__divider) {
 		margin-top: var(--space-1);
 		max-width: 100%;
-		opacity: 0.95;
+		opacity: 1;
 	}
 
 	.hero__title {

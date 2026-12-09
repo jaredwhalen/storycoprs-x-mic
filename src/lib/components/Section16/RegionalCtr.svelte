@@ -59,7 +59,7 @@
 		</p>
 
 		<div class="ctr__chart">
-			<ChartBars title={section.chart_title} bars={section.bars} flat />
+			<ChartBars title={section.chart_title} bars={section.bars} flat replayForward />
 		</div>
 	</div>
 </SectionShell>

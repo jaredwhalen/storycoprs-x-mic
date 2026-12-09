@@ -10,6 +10,7 @@
 		experimentIdFromBar,
 		type ExperimentCardId
 	} from '#lib/experimentMedia.ts';
+	import { bindForwardReplay } from '#lib/forwardReplay.ts';
 	import { assetUrl } from '#lib/paths.ts';
 	import { untrack } from 'svelte';
 	import { flip } from 'svelte/animate';
@@ -36,7 +37,12 @@
 		 * Fixed scale ceiling (e.g. max across survey beats). When omitted, scales
 		 * to the largest bar in the current `bars` set.
 		 */
-		scaleMax: scaleMaxProp
+		scaleMax: scaleMaxProp,
+		/**
+		 * Replay the grow-in when scrolling down into view again (after scrolling
+		 * back up past). Used by Section 16; other charts keep a one-shot reveal.
+		 */
+		replayForward = false
 	}: {
 		title?: string;
 		/** Caption under the bars (empty = no legend). */
@@ -48,6 +54,7 @@
 		quotedTitle?: boolean;
 		flat?: boolean;
 		scaleMax?: number;
+		replayForward?: boolean;
 	} = $props();
 
 	/** Bold any quoted phrase in the chart label. */
@@ -64,8 +71,8 @@
 	/** Live numeric values (tweened when targets change after first reveal). */
 	let shown = $state<Record<string, number>>({});
 
-	/** Grow bars once the chart scrolls into view. */
-	function revealOnView(node: HTMLElement) {
+	/** Grow bars once the chart scrolls into view (default), or forward-only replay. */
+	const revealOnce = (node: HTMLElement) => {
 		if (typeof IntersectionObserver === 'undefined') {
 			visible = true;
 			return;
@@ -81,7 +88,26 @@
 		);
 		observer.observe(node);
 		return () => observer.disconnect();
-	}
+	};
+
+	const revealForward = bindForwardReplay({
+		play: () => {
+			introDone = false;
+			visible = false;
+			requestAnimationFrame(() => {
+				visible = true;
+			});
+		},
+		reset: () => {
+			visible = false;
+			introDone = false;
+		},
+		settle: () => {
+			visible = true;
+			introDone = true;
+		}
+	});
+
 
 	function rowKey(bar: Bar): string {
 		return experimentIdFromBar(bar.id) ?? bar.id ?? bar.label ?? '';
@@ -212,7 +238,10 @@
 	});
 </script>
 
-<figure class={['chart', avatars && 'chart--avatars', flat && 'chart--flat']} {@attach revealOnView}>
+<figure
+	class={['chart', avatars && 'chart--avatars', flat && 'chart--flat']}
+	{@attach replayForward ? revealForward : revealOnce}
+>
 	{#if title || label}
 		<div class="chart__header">
 			{#if title}
