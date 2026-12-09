@@ -1,35 +1,41 @@
 <script lang="ts">
-	import { appPath, assetUrl } from '#lib/paths.ts';
+	import { assetUrl } from '#lib/paths.ts';
 
 	const year = new Date().getFullYear();
+	const STORYCORPS_URL = 'https://storycorps.org/';
+	const MIC_URL = 'https://www.moreincommon.com/';
 </script>
 
 <footer class="footer">
 	<div class="footer__inner">
-		<a class="footer__brand" href={appPath('/')} aria-label="StoryCorps and More in Common — home">
-			<img
-				class="footer__logo footer__logo--sc"
-				src={assetUrl('/media/figma/nav/logo-storycorps.svg')}
-				width="115"
-				height="73"
-				alt="StoryCorps"
-			/>
+		<div class="footer__brand">
+			<a class="footer__logo-link" href={STORYCORPS_URL} target="_blank" rel="noreferrer">
+				<img
+					class="footer__logo footer__logo--sc"
+					src={assetUrl('/media/figma/nav/logo-storycorps.svg')}
+					width="115"
+					height="73"
+					alt="StoryCorps"
+				/>
+			</a>
 			<span class="footer__divider" aria-hidden="true"></span>
-			<img
-				class="footer__logo footer__logo--mic"
-				src={assetUrl('/media/figma/nav/logo-mic.svg')}
-				width="173"
-				height="53"
-				alt="More in Common"
-			/>
-		</a>
+			<a class="footer__logo-link" href={MIC_URL} target="_blank" rel="noreferrer">
+				<img
+					class="footer__logo footer__logo--mic"
+					src={assetUrl('/media/figma/nav/logo-mic.svg')}
+					width="173"
+					height="53"
+					alt="More in Common"
+				/>
+			</a>
+		</div>
 
 		<div class="footer__meta">
-			<p class="footer__credit">A collaboration between StoryCorps and More in Common.</p>
-			<p class="footer__links">
-				<a href="https://storycorps.org/" target="_blank" rel="noreferrer">storycorps.org</a>
-				<span aria-hidden="true">·</span>
-				<a href="https://www.moreincommon.com/" target="_blank" rel="noreferrer">moreincommon.com</a>
+			<p class="footer__credit">
+				A collaboration between
+				<a href={STORYCORPS_URL} target="_blank" rel="noreferrer">StoryCorps</a>
+				and
+				<a href={MIC_URL} target="_blank" rel="noreferrer">More in Common</a>.
 			</p>
 			<p class="footer__copy">© {year}</p>
 		</div>
@@ -60,7 +66,17 @@
 		align-items: center;
 		gap: var(--space-4);
 		min-width: 0;
-		text-decoration: none;
+	}
+
+	.footer__logo-link {
+		display: block;
+		line-height: 0;
+		flex-shrink: 0;
+	}
+
+	.footer__logo-link:focus-visible {
+		outline: 2px solid var(--color-cream);
+		outline-offset: 3px;
 	}
 
 	.footer__logo--sc {
@@ -96,23 +112,13 @@
 		color: rgba(245, 240, 232, 0.72);
 	}
 
-	.footer__links {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 0.45rem;
-		margin: 0;
-		font-size: var(--fs-sm);
-		line-height: 1.4;
-	}
-
-	.footer__links a {
+	.footer__credit a {
 		color: var(--color-cream);
 		text-decoration: none;
 		border-bottom: 1px solid rgba(245, 240, 232, 0.35);
 	}
 
-	.footer__links a:hover {
+	.footer__credit a:hover {
 		border-bottom-color: var(--color-cream);
 	}
 
@@ -127,10 +133,6 @@
 		.footer__meta {
 			align-items: flex-start;
 			text-align: left;
-		}
-
-		.footer__links {
-			justify-content: flex-start;
 		}
 
 		.footer__logo--sc {

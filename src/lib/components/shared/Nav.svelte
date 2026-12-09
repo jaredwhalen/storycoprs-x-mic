@@ -7,6 +7,9 @@
 	const watchLabel = $derived(nav?.watch_label ?? 'Watch the videos');
 	const downloadLabel = $derived(nav?.download_label ?? 'Download the report');
 
+	const STORYCORPS_URL = 'https://storycorps.org/';
+	const MIC_URL = 'https://www.moreincommon.com/';
+
 	/** In-page hashes must still work from /videos/. */
 	const downloadHref = $derived.by(() => {
 		const href = nav?.download_href?.trim() || '#download-report';
@@ -17,25 +20,29 @@
 <div class="nav-slot">
 	<header class="nav">
 		<div class="nav__inner">
-			<a class="nav__brand" href={appPath('/')} aria-label="StoryCorps and More in Common — home">
-				<img
-					class="nav__logo nav__logo--sc"
-					src={assetUrl('/media/figma/nav/logo-storycorps.svg')}
-					width="115"
-					height="73"
-					alt="StoryCorps"
-				/>
+			<div class="nav__brand">
+				<a class="nav__logo-link" href={STORYCORPS_URL} target="_blank" rel="noreferrer">
+					<img
+						class="nav__logo nav__logo--sc"
+						src={assetUrl('/media/figma/nav/logo-storycorps.svg')}
+						width="115"
+						height="73"
+						alt="StoryCorps"
+					/>
+				</a>
 				<span class="nav__divider" aria-hidden="true">
 					<img src={assetUrl('/media/figma/nav/nav-divider.svg')} alt="" width="52" height="1" />
 				</span>
-				<img
-					class="nav__logo nav__logo--mic"
-					src={assetUrl('/media/figma/nav/logo-mic.svg')}
-					width="173"
-					height="53"
-					alt="More in Common"
-				/>
-			</a>
+				<a class="nav__logo-link" href={MIC_URL} target="_blank" rel="noreferrer">
+					<img
+						class="nav__logo nav__logo--mic"
+						src={assetUrl('/media/figma/nav/logo-mic.svg')}
+						width="173"
+						height="53"
+						alt="More in Common"
+					/>
+				</a>
+			</div>
 
 			<nav class="nav__actions" aria-label="Primary">
 				<a
@@ -98,6 +105,17 @@
 		gap: var(--space-5);
 		flex-shrink: 0;
 		min-width: 0;
+	}
+
+	.nav__logo-link {
+		display: block;
+		line-height: 0;
+		flex-shrink: 0;
+	}
+
+	.nav__logo-link:focus-visible {
+		outline: 2px solid var(--color-cream);
+		outline-offset: 3px;
 	}
 
 	.nav__logo--sc {
