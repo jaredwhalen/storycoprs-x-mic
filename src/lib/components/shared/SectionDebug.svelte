@@ -1,9 +1,10 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 	import { activeStageByFocusLine } from '#lib/cornerOverlap.ts';
 
-	const enabled = $derived(page.url.searchParams.has('debug'));
+	const enabled = $derived(browser && page.url.searchParams.has('debug'));
 
 	type Info = { id: string; progress: string | null; index: number; total: number };
 

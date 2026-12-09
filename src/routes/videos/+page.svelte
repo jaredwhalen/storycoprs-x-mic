@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { browser } from '$app/environment';
 	import { goto } from '$app/navigation';
 	import { page as appPage } from '$app/state';
 	import type { Attachment } from 'svelte/attachments';
@@ -39,7 +40,7 @@
 		shareUrl: string;
 	} | null>(null);
 
-	const queryVideoId = $derived(appPage.url.searchParams.get('v'));
+	const queryVideoId = $derived(browser ? appPage.url.searchParams.get('v') : null);
 
 	function frameFor(i: number): ExperimentFrame {
 		return FRAME_CYCLE[i % FRAME_CYCLE.length]!;
