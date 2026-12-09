@@ -56,6 +56,30 @@
 			duration={1.4}
 		/>
 	</div>
+	<div
+		class="hero__scroll-cue"
+		aria-hidden="true"
+		style:--veil-dur="{VEIL_DUR}s"
+	>
+		<span class="hero__scroll-cue-label">Scroll down</span>
+		<svg
+			class="hero__scroll-cue-arrow"
+			width="20"
+			height="20"
+			viewBox="0 0 20 20"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+			aria-hidden="true"
+		>
+			<path
+				d="M5 7.5L10 12.5L15 7.5"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+		</svg>
+	</div>
 </ScrollyStage>
 
 <style>
@@ -65,8 +89,9 @@
 	}
 
 	/*
-	 * Nav overlays the hero; drop the panel's nav-height padding so
-	 * justify-content: center optically centers in the full viewport.
+	 * Fixed nav sits in its own slot above the hero — no extra panel pad.
+	 * Viewport height (minus nav) is set on `.stage--immediate.hero` in ScrollyStage
+	 * so it beats the generic 100dvh floor.
 	 */
 	:global(.hero .stage__panel) {
 		padding-top: 0;
@@ -203,6 +228,60 @@
 		}
 	}
 
+	.hero__scroll-cue {
+		position: absolute;
+		left: 50%;
+		bottom: calc(clamp(1rem, 3.5vh, 2.25rem) + env(safe-area-inset-bottom, 0px));
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.35rem;
+		color: color-mix(in srgb, var(--color-cream) 88%, transparent);
+		pointer-events: none;
+		transform: translate3d(-50%, 0, 0);
+		animation: hero-scroll-enter 0.85s cubic-bezier(0.22, 0.8, 0.3, 1)
+			calc(var(--veil-dur, 1.3s) + 0.9s) both;
+	}
+
+	.hero__scroll-cue-label {
+		font-size: 0.6875rem;
+		font-weight: var(--fw-semibold);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		line-height: 1;
+		text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+	}
+
+	.hero__scroll-cue-arrow {
+		display: block;
+		width: 1.15rem;
+		height: 1.15rem;
+		opacity: 0.9;
+		animation: hero-scroll-bob 2.4s ease-in-out calc(var(--veil-dur, 1.3s) + 1.75s) infinite;
+	}
+
+	@keyframes hero-scroll-enter {
+		from {
+			opacity: 0;
+			transform: translate3d(-50%, 0.75rem, 0);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(-50%, 0, 0);
+		}
+	}
+
+	@keyframes hero-scroll-bob {
+		0%,
+		100% {
+			transform: translate3d(0, 0, 0);
+		}
+		50% {
+			transform: translate3d(0, 0.4rem, 0);
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.hero__fade {
 			opacity: 0;
@@ -216,6 +295,25 @@
 		.hero__title,
 		.hero__body {
 			animation: none;
+		}
+
+		.hero__scroll-cue {
+			animation: hero-scroll-enter-reduced 0.85s ease-out calc(var(--veil-dur, 1.3s) + 0.9s) both;
+		}
+
+		.hero__scroll-cue-arrow {
+			animation: none;
+		}
+	}
+
+	@keyframes hero-scroll-enter-reduced {
+		from {
+			opacity: 0;
+			transform: translate3d(-50%, 0, 0);
+		}
+		to {
+			opacity: 0.85;
+			transform: translate3d(-50%, 0, 0);
 		}
 	}
 
@@ -240,6 +338,22 @@
 
 		.hero__body {
 			font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+		}
+
+		.hero__scroll-cue {
+			bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+			gap: 0.25rem;
+			opacity: 0.72;
+		}
+
+		.hero__scroll-cue-label {
+			font-size: 0.625rem;
+			letter-spacing: 0.12em;
+		}
+
+		.hero__scroll-cue-arrow {
+			width: 1rem;
+			height: 1rem;
 		}
 	}
 </style>

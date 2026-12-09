@@ -85,10 +85,10 @@
 
 	.next__lockup {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
 		align-items: center;
 		gap: var(--space-6) var(--space-7);
-		width: min(100%, 54rem);
+		width: min(100%, 56rem);
 		margin-inline: auto;
 		padding-top: var(--space-4);
 	}
@@ -104,7 +104,7 @@
 	.next__photo {
 		display: block;
 		width: 100%;
-		max-width: 16rem;
+		height: auto;
 		aspect-ratio: 348 / 351;
 		margin-inline: auto;
 		overflow: hidden;

@@ -1,12 +1,17 @@
 <script lang="ts">
 	import type { Quote } from '#lib/content/types.ts';
+	import { splitAttribution } from '#lib/content/rich.ts';
 	import { tick } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { ChevronDown, Quote as QuoteIcon } from '@lucide/svelte';
+	import { ChevronDown, ChevronRight, Quote as QuoteIcon } from '@lucide/svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 	import { overlapsMainContent } from '#lib/cornerOverlap.ts';
+	import { quoteFrameSpec } from '#lib/quoteFrames.ts';
+	import { typologyAccent, typologyFromSegment } from '#lib/typology.ts';
 	import QuoteBubble from './QuoteBubble.svelte';
+
+	const underlineOutline = quoteFrameSpec('underlined').outline;
 
 	const STAGE_VISIBILITY = 0.12;
 
@@ -60,7 +65,9 @@
 		pauseOnHover?: boolean;
 	} = $props();
 
-	const FADE_MS = 200;
+	const FLY_MS = 380;
+	/** Short travel so the swap reads as a soft fade-slide, not a clipped wipe. */
+	const FLY_OFFSET = '0.55rem';
 	const HEIGHT_MS = 260;
 	const AUTO_CLOSE_MS = 4500;
 	const PANEL_ID = 'cycling-quote-panel';
@@ -97,10 +104,12 @@
 	let paused = $state(false);
 	let transitioning = $state(false);
 	let contentOpacity = $state(1);
+	let contentX = $state('0');
+	let quoteSnap = $state(false);
 	let shellHeight: number | null = $state(null);
 	let shellEl: HTMLDivElement | undefined = $state();
 	let probeEl: HTMLDivElement | undefined = $state();
-	/** 0→1 progress through the current autoplay interval (pie timer). */
+	/** 0→1 progress through the current autoplay interval (underline draw). */
 	let timerProgress = $state(0);
 
 	const safeIndex = $derived(quotes.length === 0 ? 0 : displayIndex % quotes.length);
@@ -108,10 +117,18 @@
 	const nextQuote = $derived(
 		quotes.length < 2 ? undefined : quotes[(safeIndex + 1) % quotes.length]
 	);
+	/** Same ink as the quote marks / darker SVG stroke. */
+	const quoteAccent = $derived.by(() => {
+		if (color) return color;
+		const segment = splitAttribution(displayQuote?.attribution).segment;
+		const typology = typologyFromSegment(segment);
+		return typology ? typologyAccent(typology) : 'var(--color-charcoal)';
+	});
 	const animate = $derived(!reducedMotion.current);
 	const chipCollapsed = $derived(useChip && !expanded);
 	const autoplayPaused = $derived(paused || chipCollapsed || (mobileCorner && !stageActive));
 	const showTimer = $derived(quotes.length >= 2 && !chipCollapsed);
+	const showNextControl = $derived(showTimer && paused);
 
 	function closePanel() {
 		expanded = false;
@@ -222,36 +239,54 @@
 		if (quotes.length < 2 || transitioning) return;
 
 		const nextIndex = (safeIndex + 1) % quotes.length;
+		timerProgress = 0;
 
 		if (!animate) {
 			displayIndex = nextIndex;
 			contentOpacity = 1;
+			contentX = '0';
 			shellHeight = null;
 			return;
 		}
 
 		transitioning = true;
-		shellHeight = shellEl?.offsetHeight ?? 0;
 
-		// Fade copy only — marks + underline stay put.
+		// Soft fade-slide out — marks and underline stay put; only text moves.
 		contentOpacity = 0;
-		await sleep(FADE_MS);
+		contentX = FLY_OFFSET;
+		await sleep(FLY_MS);
 
-		// Probe already mirrors the upcoming quote at this width.
+		// Snap to the left entry pose (no transition), then swap copy.
+		quoteSnap = true;
+		contentX = `calc(-1 * ${FLY_OFFSET})`;
 		await tick();
-		const toHeight = probeEl?.offsetHeight ?? shellHeight;
 
+		const fromHeight = shellEl?.offsetHeight ?? 0;
+		const toHeight = probeEl?.offsetHeight ?? fromHeight;
+
+		// Lock shell height (bottom-anchored flex) before swap; bubble keeps natural height.
+		shellHeight = fromHeight;
 		displayIndex = nextIndex;
 		await tick();
 
-		// Reflow so the locked height is the transition start before we change it.
 		void shellEl?.offsetHeight;
 		shellHeight = toHeight;
-		contentOpacity = 1;
 
-		await sleep(Math.max(FADE_MS, HEIGHT_MS));
+		quoteSnap = false;
+		await tick();
+
+		// Text flies in while the shell height tween may still be running.
+		contentOpacity = 1;
+		contentX = '0';
+
+		await sleep(Math.max(FLY_MS, HEIGHT_MS));
 		shellHeight = null;
 		transitioning = false;
+	}
+
+	function onNextQuoteClick(event: MouseEvent) {
+		event.stopPropagation();
+		void advance();
 	}
 
 	$effect(() => {
@@ -272,6 +307,8 @@
 				raf = requestAnimationFrame(loop);
 				return;
 			}
+			/* Draw finished — clear the line and advance immediately, then restart. */
+			timerProgress = 0;
 			void advance().finally(() => {
 				if (cancelled) return;
 				start = performance.now();
@@ -288,13 +325,16 @@
 	});
 </script>
 
-{#snippet timer()}
-	{#if showTimer}
-		<span
-			class="cycling-quote__timer"
-			style:--timer={timerProgress}
-			aria-hidden="true"
-		></span>
+{#snippet chrome()}
+	{#if showNextControl}
+		<button
+			type="button"
+			class="cycling-quote__next"
+			aria-label="Next quote"
+			onclick={onNextQuoteClick}
+		>
+			<ChevronRight size={17} strokeWidth={2.25} aria-hidden="true" />
+		</button>
 	{/if}
 {/snippet}
 
@@ -304,16 +344,31 @@
 		class={[
 			'cycling-quote__shell',
 			animate && 'cycling-quote__shell--animate',
-			transitioning && 'cycling-quote__shell--hold'
+			quoteSnap && 'cycling-quote__shell--snap'
 		]}
 		style:height={shellHeight == null ? 'auto' : `${shellHeight}px`}
 		style:--quote-opacity={contentOpacity}
-		style:--fade-ms="{FADE_MS}ms"
+		style:--quote-x={contentX}
+		style:--fly-ms="{FLY_MS}ms"
 		style:--height-ms="{HEIGHT_MS}ms"
 	>
-		{@render timer()}
-		<div class="cycling-quote__fill">
+		{@render chrome()}
+		<div
+			class="cycling-quote__fill"
+			style:--timer={timerProgress}
+			style:--accent={quoteAccent}
+		>
 			<QuoteBubble quote={displayQuote} {color} frame="underlined" />
+			{#if showTimer}
+				<svg
+					class="cycling-quote__progress"
+					viewBox={underlineOutline.viewBox}
+					preserveAspectRatio="none"
+					aria-hidden="true"
+				>
+					<path d={underlineOutline.d} />
+				</svg>
+			{/if}
 		</div>
 	</div>
 {/snippet}
@@ -490,14 +545,18 @@
 			height: 2rem;
 		}
 
+		.cycling-quote--corner .cycling-quote__progress {
+			height: 2rem;
+		}
+
 		.cycling-quote--corner :global(.bubble__text) {
-			font-size: 0.875rem;
-			line-height: 1.32;
+			font-size: 1rem;
+			line-height: 1.35;
 		}
 
 		.cycling-quote--corner :global(.bubble__who) {
 			margin-top: 0.45rem;
-			font-size: 0.7rem;
+			font-size: 0.78rem;
 			line-height: 1.25;
 		}
 
@@ -563,26 +622,60 @@
 		box-shadow: none;
 	}
 
-	/* Minimal pie — starts full gray at 12 o’clock, empties to transparent. */
-	.cycling-quote__timer {
+	.cycling-quote__next {
 		position: absolute;
 		top: 0.4rem;
 		right: 0.4rem;
 		z-index: 2;
-		width: 0.7rem;
-		height: 0.7rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 1.45rem;
+		height: 1.45rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
 		border-radius: 50%;
-		pointer-events: none;
-		background: conic-gradient(
-			from 0deg,
-			transparent calc(var(--timer, 0) * 100%),
-			var(--color-control) 0
-		);
+		cursor: pointer;
+		pointer-events: auto;
+		color: var(--color-charcoal);
+		background: var(--color-cream);
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--color-charcoal) 22%, transparent),
+			0 1px 3px rgb(48 62 72 / 0.2);
+		transition:
+			transform 140ms ease,
+			box-shadow 140ms ease,
+			background-color 140ms ease;
 	}
 
-	.cycling-quote--desktop-chip .cycling-quote__timer {
+	.cycling-quote--desktop-chip .cycling-quote__next {
 		top: 0.35rem;
 		right: 1.75rem;
+	}
+
+	.cycling-quote__next :global(svg) {
+		display: block;
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	.cycling-quote__next:hover {
+		background: var(--color-white, #fff);
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--color-charcoal) 35%, transparent),
+			0 2px 5px rgb(48 62 72 / 0.22);
+		transform: scale(1.08);
+	}
+
+	.cycling-quote__next:active {
+		transform: scale(0.96);
+	}
+
+	.cycling-quote__next:focus-visible {
+		outline: 2px solid var(--color-oxblood, #6b1f2a);
+		outline-offset: 2px;
 	}
 
 	/* Full-bleed above the chip row on mobile. */
@@ -598,39 +691,59 @@
 
 	.cycling-quote__shell {
 		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
 		width: 100%;
 	}
 
-	/*
-	 * During resize, stretch the bubble to the shell so the underline stays
-	 * planted at the bottom and the quote marks ride the top edge.
-	 */
-	.cycling-quote__shell--hold {
-		overflow: hidden;
-	}
-
-	.cycling-quote__shell--hold .cycling-quote__fill {
-		height: 100%;
-	}
-
-	.cycling-quote__shell--hold :global(.bubble) {
-		height: 100%;
-		box-sizing: border-box;
-	}
-
+	/* Height morph on the shell only; bubble stays natural height (flex-end anchor). */
 	.cycling-quote__shell--animate {
 		transition: height var(--height-ms) ease;
 	}
 
 	.cycling-quote__fill {
+		position: relative;
 		width: 100%;
+		flex: 0 0 auto;
 	}
 
-	/* Fade copy only — marks + underline never flash. */
+	.cycling-quote__progress {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1;
+		height: 2.75rem;
+		pointer-events: none;
+		overflow: visible;
+		/* Width reveal — matches visual completion to the timer (path-dash
+		 * spent most of its length in the end curl, which felt like a pause). */
+		clip-path: inset(0 calc((1 - var(--timer, 0)) * 100%) 0 0);
+	}
+
+	.cycling-quote__progress path {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	/* Soft fade-slide — short travel; marks + underline never flash. */
 	.cycling-quote__shell--animate :global(.bubble__text),
 	.cycling-quote__shell--animate :global(.bubble__who) {
 		opacity: var(--quote-opacity, 1);
-		transition: opacity var(--fade-ms) ease;
+		transform: translate3d(var(--quote-x, 0), 0, 0);
+		transition:
+			opacity var(--fly-ms) cubic-bezier(0.22, 0.8, 0.3, 1),
+			transform var(--fly-ms) cubic-bezier(0.22, 0.8, 0.3, 1);
+	}
+
+	.cycling-quote__shell--snap :global(.bubble__text),
+	.cycling-quote__shell--snap :global(.bubble__who) {
+		transition: none;
 	}
 
 	.cycling-quote__probe {
@@ -649,7 +762,7 @@
 			transition: none;
 		}
 
-		.cycling-quote__timer {
+		.cycling-quote__progress {
 			display: none;
 		}
 	}

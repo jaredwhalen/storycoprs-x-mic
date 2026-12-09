@@ -258,8 +258,9 @@
 	}
 
 	/*
-	 * Immediate stages (hero): 100dvh is a floor, not a ceiling — fills the
-	 * mobile visual viewport (address-bar aware). Tall copy can still grow.
+	 * Immediate stages: 100dvh is a floor, not a ceiling. Tall copy can grow.
+	 * Hero sits under the nav-slot, so it must subtract --nav-height or the
+	 * bottom (scroll cue) falls below the fold.
 	 */
 	.stage--immediate {
 		height: auto;
@@ -282,6 +283,13 @@
 		opacity: 1;
 		transform: none;
 		will-change: auto;
+	}
+
+	.stage--immediate.hero,
+	.stage--immediate.hero .stage__pin,
+	.stage--immediate.hero .stage__panel {
+		min-height: calc(100vh - var(--nav-height));
+		min-height: calc(100dvh - var(--nav-height));
 	}
 
 	/* Progress-driven slides: keep the panel solid; children scrub with --p. */
