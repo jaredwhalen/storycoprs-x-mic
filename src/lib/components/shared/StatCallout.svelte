@@ -136,5 +136,10 @@
 			align-items: flex-start;
 			gap: var(--space-4);
 		}
+
+		/* Full-width stack — room for a larger figure than the side-by-side lg size. */
+		.stat--row.stat--lg .stat__value {
+			font-size: clamp(4.75rem, 2.5rem + 14vw, 7rem);
+		}
 	}
 </style>

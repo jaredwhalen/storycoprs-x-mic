@@ -181,6 +181,10 @@
 			gap: var(--space-7);
 		}
 
+		.belong__stat :global(.stat__value) {
+			font-size: clamp(7.5rem, 36vw, 11rem);
+		}
+
 		.flourish--tl,
 		.flourish--br {
 			opacity: 0.7;

@@ -14,58 +14,71 @@
 	});
 </script>
 
-<header class="nav">
-	<div class="nav__inner">
-		<a class="nav__brand" href={appPath('/')} aria-label="StoryCorps and More in Common — home">
-			<img
-				class="nav__logo nav__logo--sc"
-				src={assetUrl('/media/figma/nav/logo-storycorps.svg')}
-				width="115"
-				height="73"
-				alt="StoryCorps"
-			/>
-			<span class="nav__divider" aria-hidden="true">
-				<img src={assetUrl('/media/figma/nav/nav-divider.svg')} alt="" width="52" height="1" />
-			</span>
-			<img
-				class="nav__logo nav__logo--mic"
-				src={assetUrl('/media/figma/nav/logo-mic.svg')}
-				width="173"
-				height="53"
-				alt="More in Common"
-			/>
-		</a>
+<div class="nav-slot">
+	<header class="nav">
+		<div class="nav__inner">
+			<a class="nav__brand" href={appPath('/')} aria-label="StoryCorps and More in Common — home">
+				<img
+					class="nav__logo nav__logo--sc"
+					src={assetUrl('/media/figma/nav/logo-storycorps.svg')}
+					width="115"
+					height="73"
+					alt="StoryCorps"
+				/>
+				<span class="nav__divider" aria-hidden="true">
+					<img src={assetUrl('/media/figma/nav/nav-divider.svg')} alt="" width="52" height="1" />
+				</span>
+				<img
+					class="nav__logo nav__logo--mic"
+					src={assetUrl('/media/figma/nav/logo-mic.svg')}
+					width="173"
+					height="53"
+					alt="More in Common"
+				/>
+			</a>
 
-		<nav class="nav__actions" aria-label="Primary">
-			<a
-				class="nav__btn nav__btn--download"
-				href={downloadHref}
-				style:--btn-bg="url({assetUrl('/media/figma/nav/btn-download.svg')})"
-			>
-				<img src={assetUrl('/media/figma/nav/icon-download.svg')} width="24" height="24" alt="" />
-				<span class="nav__label">{downloadLabel}</span>
-			</a>
-			<a
-				class="nav__btn nav__btn--watch"
-				href={appPath('/videos')}
-				style:--btn-bg="url({assetUrl('/media/figma/nav/btn-watch.svg')})"
-			>
-				<img src={assetUrl('/media/figma/nav/icon-play.svg')} width="24" height="24" alt="" />
-				<span class="nav__label">{watchLabel}</span>
-			</a>
-		</nav>
-	</div>
-</header>
+			<nav class="nav__actions" aria-label="Primary">
+				<a
+					class="nav__btn nav__btn--download"
+					href={downloadHref}
+					style:--btn-bg="url({assetUrl('/media/figma/nav/btn-download.svg')})"
+				>
+					<img src={assetUrl('/media/figma/nav/icon-download.svg')} width="24" height="24" alt="" />
+					<span class="nav__label">{downloadLabel}</span>
+				</a>
+				<a
+					class="nav__btn nav__btn--watch"
+					href={appPath('/videos')}
+					style:--btn-bg="url({assetUrl('/media/figma/nav/btn-watch.svg')})"
+				>
+					<img src={assetUrl('/media/figma/nav/icon-play.svg')} width="24" height="24" alt="" />
+					<span class="nav__label">{watchLabel}</span>
+				</a>
+			</nav>
+		</div>
+	</header>
+</div>
 
 <style>
-	.nav {
-		position: sticky;
-		top: 0;
-		z-index: 50;
+	/* Flow spacer — keeps document offset while the bar is fixed to the viewport. */
+	.nav-slot {
 		height: var(--nav-height);
+	}
+
+	.nav {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 200;
+		width: 100%;
+		height: var(--nav-height);
+		overflow: visible;
 		background: var(--color-charcoal);
 		color: var(--color-cream);
 		box-shadow: 0 1px 0 rgba(245, 240, 232, 0.08);
+		/* Own layer — reduces iOS rubber-band / visual-viewport jitter. */
+		transform: translateZ(0);
 	}
 
 	.nav__inner {
@@ -83,17 +96,20 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-5);
+		flex-shrink: 0;
 		min-width: 0;
 	}
 
 	.nav__logo--sc {
 		height: 3rem;
 		width: auto;
+		flex-shrink: 0;
 	}
 
 	.nav__logo--mic {
 		height: 2.25rem;
 		width: auto;
+		flex-shrink: 0;
 	}
 
 	/* Figma divider is a horizontal hairline; rotate it into a vertical rule. */
@@ -120,6 +136,8 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-4);
+		min-width: 0;
+		flex-shrink: 1;
 	}
 
 	.nav__btn {
@@ -130,7 +148,7 @@
 		gap: var(--space-3);
 		box-sizing: border-box;
 		min-height: 3.1875rem;
-		padding: 0 1.75rem;
+		padding: 0 0.7rem;
 		border: none;
 		background-color: transparent;
 		background-image: var(--btn-bg);
@@ -149,11 +167,11 @@
 	}
 
 	.nav__btn--watch {
-		min-width: 17.0625rem; /* Figma btn-watch.svg 273×51 */
+		min-width: 14.5rem;
 	}
 
 	.nav__btn--download {
-		min-width: 20.25rem; /* Figma btn-download.svg 324×51 */
+		min-width: 17.25rem;
 	}
 
 	.nav__btn:hover {
@@ -168,6 +186,10 @@
 	}
 
 	@media (max-width: 960px) {
+		:root {
+			--nav-height: 4.25rem;
+		}
+
 		.nav__logo--mic {
 			height: 1.75rem;
 		}
@@ -176,17 +198,26 @@
 			height: 2.5rem;
 		}
 
-		.nav__btn {
-			padding: 0 1.25rem;
+		/* Icon-only CTAs through tablet; Figma labeled min-widths crush the logos. */
+		.nav__btn,
+		.nav__btn--watch,
+		.nav__btn--download {
+			min-width: 3.1875rem;
+			padding: 0 0.875rem;
 			font-size: 0.875rem;
+		}
+
+		.nav__label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 
 	@media (max-width: 720px) {
-		:root {
-			--nav-height: 4.25rem;
-		}
-
 		.nav__brand {
 			gap: var(--space-3);
 		}
@@ -205,23 +236,6 @@
 
 		.nav__divider img {
 			width: 2.25rem;
-		}
-
-		/* Icon-only buttons on narrow screens; accessible name comes from the label. */
-		.nav__btn,
-		.nav__btn--watch,
-		.nav__btn--download {
-			min-width: 3.1875rem;
-			padding: 0 0.875rem;
-		}
-
-		.nav__label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-			white-space: nowrap;
 		}
 	}
 </style>

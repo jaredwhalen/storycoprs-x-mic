@@ -9,6 +9,22 @@ export const typologyBridge = $state({
  */
 export const BRIDGE_START = 0.72;
 
+/**
+ * On narrow viewports typology is unpinned + taller (2-col cards), so the
+ * desktop 0.72 mark fires before the grid is fully in view. Start later.
+ */
+export const BRIDGE_START_NARROW = 0.92;
+
+const NARROW_MQ = '(max-width: 720px)';
+
+/** Active bridge-start fraction for the current viewport. */
+export function bridgeStartFraction(): number {
+	if (typeof matchMedia !== 'undefined' && matchMedia(NARROW_MQ).matches) {
+		return BRIDGE_START_NARROW;
+	}
+	return BRIDGE_START;
+}
+
 /** Bridge `p` at which Uncertain/Obstructed chips are fully landed (morph complete). */
 export const CHIPS_LANDED_AT = 0.7;
 
@@ -30,7 +46,7 @@ export function scrollToTypologyRest() {
 
 	// Pin distance where enter-progress hits CARDS_REVEAL_DONE.
 	const revealDonePin = Math.max(0, CARDS_REVEAL_DONE * (range + vh) - vh);
-	const bridgeAt = range * BRIDGE_START;
+	const bridgeAt = range * bridgeStartFraction();
 	// Sit in the hold window: revealed, but well before morph starts.
 	const restPin = Math.min(
 		Math.max(revealDonePin, bridgeAt * 0.2),

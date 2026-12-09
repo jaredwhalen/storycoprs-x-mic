@@ -48,7 +48,10 @@
 			<span>Select a market to learn more.</span>
 		</p>
 
-		<ul class={['cards', stagger && 'cards--stagger']}>
+		<ul
+			class={['cards', stagger && 'cards--stagger']}
+			aria-label="Regional markets"
+		>
 			{#each markets as market, i (market.id ?? i)}
 				{@const selected = selectedId === market.id}
 				{@const src = silhouetteSrc(market)}
@@ -172,14 +175,47 @@
 	}
 
 	@media (max-width: 720px) {
+		.picker {
+			align-items: stretch;
+		}
+
 		.cards {
-			grid-template-columns: minmax(0, 1fr);
-			justify-items: center;
-			gap: var(--space-4);
+			--carousel-peek: 1.75rem;
+
+			display: flex;
+			flex-direction: row;
+			flex-wrap: nowrap;
+			align-items: stretch;
+			gap: var(--space-3);
+			width: calc(100% + 2 * var(--gutter));
+			max-width: none;
+			margin-inline: calc(-1 * var(--gutter));
+			padding-inline: var(--gutter);
+			overflow-x: auto;
+			overflow-y: hidden;
+			-webkit-overflow-scrolling: touch;
+			scroll-snap-type: x mandatory;
+			scroll-padding-inline: var(--gutter);
+			overscroll-behavior-x: contain;
+			touch-action: pan-x pinch-zoom;
+			scrollbar-width: none;
+		}
+
+		.cards::-webkit-scrollbar {
+			display: none;
 		}
 
 		.item {
-			width: min(100%, 16rem);
+			flex: 0 0 calc(100% - var(--gutter) - var(--carousel-peek));
+			width: auto;
+			max-width: none;
+			scroll-snap-align: center;
+			scroll-snap-stop: always;
+		}
+
+		.card:hover,
+		.card--selected {
+			transform: none;
 		}
 	}
 

@@ -17,10 +17,17 @@
 		/** `enter` starts `--p` as the slide scrolls into view (not after it pins). */
 		progressMode = 'pin',
 		/**
+		 * On max-width 720px: `unpin` drops sticky scroll (default);
+		 * `pin` keeps sticky stages (e.g. survey chart).
+		 */
+		narrowMode = 'unpin',
+		/**
 		 * `scroll`: sticky scrub stage.
 		 * `immediate`: natural document flow (tall content can grow; no sticky trap).
 		 */
 		reveal = 'scroll',
+		/** Sticky panel vertical align; `start` avoids jump when inner content grows. */
+		panelAlign = 'center',
 		children,
 		decor
 	}: {
@@ -34,7 +41,9 @@
 		divider?: DecorName;
 		animatePanel?: boolean;
 		progressMode?: 'pin' | 'enter';
+		narrowMode?: 'unpin' | 'pin';
 		reveal?: 'scroll' | 'immediate';
+		panelAlign?: 'center' | 'start';
 		children: Snippet;
 		/** Absolutely positioned flourishes (use <Decor />); pinned with the slide. */
 		decor?: Snippet;
@@ -49,6 +58,8 @@
 	{reveal}
 	{animatePanel}
 	{progressMode}
+	{narrowMode}
+	{panelAlign}
 	source={source ?? ''}
 	sourceTone={dark ? 'light' : 'dark'}
 	class={['shell', `shell--${tone}`]}
@@ -103,6 +114,13 @@
 		margin-inline: auto;
 		padding: var(--space-5) var(--gutter) var(--space-6);
 		min-height: 0;
+	}
+
+	@media (max-width: 720px) {
+		.shell__inner {
+			gap: var(--space-3);
+			padding: var(--space-3) var(--gutter) var(--space-4);
+		}
 	}
 
 	.shell__inner--column {

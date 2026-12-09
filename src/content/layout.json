@@ -1,8 +1,8 @@
 {
-	"_comment": "ArchieML (copy.aml / Google Doc) = client copy only. This file = local scrolly/slide presentation controls (stage heights (svh; each section is a sticky slide in ScrollyStage), media tone, panel align, accents, squiggles). Edit by section slug; omit a field to inherit defaults.",
+	"_comment": "ArchieML (copy.aml / Google Doc) = client copy only. This file = local scrolly/slide presentation controls (stage heights (svh; each section is a sticky slide in ScrollyStage), media tone, panel align, accents, squiggles). Edit by section slug; omit a field to inherit defaults. `_section` is docs-only (not read by the app). Squiggle variants: loop-right, loop-left, wave, double-loop, wave-soft, spiral, meander, ribbon. Tones: olive, oxblood, charcoal.",
 	"defaults": {
 		"treatment": "stage",
-		"squiggleBefore": true,
+		"squiggleBefore": false,
 		"stage": {
 			"height": "150svh",
 			"mode": "flow"
@@ -19,6 +19,7 @@
 	},
 	"sections": {
 		"hero": {
+			"_section": 1,
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
@@ -42,7 +43,10 @@
 			"textOnMedia": true
 		},
 		"learn-across-difference": {
+			"_section": 2,
 			"treatment": "stage",
+			"squiggleBefore": false,
+			"squiggle": { "variant": "spiral", "tone": "oxblood" },
 			"stage": {
 				"height": "160svh",
 				"mode": "flow"
@@ -56,14 +60,19 @@
 			}
 		},
 		"typology": {
+			"_section": 3,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "wave", "tone": "charcoal" },
 			"stage": {
 				"height": "240svh",
 				"mode": "flow"
 			}
 		},
 		"focus-groups": {
+			"_section": 4,
 			"treatment": "stage",
+			"squiggleBefore": false,
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -84,7 +93,10 @@
 			"textOnMedia": true
 		},
 		"connection-parts": {
+			"_section": 5,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "meander", "tone": "olive" },
 			"stage": {
 				"height": "180svh",
 				"mode": "flow"
@@ -98,7 +110,10 @@
 			}
 		},
 		"belonging": {
+			"_section": 6,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "loop-left", "tone": "oxblood" },
 			"stage": {
 				"height": "180svh",
 				"mode": "flow"
@@ -112,20 +127,27 @@
 			}
 		},
 		"methods": {
+			"_section": 7,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "ribbon", "tone": "olive" },
 			"stage": {
 				"height": "180svh",
 				"mode": "flow"
 			}
 		},
 		"experiment-setup": {
+			"_section": 8,
 			"treatment": "stage",
+			"squiggleBefore": false,
 			"stage": {
 				"height": "180svh",
 				"mode": "flow"
 			}
 		},
 		"positive-difference": {
+			"_section": 9,
+			"squiggleBefore": false,
 			"_comment": "Beats 1–3 (positive-difference → community-involvement → comfort-volunteering) share one sticky stage.",
 			"treatment": "stage",
 			"stage": {
@@ -144,23 +166,30 @@
 			}
 		},
 		"community-involvement": {
+			"_section": 10,
 			"_comment": "Content only — beat 2 inside PositiveDifference (no own stage).",
 			"treatment": "stage",
+			"squiggleBefore": false,
 			"stage": {
 				"height": "0svh",
 				"mode": "flow"
 			}
 		},
 		"comfort-volunteering": {
+			"_section": 11,
 			"_comment": "Content only — beat 3 inside PositiveDifference (no own stage).",
 			"treatment": "stage",
+			"squiggleBefore": false,
 			"stage": {
 				"height": "0svh",
 				"mode": "flow"
 			}
 		},
 		"audrey": {
+			"_section": 12,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "loop-right", "tone": "oxblood" },
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -172,7 +201,10 @@
 			}
 		},
 		"large-quotes": {
+			"_section": 13,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "spiral", "tone": "charcoal" },
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -184,7 +216,10 @@
 			}
 		},
 		"next-steps": {
+			"_section": 14,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "meander", "tone": "oxblood" },
 			"stage": {
 				"height": "auto",
 				"mode": "flow"
@@ -196,7 +231,10 @@
 			}
 		},
 		"regional-markets": {
+			"_section": 15,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "wave", "tone": "olive" },
 			"stage": {
 				"height": "150svh",
 				"mode": "flow"
@@ -208,7 +246,10 @@
 			}
 		},
 		"regional-ctr": {
+			"_section": 16,
 			"treatment": "stage",
+			"squiggleBefore": true,
+			"squiggle": { "variant": "ribbon", "tone": "charcoal" },
 			"stage": {
 				"height": "150svh",
 				"mode": "flow"
@@ -220,7 +261,9 @@
 			}
 		},
 		"close": {
+			"_section": 17,
 			"treatment": "stage",
+			"squiggleBefore": false,
 			"stage": {
 				"height": "100svh",
 				"mode": "media"

@@ -8,3 +8,10 @@ export const surveyBridge = $state({
  * Only stages that exist in the DOM — beats 10/11 fold into positive-difference.
  */
 export const SURVEY_HEADER_SLUGS = ['experiment-setup', 'positive-difference'] as const;
+
+/**
+ * Mobile floating header fade window — keep in sync with ExperimentSetup body reveal
+ * (`--reveal-body-at` / `--reveal-span`).
+ */
+export const SURVEY_HEADER_BODY_AT = 0.38;
+export const SURVEY_HEADER_BODY_SPAN = 0.16;

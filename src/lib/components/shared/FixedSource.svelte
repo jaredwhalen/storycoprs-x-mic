@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { Info } from '@lucide/svelte';
+	import { ChevronDown, Info } from '@lucide/svelte';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 	import { MediaQuery } from 'svelte/reactivity';
+	import { mostVisibleStage, overlapsMainContent } from '#lib/cornerOverlap.ts';
 
 	type Active = { text: string; light: boolean };
 
@@ -16,7 +17,9 @@
 	const isMobile = new MediaQuery('(max-width: 720px)');
 
 	let expanded = $state(false);
+	let overlaps = $state(false);
 	let rootEl: HTMLDivElement | undefined = $state();
+	let footprintEl: HTMLDivElement | undefined = $state();
 	let idleTimer: ReturnType<typeof setTimeout> | undefined;
 
 	function activeSource(vh: number): Active {
@@ -48,6 +51,8 @@
 		return activeSource(vh);
 	});
 
+	const desktopChip = $derived(!isMobile.current && overlaps && Boolean(active.text));
+	const useChip = $derived(Boolean(isMobile.current && active.text) || desktopChip);
 	const showMobileChip = $derived(Boolean(isMobile.current && active.text));
 
 	function closePanel() {
@@ -72,8 +77,46 @@
 		}
 	});
 
+	/** Desktop: collapse to icon when full footnote would cover stage content. */
 	$effect(() => {
-		if (!expanded || !isMobile.current) {
+		if (isMobile.current || !active.text) {
+			overlaps = false;
+			return;
+		}
+
+		void scrollY.current;
+		void innerHeight.current;
+		const vh = innerHeight.current ?? 0;
+		const host = mostVisibleStage(vh);
+
+		let cancelled = false;
+		const check = () => {
+			if (cancelled) return;
+			overlaps = overlapsMainContent(footprintEl, host);
+		};
+
+		void tick().then(check);
+
+		const ro =
+			typeof ResizeObserver !== 'undefined'
+				? new ResizeObserver(() => {
+						check();
+					})
+				: null;
+		if (footprintEl) ro?.observe(footprintEl);
+		if (host) ro?.observe(host);
+
+		window.addEventListener('resize', check);
+
+		return () => {
+			cancelled = true;
+			ro?.disconnect();
+			window.removeEventListener('resize', check);
+		};
+	});
+
+	$effect(() => {
+		if (!expanded || !showMobileChip) {
 			if (idleTimer !== undefined) {
 				window.clearTimeout(idleTimer);
 				idleTimer = undefined;
@@ -122,8 +165,8 @@
 	/** Hold shell height at the taller of outgoing/incoming copy, then ease to the survivor. */
 	$effect(() => {
 		const text = active.text;
-		const mobileCollapsed = isMobile.current && !expanded;
-		if (!text || mobileCollapsed) {
+		const chipCollapsed = useChip && !expanded;
+		if (!text || chipCollapsed) {
 			shellHeight = null;
 			return;
 		}
@@ -158,43 +201,91 @@
 		'source',
 		active.light && 'source--light',
 		!active.text && 'fixed-source--empty',
+		useChip && 'fixed-source--chip',
 		showMobileChip && 'fixed-source--mobile',
-		showMobileChip && expanded && 'fixed-source--expanded',
-		!isMobile.current && shellHeight != null && 'fixed-source--sized'
+		desktopChip && 'fixed-source--desktop-chip',
+		useChip && expanded && 'fixed-source--expanded',
+		!useChip && shellHeight != null && 'fixed-source--sized',
+		desktopChip && expanded && shellHeight != null && 'fixed-source--sized'
 	]}
-	style:height={!isMobile.current && shellHeight != null ? `${shellHeight}px` : undefined}
+	style:height={(!useChip || (desktopChip && expanded)) && shellHeight != null
+		? `${shellHeight}px`
+		: undefined}
 	style:--fade-ms="{FADE_MS}ms"
 	aria-live="polite"
 >
-	{#if showMobileChip}
+	{#if active.text && !isMobile.current}
+		<div class="fixed-source__footprint" bind:this={footprintEl} aria-hidden="true">
+			{active.text}
+		</div>
+	{/if}
+
+	{#if useChip && !expanded}
 		<button
 			type="button"
 			class="fixed-source__chip"
-			aria-expanded={expanded}
+			aria-expanded="false"
 			aria-controls={PANEL_ID}
-			aria-label={expanded ? 'Hide source' : 'Source'}
+			aria-label="Source"
+			onclick={togglePanel}
+			onpointerdown={(e) => e.stopPropagation()}
+		>
+			<Info size={18} strokeWidth={2.25} aria-hidden="true" />
+		</button>
+	{:else if showMobileChip && expanded}
+		<button
+			type="button"
+			class="fixed-source__chip"
+			aria-expanded="true"
+			aria-controls={PANEL_ID}
+			aria-label="Hide source"
 			onclick={togglePanel}
 			onpointerdown={(e) => e.stopPropagation()}
 		>
 			<Info size={18} strokeWidth={2.25} aria-hidden="true" />
 		</button>
 
-		{#if expanded}
-			<div
-				id={PANEL_ID}
-				class="fixed-source__panel source__panel"
-				role="region"
-				aria-label="Source"
-				onpointerdown={() => bumpIdleTimer()}
-				transition:fade={{ duration: reducedMotion.current ? 0 : 180 }}
-			>
-				<div class="fixed-source__stack" bind:this={stackEl}>
-					{#key active.text}
-						<span class="fixed-source__text">{active.text}</span>
-					{/key}
-				</div>
+		<div
+			id={PANEL_ID}
+			class="fixed-source__panel source__panel"
+			role="region"
+			aria-label="Source"
+			onpointerdown={() => bumpIdleTimer()}
+			transition:fade={{ duration: reducedMotion.current ? 0 : 180 }}
+		>
+			<div class="fixed-source__stack" bind:this={stackEl}>
+				{#key active.text}
+					<span class="fixed-source__text">{active.text}</span>
+				{/key}
 			</div>
-		{/if}
+		</div>
+	{:else if desktopChip && expanded}
+		<div
+			id={PANEL_ID}
+			class="fixed-source__desktop-open"
+			role="region"
+			aria-label="Source"
+		>
+			<button
+				type="button"
+				class="fixed-source__close"
+				aria-label="Hide source"
+				onclick={closePanel}
+			>
+				<ChevronDown size={18} strokeWidth={2.25} aria-hidden="true" />
+			</button>
+			<div class="fixed-source__stack" bind:this={stackEl}>
+				{#key active.text}
+					<span
+						class="fixed-source__text"
+						in:fade={{ duration: reducedMotion.current ? 0 : FADE_MS }}
+						out:fade={{ duration: reducedMotion.current ? 0 : FADE_MS }}
+					>
+						{active.text}
+					</span>
+				{/key}
+			</div>
+		</div>
 	{:else if active.text}
 		<div class="fixed-source__stack" bind:this={stackEl}>
 			{#key active.text}
@@ -213,25 +304,83 @@
 <style>
 	.fixed-source {
 		position: fixed;
-		left: clamp(0.85rem, 2.2vw, 1.5rem);
-		bottom: clamp(0.75rem, 2vh, 1.25rem);
+		left: clamp(0.6rem, 1.6vw, 1rem);
+		bottom: clamp(0.55rem, 1.5vh, 0.9rem);
 		z-index: 45;
-		max-width: min(28rem, calc(100% - 2.5rem));
+		max-width: min(24rem, calc(100% - 1.5rem));
 		min-height: 1.5em;
 		margin: 0;
 		pointer-events: none;
+		font-size: 0.6875rem;
+		line-height: 1.3;
+	}
+
+	.fixed-source--chip {
+		min-height: 0;
+		max-width: none;
+		pointer-events: auto;
+	}
+
+	.fixed-source--desktop-chip:not(.fixed-source--expanded) {
+		max-width: none;
+	}
+
+	.fixed-source--desktop-chip.fixed-source--expanded {
+		max-width: min(24rem, calc(100% - 1.5rem));
 	}
 
 	.fixed-source--mobile {
 		left: max(0.75rem, env(safe-area-inset-left, 0px));
 		bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-		max-width: none;
-		min-height: 0;
-		pointer-events: auto;
 	}
 
 	.fixed-source--expanded {
 		z-index: 55;
+	}
+
+	.fixed-source__footprint {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		z-index: -1;
+		width: max-content;
+		max-width: min(24rem, calc(100vw - 1.5rem));
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.fixed-source__desktop-open {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.25rem;
+		pointer-events: auto;
+	}
+
+	.fixed-source__close {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		cursor: pointer;
+		color: inherit;
+		background: transparent;
+		opacity: 0.72;
+	}
+
+	.fixed-source__close:hover,
+	.fixed-source__close:focus-visible {
+		opacity: 1;
+	}
+
+	.fixed-source__close:focus-visible {
+		outline: 2px solid var(--color-oxblood, #6b1f2a);
+		outline-offset: 2px;
 	}
 
 	.fixed-source__chip {
@@ -253,7 +402,7 @@
 			background 180ms ease;
 	}
 
-	.source--light.fixed-source--mobile .fixed-source__chip {
+	.source--light.fixed-source--chip .fixed-source__chip {
 		color: var(--color-cream);
 		background: var(--color-charcoal);
 		box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.35);
@@ -274,19 +423,35 @@
 		bottom: calc(100% + 0.55rem);
 		z-index: 1;
 		width: max-content;
-		max-width: min(18rem, calc(100vw - 1.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+		max-width: min(
+			18rem,
+			calc(100vw - 1.5rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))
+		);
 		padding: 0.65rem 0.85rem;
+		border: 2px solid var(--color-charcoal);
 		border-radius: 0.65rem;
 		font-style: italic;
 		background: var(--color-cream);
 		color: var(--color-ink-muted);
-		box-shadow: 0 0.35rem 1.5rem rgba(22, 20, 18, 0.16);
+		box-shadow: none;
+	}
+
+	/* Full-bleed above the chip row — matches the quote popup. */
+	.fixed-source--mobile .fixed-source__panel {
+		position: fixed;
+		left: max(0.75rem, env(safe-area-inset-left, 0px));
+		right: max(0.75rem, env(safe-area-inset-right, 0px));
+		bottom: calc(max(0.75rem, env(safe-area-inset-bottom, 0px)) + 2.65rem + 0.55rem);
+		width: auto;
+		max-width: none;
+		padding: 0.65rem 0.85rem;
 	}
 
 	.source--light.fixed-source--mobile .fixed-source__panel {
+		border-color: var(--color-cream);
 		background: var(--color-charcoal);
 		color: rgba(245, 240, 232, 0.88);
-		box-shadow: 0 0.35rem 1.5rem rgba(0, 0, 0, 0.32);
+		box-shadow: none;
 	}
 
 	.fixed-source--sized {
@@ -302,6 +467,7 @@
 	.fixed-source__stack {
 		display: grid;
 		width: 100%;
+		min-width: 0;
 	}
 
 	/* Stack outgoing + incoming in one cell so height doesn’t double during the crossfade. */

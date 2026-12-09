@@ -136,6 +136,13 @@
 		margin-top: var(--space-2);
 	}
 
+	@media (max-width: 720px) {
+		/* Mobile uses SquiggleDivider between slides instead. */
+		.parts__squiggle {
+			display: none;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.parts__lead,
 		.parts__stat {

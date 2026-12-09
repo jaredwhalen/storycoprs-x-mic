@@ -27,7 +27,23 @@ body {
 	font-weight: var(--fw-regular);
 	line-height: var(--lh-body);
 	-webkit-font-smoothing: antialiased;
-	overflow-x: hidden;
+	/* No overflow on body/html — it makes position:fixed nav scroll/clip on iOS. */
+}
+
+/* Sideways overflow from scrub transforms lives under main, not around the nav. */
+main {
+	overflow-x: clip;
+}
+
+/*
+ * Corner flourishes + in-content section squiggles are desktop-only
+ * (hero keeps its own). Mobile uses SquiggleDivider between slides instead.
+ */
+@media (max-width: 720px) {
+	.flourish,
+	.audrey__divider {
+		display: none !important;
+	}
 }
 
 img,

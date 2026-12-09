@@ -6,6 +6,12 @@
 		EXPERIMENT_FRAMES,
 		type ExperimentFrame
 	} from '#lib/experimentFrames.ts';
+	import {
+		EXPERIMENT_AVATAR_OBJECT_FIT,
+		EXPERIMENT_CARD_IDS,
+		experimentCardObjectPosition,
+		type ExperimentCardId
+	} from '#lib/experimentMedia.ts';
 	import { assetUrl } from '#lib/paths.ts';
 
 	let {
@@ -41,6 +47,14 @@
 		return card.id === 'control';
 	}
 
+	function objectPositionFor(card: Card): string {
+		const id = card.id;
+		if (id && (EXPERIMENT_CARD_IDS as readonly string[]).includes(id)) {
+			return experimentCardObjectPosition(id as ExperimentCardId);
+		}
+		return experimentCardObjectPosition();
+	}
+
 	function onCardClick(card: Card) {
 		const src = realText(card.video_src);
 		if (!src || !/^(\/|https?:)/.test(src)) return;
@@ -60,6 +74,7 @@
 		{@const frame = frameFor(card, i)}
 		{@const clipId = `experiment-clip-${card.id ?? i}`}
 		{@const playable = !isControl(card)}
+		{@const objectPosition = objectPositionFor(card)}
 		<li class="item" style:--card-i={i}>
 			{#if playable}
 				<button
@@ -68,11 +83,11 @@
 					aria-label={`Play ${card.label ?? 'story'} video`}
 					onclick={() => onCardClick(card)}
 				>
-					{@render face(card, still, frame, clipId, true)}
+					{@render face(card, still, frame, clipId, true, objectPosition)}
 				</button>
 			{:else}
 				<div class="card card--static">
-					{@render face(card, still, frame, clipId, false)}
+					{@render face(card, still, frame, clipId, false, objectPosition)}
 				</div>
 			{/if}
 		</li>
@@ -93,31 +108,46 @@
 	still: string | undefined,
 	frame: ExperimentFrame,
 	clipId: string,
-	showPlay: boolean
+	showPlay: boolean,
+	objectPosition: string
 )}
-	<span class="card__frame" data-experiment-card={card.id}>
+	<span
+		class="card__frame"
+		data-experiment-card={card.id}
+		style:--frame-aspect="{frame.width} / {frame.height}"
+	>
+		<!--
+			Photo lives outside the stretched SVG so cover-crop isn’t warped by
+			preserveAspectRatio=none. Clip uses objectBoundingBox to match the squish.
+		-->
+		{#if still}
+			<img
+				class="card__photo"
+				src={still}
+				alt=""
+				style:object-fit={EXPERIMENT_AVATAR_OBJECT_FIT}
+				style:object-position={objectPosition}
+				style:clip-path={`url(#${clipId})`}
+			/>
+		{:else}
+			<span class="card__photo card__photo--empty" style:clip-path={`url(#${clipId})`}></span>
+		{/if}
+
 		<svg
 			class="card__svg"
 			viewBox={frame.viewBox}
+			preserveAspectRatio="none"
 			xmlns="http://www.w3.org/2000/svg"
 			aria-hidden="true"
 		>
 			<defs>
-				<clipPath id={clipId}>
-					<path d={frame.d} />
+				<clipPath id={clipId} clipPathUnits="objectBoundingBox">
+					<path
+						d={frame.d}
+						transform="scale({1 / frame.width}, {1 / frame.height})"
+					/>
 				</clipPath>
 			</defs>
-			{#if still}
-				<image
-					href={still}
-					width={frame.width}
-					height={frame.height}
-					preserveAspectRatio="xMidYMid slice"
-					clip-path={`url(#${clipId})`}
-				/>
-			{:else}
-				<path d={frame.d} fill="var(--color-charcoal)" opacity="0.18" />
-			{/if}
 			<path
 				d={frame.d}
 				fill="none"
@@ -125,6 +155,7 @@
 				stroke-width={frame.strokeWidth}
 				stroke-linecap="round"
 				stroke-linejoin="round"
+				vector-effect="non-scaling-stroke"
 			/>
 		</svg>
 
@@ -219,15 +250,38 @@
 		position: relative;
 		display: block;
 		width: 100%;
-		max-width: 14.5rem;
+		max-width: var(--experiment-frame-max, 14.5rem);
+		/* Natural portrait unless mobile fit sets --experiment-frame-h. */
+		aspect-ratio: var(--frame-aspect, 234 / 411);
+		height: var(--experiment-frame-h, auto);
 		margin-inline: auto;
 	}
 
-	.card__svg {
+	.card__photo {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
+		object-position: center top;
+		border: 0;
+	}
+
+	.card__photo--empty {
+		background: color-mix(in srgb, var(--color-charcoal) 18%, transparent);
+	}
+
+	/* Outline only — stretched independently; photo is not inside this SVG. */
+	.card__svg {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
 		overflow: visible;
+		pointer-events: none;
 	}
 
 	.card__play {
@@ -261,13 +315,21 @@
 		}
 	}
 
-	@media (max-width: 420px) {
+	@media (max-width: 720px) {
 		.cards {
 			gap: var(--space-4);
 		}
 
-		.card__frame {
-			max-width: 11.5rem;
+		.card {
+			gap: 0.35rem;
+		}
+
+		.card__play svg {
+			width: clamp(1.75rem, 42%, 2.75rem);
+		}
+
+		.card__label {
+			font-size: 0.9375rem;
 		}
 	}
 

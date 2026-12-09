@@ -107,13 +107,13 @@
 		position: absolute;
 		inset: 0;
 		background:
-			linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 28%),
-			linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 32%),
+			linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, transparent 30%),
+			linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, transparent 34%),
 			radial-gradient(
 				ellipse 90% 80% at 50% 45%,
-				rgba(0, 0, 0, 0.2) 0%,
-				rgba(0, 0, 0, 0.45) 55%,
-				rgba(0, 0, 0, 0.75) 100%
+				rgba(0, 0, 0, 0.35) 0%,
+				rgba(0, 0, 0, 0.55) 55%,
+				rgba(0, 0, 0, 0.82) 100%
 			);
 	}
 

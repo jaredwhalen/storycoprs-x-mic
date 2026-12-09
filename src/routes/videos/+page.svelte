@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Decor from '#lib/components/shared/Decor.svelte';
+	import Footer from '#lib/components/shared/Footer.svelte';
 	import Nav from '#lib/components/shared/Nav.svelte';
 	import { assetUrl, appPath } from '#lib/paths.ts';
 	import type { PageProps } from './$types';
@@ -67,6 +68,8 @@
 		{/if}
 	</div>
 </main>
+
+<Footer />
 
 <style>
 	.page {

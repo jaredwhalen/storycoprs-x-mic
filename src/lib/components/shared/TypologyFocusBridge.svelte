@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BRIDGE_START, typologyBridge } from '#lib/bridge.svelte.ts';
+	import { bridgeStartFraction, typologyBridge } from '#lib/bridge.svelte.ts';
 	import { assetUrl } from '#lib/paths.ts';
 	import { typologyAccent, type TypologyId } from '#lib/typology.ts';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
@@ -98,7 +98,7 @@
 		const focusDocTop = focusRect.top + y;
 		const nav = navHeightPx();
 
-		const startAt = typDocTop + typRange * BRIDGE_START;
+		const startAt = typDocTop + typRange * bridgeStartFraction();
 		const endAt = focusDocTop - nav;
 		const span = Math.max(1, endAt - startAt);
 		return clamp((y - startAt) / span);

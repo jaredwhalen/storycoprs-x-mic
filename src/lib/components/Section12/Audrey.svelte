@@ -135,7 +135,7 @@
 		}
 
 		.audrey__photo {
-			max-width: 14rem;
+			max-width: min(100%, 22.5rem);
 		}
 	}
 </style>

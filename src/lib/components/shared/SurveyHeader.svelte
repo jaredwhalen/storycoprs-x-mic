@@ -1,6 +1,12 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
-	import { SURVEY_HEADER_SLUGS, surveyBridge } from '#lib/surveyBridge.svelte.ts';
+	import {
+		SURVEY_HEADER_BODY_AT,
+		SURVEY_HEADER_BODY_SPAN,
+		SURVEY_HEADER_SLUGS,
+		surveyBridge
+	} from '#lib/surveyBridge.svelte.ts';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 
 	let { title = 'Quantitative Survey' }: { title?: string } = $props();
@@ -30,6 +36,8 @@
 		slide: 0,
 		clone: null
 	};
+
+	const isNarrow = new MediaQuery('(max-width: 720px)');
 
 	function clamp(n: number, min = 0, max = 1) {
 		return Math.min(max, Math.max(min, n));
@@ -74,6 +82,43 @@
 		return bottom > vh * 0.12 && top < vh * 0.92;
 	}
 
+	/**
+	 * Mobile: no Methods morph — cards stay opaque and scroll off; sticky banner
+	 * fades with ExperimentSetup body copy (same `--p` window), once methods clear.
+	 */
+	function narrowFrame(vh: number, stickyTop: number): Frame {
+		const first = document.getElementById(SURVEY_HEADER_SLUGS[0]);
+		const last = document.getElementById(SURVEY_HEADER_SLUGS[SURVEY_HEADER_SLUGS.length - 1]);
+		if (!first || !last) {
+			return { ...EMPTY };
+		}
+
+		const methods = document.getElementById('methods');
+		const methodsBottom = methods?.getBoundingClientRect().bottom ?? 0;
+		/* 0 while methods still intersect the banner band; 1 once fully clear. */
+		const clearDist = Math.max(72, vh * 0.14);
+		const cardsClear = clamp((stickyTop - methodsBottom) / clearDist);
+
+		const setupP = Number.parseFloat(first.dataset.progress ?? '');
+		const bodyIn = Number.isFinite(setupP)
+			? clamp((setupP - SURVEY_HEADER_BODY_AT) / SURVEY_HEADER_BODY_SPAN)
+			: 0;
+
+		const bottom = last.getBoundingClientRect().bottom;
+		const fadeOut = clamp((bottom - vh * 0.12) / Math.max(80, vh * 0.15));
+		const headerO = Math.min(bodyIn, fadeOut, cardsClear);
+
+		return {
+			reduced: false,
+			p: headerO > 0.5 ? 1 : 0,
+			restO: 1,
+			sourceO: 1,
+			headerO,
+			slide: 1,
+			clone: null
+		};
+	}
+
 	let measureEl: HTMLElement | undefined = $state();
 
 	const bindMeasure: Attachment = (el) => {
@@ -86,12 +131,17 @@
 	const frame = $derived.by((): Frame => {
 		const y = scrollY.current;
 		const vh = innerHeight.current;
+		const narrow = isNarrow.current;
 		if (typeof document === 'undefined' || y == null || vh == null || vh <= 0) return EMPTY;
 
 		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const inBlock = surveyBlockActive(vh);
 		const target = targetRect(vh, measureEl ?? null);
 		const stickyTop = target.top;
+
+		/* Stacked method cards must stay solid and scroll off — skip the drop bridge. */
+		if (narrow) return narrowFrame(vh, stickyTop);
+
 		const source = readRect(document.querySelector('[data-survey-source]'));
 
 		if (reduced) {

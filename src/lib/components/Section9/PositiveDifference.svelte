@@ -7,8 +7,11 @@
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
 	import type { Section } from '#lib/content/types.ts';
 	import { numberMarks, type MarkSpec } from '#lib/content/rich.ts';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { fade } from 'svelte/transition';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
+
+	const isNarrow = new MediaQuery('(max-width: 720px)');
 
 	let {
 		section,
@@ -95,6 +98,8 @@
 	source={active.source}
 	animatePanel={false}
 	progressMode="enter"
+	narrowMode="pin"
+	panelAlign={isNarrow.current ? 'start' : 'center'}
 >
 	{#snippet decor()}
 		<div class="flourish flourish--tl">
@@ -223,6 +228,62 @@
 			opacity: 1;
 			transform: none;
 			will-change: auto;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.flourish--tl {
+			display: none;
+		}
+
+		/* Stretch shell so margin-top: auto can pin the chart in the sticky viewport. */
+		:global(.stage--narrow-pin .shell__inner:has(.positive)) {
+			flex: 1;
+			min-height: 0;
+		}
+
+		.positive {
+			flex: 1;
+			min-height: 0;
+			gap: var(--space-3);
+			/* Clear the fixed info/quote chips when the chart is bottom-pinned. */
+			padding-bottom: calc(2.65rem + max(0.75rem, env(safe-area-inset-bottom, 0px)) + 0.35rem);
+		}
+
+		.positive__header-slot {
+			height: 2.5rem;
+			margin-bottom: var(--space-5);
+		}
+
+		.positive__body-slot {
+			min-height: 0;
+			flex-shrink: 0;
+		}
+
+		.positive__body {
+			font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+		}
+
+		/* Chart dek (subtitle under the statement) — hide on mobile for space. */
+		.positive__chart {
+			margin-top: auto;
+			flex-shrink: 0;
+		}
+
+		.positive__chart :global(.chart__label) {
+			display: none;
+		}
+
+		.positive__chart :global(.chart--avatars) {
+			padding: var(--space-3);
+		}
+
+		.positive__chart :global(.chart__header) {
+			margin-bottom: var(--space-3);
+		}
+
+		.positive__chart :global(.chart--avatars .chart__rows) {
+			gap: 0.75rem;
 		}
 	}
 </style>

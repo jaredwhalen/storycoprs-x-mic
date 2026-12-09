@@ -121,6 +121,31 @@
 	@media (max-width: 720px) {
 		.flourish--top {
 			width: min(100vw, 40rem);
+			top: calc(var(--nav-height) + var(--space-3));
+		}
+
+		.ctr {
+			width: 100%;
+			gap: var(--space-4);
+			/* Corner quote is a fixed chip on mobile — no need for scroll clearance. */
+			padding-block: var(--space-3) calc(2.85rem + max(0.75rem, env(safe-area-inset-bottom, 0px)));
+		}
+
+		.ctr__dek {
+			max-width: none;
+			font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+		}
+
+		.ctr__chart {
+			width: 100%;
+		}
+
+		.ctr__chart :global(.chart--flat .chart__header) {
+			margin-bottom: var(--space-3);
+		}
+
+		.ctr__chart :global(.chart--flat .chart__title-slot) {
+			min-height: 0;
 		}
 	}
 

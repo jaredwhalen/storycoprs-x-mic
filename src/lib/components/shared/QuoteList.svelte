@@ -160,6 +160,11 @@
 	}
 
 	@media (max-width: 720px) {
+		.quotes,
+		.quotes--scrub {
+			gap: var(--space-4);
+		}
+
 		.quotes__item {
 			width: 100%;
 		}

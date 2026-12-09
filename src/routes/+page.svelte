@@ -1,8 +1,10 @@
 <script lang="ts">
 	import type { DecorName } from '#lib/components/shared/Decor.svelte';
+	import Footer from '#lib/components/shared/Footer.svelte';
 	import Nav from '#lib/components/shared/Nav.svelte';
 	import FixedSource from '#lib/components/shared/FixedSource.svelte';
 	import ExperimentChartBridge from '#lib/components/shared/ExperimentChartBridge.svelte';
+	import SquiggleDivider from '#lib/components/shared/SquiggleDivider.svelte';
 	import SurveyHeader from '#lib/components/shared/SurveyHeader.svelte';
 	import TypologyFocusBridge from '#lib/components/shared/TypologyFocusBridge.svelte';
 	import Hero from '#lib/components/Section1/Hero.svelte';
@@ -43,6 +45,22 @@
 			.map((slug) => sections.find((s) => s.slug === slug))
 			.filter((s): s is NonNullable<typeof s> => !!s)
 	);
+
+	/** Cycle seed for mobile between-slide squiggles (skips folded beats). */
+	const dividerIndexBySlug = $derived.by(() => {
+		const map = new Map<string, number>();
+		let n = 0;
+		for (const section of sections) {
+			const slug = section.slug;
+			if (!slug || FOLDED_SLIDES.has(slug)) continue;
+			const resolved = resolveSectionLayout(data.layout, section);
+			if (resolved.squiggleBefore) {
+				map.set(slug, n);
+				n += 1;
+			}
+		}
+		return map;
+	});
 </script>
 
 <svelte:head>
@@ -65,17 +83,30 @@
 		{@const resolved = resolveSectionLayout(data.layout, section)}
 		{@const height = resolved.stage.height}
 		{@const Slide = slug && DIRECT_SLIDES.has(slug) ? undefined : slideFor(section)}
+		{@const squiggleIndex = slug ? dividerIndexBySlug.get(slug) : undefined}
 
-		{#if slug === 'hero'}
-			<Hero {section} {height} media={heroMedia} />
-		{:else if slug === 'experiment-setup'}
-			<ExperimentSetup {section} {height} {divider} />
-		{:else if slug === 'positive-difference'}
-			<PositiveDifference {section} steps={surveySteps} {height} {divider} />
-		{:else if slug && FOLDED_SLIDES.has(slug)}
+		{#if slug && FOLDED_SLIDES.has(slug)}
 			<!-- Content rendered inside PositiveDifference. -->
-		{:else if Slide}
-			<Slide {section} {height} {divider} />
+		{:else}
+			{#if resolved.squiggleBefore && squiggleIndex != null}
+				<SquiggleDivider
+					index={squiggleIndex}
+					variant={resolved.squiggle.variant}
+					tone={resolved.squiggle.tone}
+				/>
+			{/if}
+
+			{#if slug === 'hero'}
+				<Hero {section} {height} media={heroMedia} />
+			{:else if slug === 'experiment-setup'}
+				<ExperimentSetup {section} {height} {divider} />
+			{:else if slug === 'positive-difference'}
+				<PositiveDifference {section} steps={surveySteps} {height} {divider} />
+			{:else if Slide}
+				<Slide {section} {height} {divider} />
+			{/if}
 		{/if}
 	{/each}
 </main>
+
+<Footer />

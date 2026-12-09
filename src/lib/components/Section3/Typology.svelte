@@ -149,6 +149,8 @@
 		font-size: clamp(0.95rem, 0.88rem + 0.3vw, 1.125rem);
 		font-weight: var(--fw-bold);
 		line-height: 1.3;
+		/* Undo global `p { text-wrap: pretty }` — it wraps early for “balance”. */
+		text-wrap: wrap;
 		opacity: clamp(0, (var(--p) - var(--reveal-prompt-at)) / var(--reveal-span), 1);
 		transform: translate3d(
 			0,
@@ -172,6 +174,16 @@
 		opacity: 1;
 		transform: none;
 		will-change: auto;
+	}
+
+	/*
+	 * Extra hold below the grid on mobile so the chip morph doesn’t start
+	 * until cards are fully in view and there’s room to expand one.
+	 */
+	@media (max-width: 720px) {
+		.typology {
+			padding-bottom: min(42vh, 22rem);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

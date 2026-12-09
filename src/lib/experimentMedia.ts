@@ -33,6 +33,9 @@ export const EXPERIMENT_RING_COLORS: Record<ExperimentCardId, string> = {
 export const EXPERIMENT_AVATAR_OBJECT_FIT = 'cover' as const;
 export const EXPERIMENT_AVATAR_OBJECT_POSITION = 'center 22%' as const;
 
+/** Organic video-card frames (incl. mobile vertical squish) — top-centered crop. */
+export const EXPERIMENT_CARD_OBJECT_POSITION = 'center top' as const;
+
 /** Optional per-still overrides when the default crop misses the face. */
 export const EXPERIMENT_AVATAR_OBJECT_POSITIONS: Partial<Record<ExperimentCardId, string>> = {
 	control: 'center 28%'
@@ -40,6 +43,10 @@ export const EXPERIMENT_AVATAR_OBJECT_POSITIONS: Partial<Record<ExperimentCardId
 
 export function experimentAvatarObjectPosition(id: ExperimentCardId): string {
 	return EXPERIMENT_AVATAR_OBJECT_POSITIONS[id] ?? EXPERIMENT_AVATAR_OBJECT_POSITION;
+}
+
+export function experimentCardObjectPosition(_id?: ExperimentCardId): string {
+	return EXPERIMENT_CARD_OBJECT_POSITION;
 }
 
 /** Normalize ArchieML bar ids like `pos-griffin` → `griffin`. */

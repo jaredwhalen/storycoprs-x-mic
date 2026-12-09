@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import type { ClassValue } from 'svelte/elements';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 
 	let {
@@ -15,8 +16,18 @@
 		 * happen while scrolling into the section — not after an empty pin.
 		 */
 		progressMode = 'pin',
+		/**
+		 * On max-width 720px: `unpin` drops sticky scroll (default);
+		 * `pin` keeps sticky stages (e.g. survey chart).
+		 */
+		narrowMode = 'unpin',
 		/** When false, the panel stays fully visible; children scrub with `--p` themselves. */
 		animatePanel = true,
+		/**
+		 * Vertical align inside the sticky pin. Use `start` when content can grow
+		 * (e.g. expandable cards) so flex re-centering doesn’t jump the layout.
+		 */
+		panelAlign = 'center',
 		/** Shown by the fixed source credit; empty omits the data attribute. */
 		source = '',
 		/** `light` on dark panels so the fixed credit can invert. */
@@ -30,6 +41,7 @@
 		 */
 		reveal?: 'scroll' | 'immediate';
 		progressMode?: 'pin' | 'enter';
+		narrowMode?: 'unpin' | 'pin';
 		/**
 		 * Scroll track length. Must be taller than the viewport so the page can
 		 * scroll while the pin stays fixed and `--p` (0→1) drives the reveal.
@@ -38,6 +50,7 @@
 		id?: string;
 		class?: ClassValue;
 		animatePanel?: boolean;
+		panelAlign?: 'center' | 'start';
 		source?: string;
 		sourceTone?: 'dark' | 'light';
 		/** Non-scrolling layer behind the content (video, decor). */
@@ -47,6 +60,10 @@
 
 	let stageEl: HTMLElement | undefined = $state();
 
+	const isNarrow = new MediaQuery('(max-width: 720px)');
+	const narrowUnpin = $derived(isNarrow.current && narrowMode === 'unpin' && reveal !== 'immediate');
+	const narrowPin = $derived(isNarrow.current && narrowMode === 'pin' && reveal !== 'immediate');
+
 	const bindStage: Attachment = (el) => {
 		stageEl = el as HTMLElement;
 		return () => {
@@ -55,7 +72,7 @@
 	};
 
 	const progress = $derived.by(() => {
-		if (reveal === 'immediate') return 1;
+		if (reveal === 'immediate' || narrowUnpin) return 1;
 
 		// Subscribe to window scroll/size so progress updates on scroll.
 		const y = scrollY.current;
@@ -90,7 +107,10 @@
 	class={[
 		'stage',
 		reveal === 'immediate' && 'stage--immediate',
+		narrowUnpin && 'stage--narrow-unpin',
+		narrowPin && 'stage--narrow-pin',
 		!animatePanel && reveal === 'scroll' && 'stage--panel-static',
+		panelAlign === 'start' && 'stage--align-start',
 		className
 	]}
 	style:--stage-h={height}
@@ -187,26 +207,55 @@
 		will-change: auto;
 	}
 
-	@media (max-width: 720px) {
-		/*
-		 * Scroll stages: viewport height is a floor so overlapping panels
-		 * aren’t clipped; the scroll track still uses --stage-h on .stage.
-		 */
-		.stage:not(.stage--immediate) {
-			height: auto;
-			min-height: max(100dvh, var(--stage-h, 150svh));
-		}
+	.stage--align-start .stage__panel {
+		justify-content: flex-start;
+	}
 
-		.stage:not(.stage--immediate) .stage__pin {
-			height: auto;
-			min-height: 100dvh;
-			overflow: visible;
-		}
+	/*
+	 * Narrow unpin (default ≤720px): content-sized, no sticky track —
+	 * avoids empty 180svh scroll while keeping reveals fully landed (--p = 1).
+	 */
+	.stage--narrow-unpin {
+		height: auto;
+		min-height: 0;
+	}
 
-		.stage:not(.stage--immediate) .stage__panel {
-			height: auto;
-			min-height: 100dvh;
-		}
+	.stage--narrow-unpin .stage__pin {
+		position: relative;
+		height: auto;
+		overflow: visible;
+	}
+
+	.stage--narrow-unpin .stage__panel {
+		height: auto;
+		/* Document-flow sections sit under a fixed nav; full --nav-height here
+		 * leaves a huge empty band after SquiggleDividers. Keep a light top pad. */
+		padding-top: var(--space-4);
+		opacity: 1;
+		transform: none;
+		will-change: auto;
+	}
+
+	/*
+	 * Narrow pin (opt-in ≤720px): keep scroll track; sticky pin fills the
+	 * viewport and scrolls internally when content is taller than the screen.
+	 */
+	.stage--narrow-pin {
+		height: var(--stage-h);
+	}
+
+	.stage--narrow-pin .stage__pin {
+		height: 100dvh;
+		max-height: 100dvh;
+		min-height: 100dvh;
+		overflow-x: clip;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.stage--narrow-pin .stage__panel {
+		height: auto;
+		min-height: 100%;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

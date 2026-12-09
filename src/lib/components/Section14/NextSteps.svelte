@@ -127,7 +127,7 @@
 		}
 
 		.next__photo {
-			max-width: 13rem;
+			max-width: min(100%, 22.5rem);
 		}
 	}
 </style>

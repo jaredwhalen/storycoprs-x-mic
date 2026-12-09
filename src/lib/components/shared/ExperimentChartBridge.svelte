@@ -6,6 +6,7 @@
 		EXPERIMENT_RING_COLORS,
 		EXPERIMENT_STILLS,
 		experimentAvatarObjectPosition,
+		experimentCardObjectPosition,
 		type ExperimentCardId
 	} from '#lib/experimentMedia.ts';
 	import { EXPERIMENT_FRAMES, morphExperimentFrame } from '#lib/experimentFrames.ts';
@@ -314,7 +315,8 @@
 			{@const frameDef = EXPERIMENT_FRAMES[clone.id]}
 			{@const clipId = `bridge-clip-${clone.id}`}
 			{@const still = assetUrl(EXPERIMENT_STILLS[clone.id])}
-			{@const objectPosition = experimentAvatarObjectPosition(clone.id)}
+			{@const avatarPosition = experimentAvatarObjectPosition(clone.id)}
+			{@const cardPosition = experimentCardObjectPosition(clone.id)}
 			{#if clone.asAvatar}
 				<!-- CSS twin of ChartBars .row__avatar — same stroke + crop, no handoff jump -->
 				<div
@@ -329,17 +331,26 @@
 						src={still}
 						alt=""
 						style:object-fit={EXPERIMENT_AVATAR_OBJECT_FIT}
-						style:object-position={objectPosition}
+						style:object-position={avatarPosition}
 					/>
 				</div>
 			{:else}
 				<div
-					class="bridge__clone"
+					class="bridge__clone bridge__clone--frame"
 					style:top="{clone.top}px"
 					style:left="{clone.left}px"
 					style:width="{clone.width}px"
 					style:height="{clone.height}px"
 				>
+					<!-- Same structure as Section 8 cards: cover photo outside stretched SVG -->
+					<img
+						src={still}
+						alt=""
+						class="bridge__photo"
+						style:object-fit={EXPERIMENT_AVATAR_OBJECT_FIT}
+						style:object-position={cardPosition}
+						style:clip-path={`url(#${clipId})`}
+					/>
 					<svg
 						class="bridge__svg"
 						viewBox={frameDef.viewBox}
@@ -347,24 +358,13 @@
 						xmlns="http://www.w3.org/2000/svg"
 					>
 						<defs>
-							<clipPath id={clipId}>
-								<path d={clone.path} />
+							<clipPath id={clipId} clipPathUnits="objectBoundingBox">
+								<path
+									d={clone.path}
+									transform="scale({1 / frameDef.width}, {1 / frameDef.height})"
+								/>
 							</clipPath>
 						</defs>
-						<!-- foreignObject + HTML img keeps object-position identical to chart avatars -->
-						<foreignObject
-							width={frameDef.width}
-							height={frameDef.height}
-							clip-path={`url(#${clipId})`}
-						>
-							<img
-								src={still}
-								alt=""
-								class="bridge__photo"
-								style:object-fit={EXPERIMENT_AVATAR_OBJECT_FIT}
-								style:object-position={objectPosition}
-							/>
-						</foreignObject>
 						<path
 							d={clone.path}
 							fill="none"
@@ -396,6 +396,10 @@
 		background: transparent;
 	}
 
+	.bridge__clone--frame {
+		overflow: visible;
+	}
+
 	/* Pixel-match ChartBars .row__avatar at handoff */
 	.bridge__clone--avatar {
 		overflow: hidden;
@@ -416,20 +420,25 @@
 		object-position: center 22%;
 	}
 
-	.bridge__svg {
-		display: block;
-		width: 100%;
-		height: 100%;
-		overflow: visible;
-	}
-
 	.bridge__photo {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
 		height: 100%;
 		max-width: none;
 		object-fit: cover;
-		object-position: center 22%;
+		object-position: center top;
 		border: 0;
+	}
+
+	.bridge__svg {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
 	}
 </style>

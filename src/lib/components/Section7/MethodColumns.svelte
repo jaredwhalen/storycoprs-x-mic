@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Attachment } from 'svelte/attachments';
 	import type { Column } from '#lib/content/types.ts';
 
 	let {
@@ -17,6 +18,43 @@
 		'var(--color-olive)',
 		'var(--type-uncertain)'
 	];
+
+	/**
+	 * Mobile stages unpin (`--p` = 1), so scrub each card to its own viewport
+	 * progress for a light fade / rise on scroll-in.
+	 */
+	const bindViewIn: Attachment<HTMLElement> = (node) => {
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduced) {
+			node.style.setProperty('--card-in', '1');
+			return;
+		}
+
+		let raf = 0;
+		const measure = () => {
+			raf = 0;
+			const vh = window.innerHeight || 1;
+			const rect = node.getBoundingClientRect();
+			const start = vh * 0.94;
+			const end = vh * 0.58;
+			const t = (start - rect.top) / Math.max(1, start - end);
+			node.style.setProperty('--card-in', String(Math.min(1, Math.max(0, t))));
+		};
+
+		const schedule = () => {
+			if (raf) return;
+			raf = requestAnimationFrame(measure);
+		};
+
+		measure();
+		window.addEventListener('scroll', schedule, { passive: true });
+		window.addEventListener('resize', schedule);
+		return () => {
+			if (raf) cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', schedule);
+			window.removeEventListener('resize', schedule);
+		};
+	};
 </script>
 
 <ul class={['methods', stagger && 'methods--stagger']}>
@@ -25,6 +63,7 @@
 			class={['method', column.id === 'method-survey' && 'method--survey']}
 			style:--header={HEADERS[i % HEADERS.length]}
 			style:--card-i={i}
+			{@attach stagger ? bindViewIn : undefined}
 		>
 			<h3
 				class={['method__title', column.id === 'method-survey' && 'method__title--survey-source']}
@@ -113,6 +152,18 @@
 	@media (max-width: 1100px) {
 		.methods {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 720px) {
+		/* Stage is unpinned on narrow — drive reveal from --card-in instead of --p. */
+		.methods--stagger .method {
+			opacity: var(--card-in, 0);
+			transform: translate3d(0, calc((1 - var(--card-in, 0)) * 1.1rem), 0);
+		}
+
+		.methods--stagger .method--survey {
+			opacity: var(--card-in, 0);
 		}
 	}
 

@@ -17,7 +17,10 @@ export type SquiggleVariant =
 	| 'loop-left'
 	| 'wave'
 	| 'double-loop'
-	| 'wave-soft';
+	| 'wave-soft'
+	| 'spiral'
+	| 'meander'
+	| 'ribbon';
 
 export type SquiggleTone = 'olive' | 'oxblood' | 'charcoal';
 

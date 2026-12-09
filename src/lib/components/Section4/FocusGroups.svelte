@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { CHIPS_LANDED_AT, typologyBridge } from '#lib/bridge.svelte.ts';
-	import DrawSquiggle from '#lib/components/shared/DrawSquiggle.svelte';
 	import QuoteList from '#lib/components/shared/QuoteList.svelte';
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
@@ -14,9 +12,6 @@
 	const BODY_MARKS: MarkSpec[] = [
 		{ phrase: 'as a way to build meaningful connections across differences', tone: 'bold' }
 	];
-
-	/** Draw the top wave once the typology chips have finished landing. */
-	const chipsLanded = $derived(typologyBridge.p >= CHIPS_LANDED_AT);
 </script>
 
 <SectionShell
@@ -28,20 +23,6 @@
 	reveal="immediate"
 >
 	<div class="focus">
-		<div class="focus__wave" aria-hidden="true">
-			{#if chipsLanded}
-				<DrawSquiggle
-					drive="instant"
-					shape="waveTop"
-					stroke="#264C60"
-					width="min(100%, 48rem)"
-					height="1.65rem"
-					stretch
-					duration={1.1}
-				/>
-			{/if}
-		</div>
-
 		<h2 class="focus__title">
 			<span class="focus__title-text">Our focus: the</span>
 			<TypologyChip id="uncertain" label="Uncertain" icon="/media/typology/Uncertain.svg" />
@@ -79,14 +60,6 @@
 		flex-direction: column;
 		gap: var(--space-7);
 		width: 100%;
-	}
-
-	.focus__wave {
-		display: flex;
-		justify-content: center;
-		width: min(100%, var(--column));
-		margin-inline: auto;
-		min-height: 1.65rem;
 	}
 
 	.focus__title {
@@ -153,7 +126,7 @@
 		}
 
 		.focus__blob {
-			max-width: 18rem;
+			max-width: min(100%, 22.5rem);
 			margin-inline: auto;
 			border-radius: 46% / 40%;
 		}
