@@ -12,6 +12,11 @@
 	import QuoteBubble from './QuoteBubble.svelte';
 
 	const underlineOutline = quoteFrameSpec('underlined').outline;
+	/**
+	 * Effective dash length for the progress draw (true `getTotalLength()` ≈ 509;
+	 * 320 lines the visible end — including the curl — up with the quote swap).
+	 */
+	const PROGRESS_PATH_LENGTH = 320;
 
 	const STAGE_VISIBILITY = 0.12;
 
@@ -44,7 +49,7 @@
 	let {
 		quotes = [],
 		/** Milliseconds between quote advances. */
-		interval = 6500,
+		interval = 5500,
 		/**
 		 * Optional override. When omitted, QuoteBubble colors from Uncertain/Obstructed
 		 * (or other typology) in the quote attribution.
@@ -128,7 +133,14 @@
 	const chipCollapsed = $derived(useChip && !expanded);
 	const autoplayPaused = $derived(paused || chipCollapsed || (mobileCorner && !stageActive));
 	const showTimer = $derived(quotes.length >= 2 && !chipCollapsed);
-	const showNextControl = $derived(showTimer && paused);
+	/** Count + next chevron — always on for multi-quote (not hover-gated). */
+	const showNextControl = $derived(showTimer);
+	const quotePositionLabel = $derived(`${safeIndex + 1}/${quotes.length}`);
+
+	function pauseFromControls(next: boolean) {
+		if (!pauseOnHover || chipCollapsed) return;
+		paused = next;
+	}
 
 	function closePanel() {
 		expanded = false;
@@ -251,31 +263,25 @@
 
 		transitioning = true;
 
-		// Soft fade-slide out — marks and underline stay put; only text moves.
-		contentOpacity = 0;
-		contentX = FLY_OFFSET;
-		await sleep(FLY_MS);
-
-		// Snap to the left entry pose (no transition), then swap copy.
-		quoteSnap = true;
-		contentX = `calc(-1 * ${FLY_OFFSET})`;
-		await tick();
-
 		const fromHeight = shellEl?.offsetHeight ?? 0;
 		const toHeight = probeEl?.offsetHeight ?? fromHeight;
 
-		// Lock shell height (bottom-anchored flex) before swap; bubble keeps natural height.
+		// Fade current text out briefly, then swap immediately (no long hold on a finished draw).
+		contentOpacity = 0;
+		contentX = FLY_OFFSET;
+		await sleep(Math.min(160, FLY_MS));
+
+		quoteSnap = true;
+		contentX = `calc(-1 * ${FLY_OFFSET})`;
 		shellHeight = fromHeight;
 		displayIndex = nextIndex;
 		await tick();
 
 		void shellEl?.offsetHeight;
 		shellHeight = toHeight;
-
 		quoteSnap = false;
 		await tick();
 
-		// Text flies in while the shell height tween may still be running.
 		contentOpacity = 1;
 		contentX = '0';
 
@@ -307,8 +313,7 @@
 				raf = requestAnimationFrame(loop);
 				return;
 			}
-			/* Draw finished — clear the line and advance immediately, then restart. */
-			timerProgress = 0;
+			/* Draw finished — advance on this frame; progress resets inside advance(). */
 			void advance().finally(() => {
 				if (cancelled) return;
 				start = performance.now();
@@ -329,11 +334,16 @@
 	{#if showNextControl}
 		<button
 			type="button"
-			class="cycling-quote__next"
-			aria-label="Next quote"
+			class="cycling-quote__next-row"
+			aria-label="Next quote ({quotePositionLabel})"
 			onclick={onNextQuoteClick}
+			onmouseenter={() => pauseFromControls(true)}
+			onmouseleave={() => pauseFromControls(false)}
+			onfocusin={() => pauseFromControls(true)}
+			onfocusout={() => pauseFromControls(false)}
 		>
-			<ChevronRight size={17} strokeWidth={2.25} aria-hidden="true" />
+			<span class="cycling-quote__next-count" aria-hidden="true">{quotePositionLabel}</span>
+			<ChevronRight size={16} strokeWidth={2.25} aria-hidden="true" />
 		</button>
 	{/if}
 {/snippet}
@@ -357,6 +367,7 @@
 			class="cycling-quote__fill"
 			style:--timer={timerProgress}
 			style:--accent={quoteAccent}
+			style:--progress-len={PROGRESS_PATH_LENGTH}
 		>
 			<QuoteBubble quote={displayQuote} {color} frame="underlined" />
 			{#if showTimer}
@@ -388,10 +399,6 @@
 		aria-roledescription="carousel"
 		aria-label="Cycling focus group quotes"
 		aria-live="polite"
-		onmouseenter={() => pauseOnHover && !chipCollapsed && (paused = true)}
-		onmouseleave={() => !chipCollapsed && (paused = false)}
-		onfocusin={() => pauseOnHover && !chipCollapsed && (paused = true)}
-		onfocusout={() => !chipCollapsed && (paused = false)}
 	>
 		{#if placement === 'corner' && !isMobile.current}
 			<div class="cycling-quote__footprint" bind:this={footprintEl} aria-hidden="true">
@@ -622,58 +629,66 @@
 		box-shadow: none;
 	}
 
-	.cycling-quote__next {
+	.cycling-quote__next-row {
 		position: absolute;
-		top: 0.4rem;
+		top: 0.35rem;
 		right: 0.4rem;
 		z-index: 2;
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		box-sizing: border-box;
-		width: 1.45rem;
-		height: 1.45rem;
+		gap: 0.2rem;
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-radius: 50%;
+		border-radius: 0;
+		font: inherit;
 		cursor: pointer;
 		pointer-events: auto;
-		color: var(--color-charcoal);
-		background: var(--color-cream);
-		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--color-charcoal) 22%, transparent),
-			0 1px 3px rgb(48 62 72 / 0.2);
-		transition:
-			transform 140ms ease,
-			box-shadow 140ms ease,
-			background-color 140ms ease;
+		color: color-mix(in srgb, var(--color-charcoal) 62%, transparent);
+		background: transparent;
+		box-shadow: none;
+		transition: color 140ms ease;
 	}
 
-	.cycling-quote--desktop-chip .cycling-quote__next {
-		top: 0.35rem;
+	.cycling-quote--desktop-chip .cycling-quote__next-row {
+		top: 0.3rem;
 		right: 1.75rem;
 	}
 
-	.cycling-quote__next :global(svg) {
+	.cycling-quote__next-row:hover,
+	.cycling-quote__next-row:focus-visible {
+		color: var(--color-charcoal);
+	}
+
+	.cycling-quote__next-count {
+		font-size: 0.6875rem;
+		font-weight: var(--fw-regular);
+		letter-spacing: 0.04em;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+		transition: font-weight 140ms ease;
+	}
+
+	.cycling-quote__next-row:hover .cycling-quote__next-count,
+	.cycling-quote__next-row:focus-visible .cycling-quote__next-count {
+		font-weight: var(--fw-bold);
+	}
+
+	.cycling-quote__next-row :global(svg) {
 		display: block;
-		width: 1.05rem;
-		height: 1.05rem;
+		flex-shrink: 0;
+		width: 1rem;
+		height: 1rem;
+		stroke-width: 2.25;
+		transition: stroke-width 140ms ease;
 	}
 
-	.cycling-quote__next:hover {
-		background: var(--color-white, #fff);
-		box-shadow:
-			0 0 0 1px color-mix(in srgb, var(--color-charcoal) 35%, transparent),
-			0 2px 5px rgb(48 62 72 / 0.22);
-		transform: scale(1.08);
+	.cycling-quote__next-row:hover :global(svg),
+	.cycling-quote__next-row:focus-visible :global(svg) {
+		stroke-width: 2.75;
 	}
 
-	.cycling-quote__next:active {
-		transform: scale(0.96);
-	}
-
-	.cycling-quote__next:focus-visible {
+	.cycling-quote__next-row:focus-visible {
 		outline: 2px solid var(--color-oxblood, #6b1f2a);
 		outline-offset: 2px;
 	}
@@ -717,9 +732,6 @@
 		height: 2.75rem;
 		pointer-events: none;
 		overflow: visible;
-		/* Width reveal — matches visual completion to the timer (path-dash
-		 * spent most of its length in the end curl, which felt like a pause). */
-		clip-path: inset(0 calc((1 - var(--timer, 0)) * 100%) 0 0);
 	}
 
 	.cycling-quote__progress path {
@@ -729,6 +741,8 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		vector-effect: non-scaling-stroke;
+		stroke-dasharray: var(--progress-len);
+		stroke-dashoffset: calc(var(--progress-len) * (1 - var(--timer, 0)));
 	}
 
 	/* Soft fade-slide — short travel; marks + underline never flash. */
