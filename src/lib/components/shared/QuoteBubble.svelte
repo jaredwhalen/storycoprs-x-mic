@@ -30,7 +30,12 @@
 </script>
 
 <figure
-	class={['bubble', `bubble--${frameSpec.layout}`, featured && 'bubble--featured']}
+	class={[
+		'bubble',
+		`bubble--${frameSpec.layout}`,
+		`bubble--${frameId}`,
+		featured && 'bubble--featured'
+	]}
 	style:--accent={accent}
 	style:--tb-x0="{box.x0}rem"
 	style:--tb-y0="{box.y0}rem"
@@ -138,6 +143,12 @@
 
 	.bubble--underline .bubble__marks--open {
 		left: 0.05rem;
+	}
+
+	/* Bracket stroke starts mid-box — drop open marks to meet it. */
+	.bubble--bracket .bubble__marks--open {
+		top: 1.5rem;
+		left: 0.55rem;
 	}
 
 	.bubble__marks--close {

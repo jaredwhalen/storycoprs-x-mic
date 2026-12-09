@@ -14,8 +14,8 @@
 		{ phrase: 'could begin with something small and familiar.', tone: 'bold' }
 	];
 
-	/** Looped featured center, then open / close support bubbles. */
-	const FRAMES: QuoteFrameId[] = ['looped', 'organic', 'rounded'];
+	/** Underlined featured center, then open / close support bubbles. */
+	const FRAMES: QuoteFrameId[] = ['underlined', 'organic', 'rounded'];
 </script>
 
 <SectionShell
