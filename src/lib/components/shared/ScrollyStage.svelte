@@ -258,27 +258,27 @@
 	}
 
 	/*
-	 * Immediate stages (hero): 100vh is a floor, not a ceiling.
-	 * Drop sticky + overflow clip so tall copy can grow the slide.
+	 * Immediate stages (hero): 100dvh is a floor, not a ceiling — fills the
+	 * mobile visual viewport (address-bar aware). Tall copy can still grow.
 	 */
 	.stage--immediate {
 		height: auto;
 		min-height: 100vh;
-		min-height: 100svh;
+		min-height: 100dvh;
 	}
 
 	.stage--immediate .stage__pin {
 		position: relative;
 		height: auto;
 		min-height: 100vh;
-		min-height: 100svh;
+		min-height: 100dvh;
 		overflow: visible;
 	}
 
 	.stage--immediate .stage__panel {
 		height: auto;
 		min-height: 100vh;
-		min-height: 100svh;
+		min-height: 100dvh;
 		opacity: 1;
 		transform: none;
 		will-change: auto;

@@ -23,7 +23,7 @@
 			"treatment": "stage",
 			"squiggleBefore": false,
 			"stage": {
-				"height": "100svh",
+				"height": "100dvh",
 				"mode": "media"
 			},
 			"media": {
