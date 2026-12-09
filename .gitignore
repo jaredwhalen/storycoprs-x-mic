@@ -33,3 +33,6 @@ archive/encode-logs/
 *.webm
 !static/media/**/*.mp4
 !static/media/**/*.webm
+
+# Cursor IDE
+.cursor/
