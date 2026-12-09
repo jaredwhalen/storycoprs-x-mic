@@ -5,7 +5,6 @@
 	import QuoteList from '#lib/components/shared/QuoteList.svelte';
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
-	import { numberMarks } from '#lib/content/rich.ts';
 	import { SURVEY_HEADER_SLUGS } from '#lib/surveyBridge.svelte.ts';
 	import type { SlideProps } from './slide.ts';
 
@@ -56,7 +55,7 @@
 		<div class="chart-slide__header-slot" aria-hidden="true"></div>
 	{/if}
 	<p class="lead">
-		<RichText text={section.body} marks={numberMarks(section.body)} />
+		<RichText text={section.body} />
 	</p>
 	<ChartBars title={section.chart_title} bars={section.bars} />
 	<QuoteList quotes={section.quotes} />

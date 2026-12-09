@@ -255,7 +255,7 @@
 		display: block;
 		width: 100%;
 		max-width: var(--experiment-frame-max, 14.5rem);
-		/* Natural portrait unless mobile fit sets --experiment-frame-h. */
+		/* Natural portrait unless 2×2 viewport fit sets --experiment-frame-h. */
 		aspect-ratio: var(--frame-aspect, 234 / 411);
 		height: var(--experiment-frame-h, auto);
 		margin-inline: auto;

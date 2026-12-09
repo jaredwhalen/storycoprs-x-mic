@@ -1,190 +1,257 @@
-# StoryCorps × More in Common — companion microsite copy fixture
-# Source: admin/StoryCorps Report Web Copy.docx
-# Placeholders only for known-missing media/assets — never invent copy fields.
+# StoryCorps × More in Common — companion microsite copy
+
 
 site_title: StoryCorps Companion Microsite
 
+
 nav.watch_label: Watch the videos
 nav.watch_href: /videos
+nav.home_label: Back to the report
 nav.download_label: Download the report
 nav.download_href: #download-report
 
+
 videos_page.headline: Watch the stories
-videos_page.body_1: StoryCorps developed {count} videos to share stories of Americans helping one another and building relationships across differences through volunteering and community involvement. From delivering meals to supporting neighbors after a disaster, the stories capture everyday acts of service and the unexpected connections that can grow from them.
-videos_page.body_2: Together, StoryCorps and More in Common explored how these stories resonate with Americans and whether they help viewers imagine contributing in their own communities. Browse the collection below to meet the people behind the research, explore different storytelling approaches, and watch the stories that informed this report.
+videos_page.body_1: StoryCorps developed <strong>{count} videos</strong> to share stories of Americans helping one another and building relationships across differences through volunteering and community involvement. From delivering meals to supporting neighbors after a disaster, the stories capture <strong>everyday acts of service</strong> and the <strong>unexpected connections</strong> that can grow from them.
+videos_page.body_2: Together, StoryCorps and More in Common explored how these stories resonate with Americans and whether they help viewers imagine contributing in their own communities. <strong>Browse the collection below</strong> to meet the people behind the research, explore different storytelling approaches, and watch the stories that informed this report.
+
 
 # Curated videos page catalog — one cut per person/name. Swap `src` to change which cut shows.
+
+
 [.videos]
 id: aguilar
 title: Aguilar
 src: /media/videos/Aguilar_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/aguilar.jpg
+
+
 id: corron-noponen
 title: Corron & Noponen
 src: /media/videos/Corron&Noponen_Documentary_Clip_7.29.26.mp4
 poster: /media/videos/posters/corron-noponen.jpg
+
+
 id: drew
 title: Drew
 src: /media/videos/Drew_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/drew.jpg
+
+
 id: encinas
 title: Encinas
 src: /media/videos/Encinas_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/encinas.jpg
+
+
 id: friendship-house
 title: Friendship House
 src: /media/videos/Friendship House Montage_Documentary_Final_7.26.29.mp4
 poster: /media/videos/posters/friendship-house.jpg
+
+
 id: griffin
 title: Griffin
 src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
 poster: /media/videos/posters/griffin.jpg
+
+
 id: hunte-hagbloom
 title: Hunte & Hagbloom
 src: /media/videos/Hunte&Hagbloom_Short_Animation_Final_7.29.26.mp4
 poster: /media/videos/posters/hunte-hagbloom.jpg
+
+
 id: hunte
 title: Hunte
 src: /media/videos/Hunte_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/hunte.jpg
+
+
 id: jelks-drew
 title: Jelks & Drew
 src: /media/videos/Jelks&Drew_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/jelks-drew.jpg
+
+
 id: lay-drew
 title: Lay & Drew
 src: /media/videos/Lay&Drew_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/lay-drew.jpg
+
+
 id: lynn-lashay
 title: Lynn & Lashay
 src: /media/videos/Lynn & Lashay_Animation_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/lynn-lashay.jpg
+
+
 id: sabbath-robertson
 title: Sabbath & Robertson
 src: /media/videos/Sabbath & Robertson_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/sabbath-robertson.jpg
+
+
 id: sabbath-titlow
 title: Sabbath & Titlow
 src: /media/videos/Sabbath&TItlow_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/sabbath-titlow.jpg
+
+
 id: sharp
 title: Sharp
 src: /media/videos/Sharp_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/sharp.jpg
+
+
 id: walls
 title: Walls
 src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
 poster: /media/videos/posters/walls.jpg
 []
 
+
 [.sections]
 id: 1
 slug: hero
 role: hero
 headline: Can seeing someone else make a difference help us imagine doing the same?
-body: StoryCorps developed 37 videos featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement.
-dek: Together, StoryCorps and More in Common explored which stories could help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.
+body: StoryCorps developed <strong>26 videos</strong> featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement.
+dek: Together, StoryCorps and More in Common explored which stories could <strong>help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.</strong>
+
 
 id: 2
 slug: learn-across-difference
 role: stat
 stat_value: 66%
-stat_label: of Americans believe they can learn something valuable by connecting with people different from them.
+stat_label: of Americans believe they can learn something valuable by connecting <strong>with people different from them.</strong>
 body: But interest in connection does not always translate into opportunities to connect.
 source: More in Common, The Connection Opportunity, March 2025.
+
 
 id: 3
 slug: typology
 role: typology
-body: More in Common’s Connection Opportunity report identified six approaches to connecting across differences, based on Americans’ interest, how often they interact, and the barriers they experience. Select a card to explore each approach.
+body: More in Common’s <em>Connection Opportunity</em> report identified <strong>six approaches to connecting across differences</strong>, based on Americans’ interest, how often they interact, and the barriers they experience. Select a card to explore each approach.
+
+
 [.cards]
 id: dismissive
 label: Dismissive
 color: #333482
 icon: /media/typology/Dismissive.svg
 summary: Connect infrequently and have little interest in doing more. They tend to feel less belonging in their communities and less confidence interacting with people who are different from them.
+
+
 id: reluctant
 label: Reluctant
 color: #C1AC23
 icon: /media/typology/Reluctant.svg
 summary: Connect somewhat often but have little interest in doing more. They tend to feel less community belonging, experience anxiety about interacting across differences, and lack energy for more connection.
+
+
 id: uncertain
 label: Uncertain
 color: #427A9E
 icon: /media/typology/Uncertain.svg
 summary: Have moderate interest in connecting and feel somewhat confident doing so. Their sense of community belonging and curiosity about others are more limited. A lack of opportunity is their main barrier.
+
+
 id: open
 label: Open
 color: #469FC2
 icon: /media/typology/Open.svg
 summary: Already connect often and are interested in doing more. They feel some community belonging and responsibility to connect, alongside curiosity and confidence interacting across differences.
+
+
 id: obstructed
 label: Obstructed
 color: #508B7E
 icon: /media/typology/Obstructed.svg
 summary: Are very interested in connecting and feel confident interacting across differences. They feel connected to their communities, but lack opportunities to meet people from different backgrounds.
+
+
 id: eager
 label: Eager
 color: #9E3678
 icon: /media/typology/Eager.svg
 summary: Connect very often and are extremely interested in doing more. They feel strong community belonging and responsibility to connect, and are highly curious and confident interacting across differences.
 []
+
+
 source: More in Common, The Connection Opportunity, March 2025.
+
 
 id: 4
 slug: focus-groups
 role: quotes
 headline: Our focus: the Uncertain and the Obstructed
-body: These groups offer an opportunity to encourage more Americans to seek out volunteering as a way to build meaningful connections across differences, by making it feel more relevant and accessible in their own lives.
+body: These groups offer an opportunity to encourage more Americans to seek out volunteering <strong>as a way to build meaningful connections across differences</strong>, by making it feel more relevant and accessible in their own lives.
 background: true
+
+
 [.quotes]
 id: uncertain-candice
 text: I would volunteer, but I guess fear kind of holds me back on meeting new people while volunteering.
 attribution: Candice, 29, Alabama · Uncertain
 side: left
 featured: false
+
+
 id: uncertain-ashley
 text: Is it an inviting environment…do they make it easy to jump in?
 attribution: Ashley, 37, Utah · Uncertain
 side: left
 featured: false
+
+
 id: uncertain-jennifer
 text: I find it harder to volunteer because I have a disability, a mobility issue. So it took me a lot longer to search and find ways that I could help from home.
 attribution: Jennifer, 55, New Jersey · Uncertain
 side: left
 featured: false
+
+
 id: obstructed-jesse
 text: I live in a rural area…there's a lack of things to volunteer for.
 attribution: Jesse, 61, North Carolina · Obstructed
 side: right
 featured: false
+
+
 id: obstructed-chris
 text: Some people might have barriers like they don't have transportation or even the money for public transportation or ways to get to volunteer organizations…
 attribution: Chris, 47, Texas · Obstructed
 side: right
 featured: false
+
+
 id: obstructed-nicole
 text: A lot of people are confused like, how would I get started? Where would I go?
 attribution: Nicole, 50, Texas · Obstructed
 side: right
 featured: false
 []
+
+
 source: More in Common, The Connection Opportunity, March 2025; More in Common/StoryCorps focus groups; May 2026.
+
 
 id: 5
 slug: connection-parts
 role: stats_pair
-body: Our earlier research points to three important parts of connection: a sense of shared responsibility, opportunities to meet, and feeling part of a community.
+body: Our earlier research points to three important parts of connection: <mark class="mark mark--charcoal">a sense of shared responsibility</mark>, <mark class="mark mark--oxblood">opportunities to meet</mark>, and <mark class="mark mark--olive">feeling part of a community</mark>.
 stat_value: 70%
 stat_label: Believe we share a responsibility to engage with people whose backgrounds and viewpoints differ from our own.
 stat_value_secondary: 26%
 stat_label_secondary: Cite a lack of opportunity as a barrier to connecting across differences—the most commonly cited barrier, averaged across the four types of difference studied.
 source: More in Common, The Connection Opportunity, March 2025.
 
+
 id: 6
 slug: belonging
 role: stats_pair
-body: Feeling part of a community is associated with greater interest in connecting across differences.
+body: Feeling part of a community is associated with greater interest <strong>in connecting across differences.</strong>
 headline: Interest in connecting across lines of difference
 stat_value: 70%
 stat_label: Americans with high local community belonging
@@ -192,160 +259,223 @@ stat_value_secondary: 30%
 stat_label_secondary: Americans with low local community belonging
 source: More in Common, The Connection Opportunity, March 2025.
 
+
 id: 7
 slug: methods
 role: columns
 headline: Could stories of service make connecting and contributing feel more possible?
 body: StoryCorps and More in Common combined four research approaches to understand what the videos changed, how Americans responded, and how the content performed online, with particular attention to Americans in the Uncertain and Obstructed segments.
+
+
 [.columns]
 id: method-survey
 title: Quantitative Survey
 body: From May 29–June 3, 2026, 3,253 U.S. adults were randomly assigned to watch one of three StoryCorps videos or a control video, allowing us to compare their responses.
+
+
 id: method-focus
 title: Focus groups
 body: Across nine online sessions, Americans in the Uncertain and Obstructed segments watched a range of StoryCorps videos and discussed their reactions, barriers to involvement, and what made participation feel possible.
+
+
 id: method-ads
 title: Advertising tests
 body: We tested 14 stories on Meta and YouTube through national campaigns and campaigns in three regional markets, measuring viewing and clicks to linked organizations.
+
+
 id: method-panel
 title: Americans in Conversation panel
 body: About 200 Americans per activity watched and compared different versions of the content, including shorter and longer videos, animation and documentary, and montage and single-story formats.
 []
 
+
 id: 8
 slug: experiment-setup
 role: experiment_cards
-body: Americans in the survey were randomly assigned to watch one of three StoryCorps stories or a control video.
+body: Americans in the survey were randomly assigned to watch <strong>one of three StoryCorps stories</strong> or a <strong>control video.</strong>
+
+
 [.cards]
 id: walls
 label: Walls
 video_src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
 media: /media/section-8/walls.png
+
+
 id: griffin
 label: Griffin
 video_src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
 media: /media/section-8/griffin.png
+
+
 id: jelks-drew
 label: Jelks & Drew
 video_src: /media/videos/Jelks&Drew_Documentary_Long_Final_7.29.26.mp4
 media: /media/section-8/jelks-drew.png
+
+
 id: control
 label: Control
 media: /media/section-8/control.png
 []
 
+
 id: 9
 slug: positive-difference
 role: chart
-body: After watching the Griffin story, 68% agreed they could make a positive difference in their community, compared with 55% in the control group. That is a 13-percentage-point difference.
-chart_title: I can make a positive difference in my community.
-chart_label: Showing agreement with the statement “I can make a positive difference in my community” (5–7 on a seven-point scale)
+body: After watching the <mark class="mark mark--oxblood">Griffin</mark> story, <strong>68%</strong> agreed they could make a positive difference in their community, compared with <strong>55%</strong> in the control group. That is a <strong>13-percentage-point</strong> difference.
+chart_title: “I can make a positive difference in my community.”
+chart_label: Showing agreement with the statement <strong>“I can make a positive difference in my community”</strong> (5–7 on a seven-point scale)
+
+
 [.bars]
 id: griffin
 label: Griffin
 value: 68
 tone: oxblood
 highlight: true
-id: walls
-label: Walls
-value: 63
-tone: charcoal
+
+
 id: jelks-drew
 label: Jelks & Drew
-value: 60
+value: 63
 tone: olive
+
+
+id: walls
+label: Walls
+value: 60
+tone: charcoal
+
+
 id: control
 label: Control
 value: 55
 tone: control
 []
+
+
 [.quotes]
 id: pos-amber
 text: She made a difference in someone's life and that's kind of one of the main things I want to do in life is make any kind of difference, positive difference in someone's life.
 attribution: Amber, 46, California · Obstructed
 side: right
 featured: false
+
+
 id: pos-ronald
 text: They inspire me. Now I want to do more and volunteer.
 attribution: Ronald, 60, New Hampshire · Obstructed
 side: right
 featured: false
+
+
 id: pos-chris
 text: It does make me want to look for organizations that are doing that in my area.
 attribution: Chris, 47, Texas · Obstructed
 side: right
 featured: false
 []
+
+
 source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “I can make a positive difference in my community.” Agreement = 5–7 on a seven-point scale. More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+
 
 id: 10
 slug: community-involvement
 role: chart
-body: 61% of Griffin viewers agreed that community involvement felt accessible to someone like them, compared with 54% of the control group.
-chart_title: Community involvement feels accessible to someone like me.
-chart_label: Showing agreement with the statement “Community involvement feels accessible to someone like me.” (5–7 on a seven-point scale)
+body: <strong>61%</strong> of <mark class="mark mark--oxblood">Griffin</mark> viewers agreed that community involvement felt accessible to someone like them, compared with <strong>54%</strong> of the control group.
+chart_title: “Community involvement feels accessible to someone like me.”
+chart_label: Showing agreement with the statement <strong>“Community involvement feels accessible to someone like me.”</strong> (5–7 on a seven-point scale)
+
+
 [.bars]
 id: griffin
 label: Griffin
 value: 61
 tone: oxblood
 highlight: true
+
+
 id: walls
 label: Walls
 value: 58
 tone: charcoal
+
+
 id: jelks-drew
 label: Jelks & Drew
 value: 58
 tone: olive
+
+
 id: control
 label: Control
 value: 54
 tone: control
 []
+
+
 [.quotes]
 id: access-audrey
 text: I think watching all your videos reminded me that you don't have to do any one specific thing to volunteer.
 attribution: Audrey, 70, Pennsylvania · Obstructed
 side: right
 featured: false
+
+
 id: access-phillip
 text: I could volunteer, pass out meals, like Meals on Wheels stuff.
 attribution: Phillip, 55, Kentucky · Uncertain
 side: left
 featured: false
+
+
 id: access-amber
 text: It's something that you can take from the video and actually go out and do.
 attribution: Amber, 46, California · Obstructed
 side: right
 featured: false
 []
+
+
 source: Survey question: “For the following statements, please indicate how much you agree or disagree.” Statement shown: “Community involvement feels accessible to someone like me.” Agreement = 5–7 on a seven-point scale. More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+
 
 id: 11
 slug: comfort-volunteering
 role: chart
-body: After watching Walls or Jelks & Drew, 29% felt very comfortable volunteering alongside someone with very different views or backgrounds, compared with 22% in the control group.
-chart_title: How comfortable would you feel volunteering alongside someone whose views or background are very different from your own?
-chart_label: Showing “Very comfortable.”
+body: After watching <strong>Walls</strong> or <mark class="mark mark--olive">Jelks & Drew</mark>, <strong>29%</strong> felt very comfortable volunteering alongside someone with very different views or backgrounds, compared with <strong>22%</strong> in the control group.
+chart_title: Comfort volunteering across differences
+chart_label: Percentage selecting <strong>“Very comfortable.”</strong>
+
+
 [.bars]
 id: jelks-drew
 label: Jelks & Drew
 value: 29
 tone: olive
+
+
 id: walls
 label: Walls
 value: 29
 tone: charcoal
+
+
 id: griffin
 label: Griffin
 value: 26
 tone: oxblood
+
+
 id: control
 label: Control
 value: 22
 tone: control
 []
+
+
 [.quotes]
 id: comfort-michele
 text: I like the connections that they all formed with people that they never thought they would have found friendships with.
@@ -353,74 +483,102 @@ attribution: Michele, 38, Maryland · Obstructed
 side: right
 featured: false
 []
+
+
 source: Survey question: How comfortable would you feel volunteering alongside someone whose views or background are very different from your own? Showing “Very comfortable.” More in Common/StoryCorps randomized experiment, n=3,253 U.S. adults, May 29–June 3, 2026. Quotes from focus groups.
+
 
 id: 12
 slug: audrey
 role: quote_feature
-headline: We heard how the stories helped some Americans see that contributing to their community could begin with something small and familiar.
+headline: We heard how the stories helped some Americans see that contributing to their community <strong>could begin with something small and familiar.</strong>
 background: true
+
+
 [.quotes]
 id: audrey-featured
 text: If you think that you volunteer that you have to go out and do miraculous things, you don't. You can walk dogs. You can just say hi to a homeless person. If you cook, you can give food.
 attribution: Audrey, 70, Pennsylvania · Obstructed
 side: center
 featured: true
+
+
 id: audrey-support-1
 text: I mean, you could just be an older lady down the street on the block and teach some neighborhood kids how to bake cookies or something simple.
 attribution: Melanie, 47, Arizona · Uncertain
 side: left
 featured: false
+
+
 id: audrey-support-2
 text: And maybe while you're there delivering on a meal, maybe find something else, some small thing you might be able to help them do or something.
 attribution: Phillip, 55, Kentucky · Uncertain
 side: right
 featured: false
 []
+
+
 source: More in Common/StoryCorps focus groups.
+
 
 id: 13
 slug: large-quotes
 role: quote_feature
-headline: Americans in our focus groups described wanting a break from division on their feeds and appreciating stories that showed people helping one another.
+headline: Americans in our focus groups described wanting a break from division on their feeds and <strong>appreciating stories that showed people helping one another.</strong>
+
+
 [.quotes]
 id: large-quote-1
 text: I scroll past a lot of political stuff that I just don't want to listen to or deal with because I feel like everybody feels like they're on two different sides and I just want everybody to be united.
 attribution: Kimberly, 58, Ohio · Obstructed
 side: left
 featured: true
+
+
 id: large-quote-2
 text: I love stories like that where it highlights the good that people can put out into the world.
 attribution: Chris, 47, Texas · Obstructed
 side: right
 featured: true
 []
+
+
 source: More in Common/StoryCorps focus groups.
+
 
 id: 14
 slug: next-steps
 role: quotes
-headline: Americans in our focus groups also wanted to know what they could do next.
-body: We brought the stories into real feeds, pairing them with calls to action and links to volunteering opportunities at the featured organizations.
+headline: Americans in our focus groups also wanted to know <strong>what they could do next.</strong>
+body: We brought the stories <strong>into real feeds</strong>, pairing them with calls to action and links to volunteering opportunities at the featured organizations.
 background: true
+
+
 [.quotes]
 id: next-amber
 text: I'm just curious about, okay, I saw this video is really touching, so now what can I personally do about it?
 attribution: Amber, 46, California · Obstructed
 side: right
 featured: false
+
+
 id: next-kyle
 text: And maybe some resources too, if it's trying to make me want to volunteer, okay, I watched this video, maybe I do want to volunteer, but then maybe I have no idea how to volunteer.
 attribution: Kyle, 39, Minnesota · Uncertain
 side: left
 featured: false
 []
-source: More in Common/StoryCorps focus groups.
+
+
+source: More in Common/StoryCorps focus groups and advertising campaign.
+
 
 id: 15
 slug: regional-markets
 role: regional
-body: We tested 14 stories on Meta and YouTube, running campaigns nationally and in three regional markets to learn what held attention and encouraged Americans to click through.
+body: We tested <strong>14 stories on Meta and YouTube</strong>, running campaigns nationally and in three regional markets to learn what held attention and encouraged Americans to click through.
+
+
 [.markets]
 id: la
 label: Louisiana — Shreveport
@@ -429,6 +587,8 @@ video_src: /media/videos/Friendship House Montage_Documentary_Final_7.26.29.mp4
 story: [Placeholder: campaign story example — LA]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
+
+
 id: fl
 label: Florida — Tampa
 silhouette: /media/section-15/florida.svg
@@ -436,6 +596,8 @@ video_src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
 story: [Placeholder: campaign story example — Tampa]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
+
+
 id: ar
 label: Arkansas — Northwest Arkansas
 silhouette: /media/section-15/arkansas.svg
@@ -444,13 +606,18 @@ story: [Placeholder: campaign story example — Northwest Arkansas]
 cta_label: [Placeholder: volunteer opportunity CTA]
 cta_href: #
 []
+
+
 source: Charts+Darts, More in Common/StoryCorps Playbook Media Insights, October 2026.
+
 
 id: 16
 slug: regional-ctr
 role: chart
-body: In the campaign analysis’s adjusted comparison, regional campaigns recorded a 0.17% YouTube click-through rate, compared with 0.12% nationally. That is approximately 40% higher.
+body: In the campaign analysis’s adjusted comparison, regional campaigns recorded a <strong>0.17% YouTube click-through rate</strong>, compared with <strong>0.12% nationally</strong>. That is approximately <strong>40% higher.</strong>
 chart_title: Regional campaigns generated higher click-through
+
+
 [.bars]
 id: ctr-regional
 label: Regional
@@ -458,30 +625,39 @@ value: 0.17
 unit: %
 tone: olive
 highlight: true
+
+
 id: ctr-national
 label: National
 value: 0.12
 unit: %
 tone: sage
 []
+
+
 [.quotes]
 id: ctr-mary
 text: If these were things that were happening in my area, I would especially be more interested.
 attribution: Mary, 67, Mississippi · Obstructed
 side: right
 featured: false
+
+
 id: ctr-harsha
 text: I mean, if the content is local to me in the area where I stay and there's an opportunity for me to participate, volunteer, give back, then I would most certainly be keen to click on it, explore more and figure out how I can do my bit.
 attribution: Harsha, 53, Oregon · Uncertain
 side: left
 featured: false
 []
+
+
 source: Charts+Darts, More in Common/StoryCorps Playbook Media Insights, October 2026. Quotes from focus groups.
+
 
 id: 17
 slug: close
 role: close
-headline: Help people see what’s possible — and where to begin.
+headline: Help people see what’s possible—and where to begin.
 body: Stories of service can strengthen confidence in contributing and comfort connecting across differences. Our findings point toward pairing those stories with relevant local opportunities and a clear next step.
 dek: Explore the report and practical playbook for findings on audience responses, storytelling choices, advertising performance, and calls to action that connect viewers with opportunities to participate.
 background: true

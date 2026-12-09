@@ -3,14 +3,10 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import { assetUrl } from '#lib/paths.ts';
 	import type { QuoteFrameId } from '#lib/quoteFrames.ts';
 
 	let { section, height }: SlideProps = $props();
-
-	const INTRO_MARKS: MarkSpec[] = [{ phrase: 'what they could do next.', tone: 'bold' }];
-	const BODY_MARKS: MarkSpec[] = [{ phrase: 'into real feeds', tone: 'bold' }];
 
 	/** Underlined Amber (right), then rounded Kyle (left). */
 	const FRAMES: QuoteFrameId[] = ['underlined', 'rounded'];
@@ -26,7 +22,7 @@
 >
 	<div class="next">
 		<p class="next__intro lead">
-			<RichText text={section.headline} marks={INTRO_MARKS} />
+			<RichText text={section.headline} />
 		</p>
 
 		<div class="next__quotes">
@@ -35,7 +31,7 @@
 
 		<div class="next__lockup">
 			<p class="next__body lead">
-				<RichText text={section.body} marks={BODY_MARKS} />
+				<RichText text={section.body} />
 			</p>
 			<svg
 				class="next__photo"

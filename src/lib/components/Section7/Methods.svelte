@@ -1,5 +1,6 @@
 <script lang="ts">
 	import DrawSquiggle from '#lib/components/shared/DrawSquiggle.svelte';
+	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
 	import MethodColumns from './MethodColumns.svelte';
@@ -23,7 +24,6 @@
 	source={section.source}
 	animatePanel={false}
 	progressMode="enter"
-	panelAlign="start"
 >
 	{#snippet decor()}
 		<div class="flourish flourish--tl">
@@ -61,7 +61,7 @@
 				<h2 class="methods-slide__headline">{section.headline}</h2>
 			{/if}
 			{#if section.body}
-				<p class="methods-slide__body lead">{section.body}</p>
+				<p class="methods-slide__body lead"><RichText text={section.body} /></p>
 			{/if}
 		</div>
 

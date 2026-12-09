@@ -3,7 +3,6 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import {
 		SURVEY_HEADER_BODY_AT,
 		SURVEY_HEADER_BODY_SPAN
@@ -21,11 +20,6 @@
 		surveyTitle?: string;
 	} = $props();
 
-	const BODY_MARKS: MarkSpec[] = [
-		{ phrase: 'one of three StoryCorps stories', tone: 'bold' },
-		{ phrase: 'control video.', tone: 'bold' }
-	];
-
 	const REVEAL_AT = SURVEY_HEADER_BODY_AT;
 	const REVEAL_SPAN = SURVEY_HEADER_BODY_SPAN;
 	const revealBodyAt = REVEAL_AT;
@@ -35,12 +29,15 @@
 	const BOTTOM_PAD_PX = 16;
 	const MIN_FRAME_H_PX = 72;
 
+	/** Matches ExperimentCards `grid-template-columns: repeat(2, …)` at max-width 960px. */
+	const GRID_2COL_MQ = '(max-width: 960px)';
+
 	/**
-	 * Narrow pin: shrink frame max-width so header + copy + 2×2 cards fit in the
-	 * sticky viewport with a little bottom padding.
+	 * Pin at 2×2 grid sizes: shrink frame height/width so header + copy + 2×2 cards
+	 * fit in the sticky viewport with a little bottom padding (tablet + mobile).
 	 */
 	const bindViewportFit: Attachment<HTMLElement> = (node) => {
-		const narrowMq = window.matchMedia('(max-width: 720px)');
+		const twoByTwoMq = window.matchMedia(GRID_2COL_MQ);
 		let raf = 0;
 
 		const navPx = () => {
@@ -53,7 +50,7 @@
 
 		const fit = () => {
 			raf = 0;
-			if (!narrowMq.matches) {
+			if (!twoByTwoMq.matches) {
 				node.style.removeProperty('--experiment-frame-max');
 				node.style.removeProperty('--experiment-frame-h');
 				return;
@@ -118,13 +115,13 @@
 
 		schedule();
 		window.addEventListener('resize', schedule);
-		narrowMq.addEventListener('change', schedule);
+		twoByTwoMq.addEventListener('change', schedule);
 		const ro = new ResizeObserver(schedule);
 		ro.observe(node);
 		return () => {
 			if (raf) cancelAnimationFrame(raf);
 			window.removeEventListener('resize', schedule);
-			narrowMq.removeEventListener('change', schedule);
+			twoByTwoMq.removeEventListener('change', schedule);
 			ro.disconnect();
 		};
 	};
@@ -154,7 +151,7 @@
 
 		{#if section.body}
 			<p class="experiment__body lead">
-				<RichText text={section.body} marks={BODY_MARKS} />
+				<RichText text={section.body} />
 			</p>
 		{/if}
 

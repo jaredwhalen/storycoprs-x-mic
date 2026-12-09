@@ -4,15 +4,8 @@
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import StatCallout from '#lib/components/shared/StatCallout.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import { type MarkSpec } from '#lib/content/rich.ts';
 
 	let { section, height, divider }: SlideProps = $props();
-
-	const PARTS_MARKS: MarkSpec[] = [
-		{ phrase: 'a sense of shared responsibility', tone: 'charcoal' },
-		{ phrase: 'opportunities to meet', tone: 'oxblood' },
-		{ phrase: 'feeling part of a community', tone: 'olive' }
-	];
 
 	/**
 	 * Enter-mode `--p` is already ~0.4–0.6 when the slide pins.
@@ -23,8 +16,9 @@
 	const revealLeadAt = REVEAL_AT;
 	const revealFirstAt = REVEAL_AT + 0.06;
 	const revealSecondAt = REVEAL_AT + 0.12;
-	const revealSquiggleFrom = REVEAL_AT + 0.08;
-	const revealSquiggleTo = REVEAL_AT + 0.38;
+	/* Divider sits under the stats — draw once the pin has entered view. */
+	const revealSquiggleFrom = 0.55;
+	const revealSquiggleTo = 0.78;
 </script>
 
 <SectionShell
@@ -44,7 +38,7 @@
 		style:--reveal-second-at={revealSecondAt}
 	>
 		<p class="parts__lead lead">
-			<RichText text={section.body} marks={PARTS_MARKS} />
+			<RichText text={section.body} />
 		</p>
 
 		<div class="parts__stats">

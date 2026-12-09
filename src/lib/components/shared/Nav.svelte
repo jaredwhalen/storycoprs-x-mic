@@ -1,10 +1,14 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { Home } from '@lucide/svelte';
 	import { appPath, assetUrl } from '#lib/paths.ts';
 	import type { SiteCopy } from '#lib/content/types.ts';
 
 	let { nav }: { nav?: SiteCopy['nav'] } = $props();
 
+	const isVideosRoute = $derived(page.route.id === '/videos');
 	const watchLabel = $derived(nav?.watch_label ?? 'Watch the videos');
+	const homeLabel = $derived(nav?.home_label ?? 'Back to the report');
 	const downloadLabel = $derived(nav?.download_label ?? 'Download the report');
 
 	const STORYCORPS_URL = 'https://storycorps.org/';
@@ -53,14 +57,26 @@
 					<img src={assetUrl('/media/figma/nav/icon-download.svg')} width="24" height="24" alt="" />
 					<span class="nav__label">{downloadLabel}</span>
 				</a>
-				<a
-					class="nav__btn nav__btn--watch"
-					href={appPath('/videos')}
-					style:--btn-bg="url({assetUrl('/media/figma/nav/btn-watch.svg')})"
-				>
-					<img src={assetUrl('/media/figma/nav/icon-play.svg')} width="24" height="24" alt="" />
-					<span class="nav__label">{watchLabel}</span>
-				</a>
+				{#if isVideosRoute}
+					<a
+						class="nav__btn nav__btn--watch"
+						href={appPath('/')}
+						aria-label={homeLabel}
+						style:--btn-bg="url({assetUrl('/media/figma/nav/btn-watch.svg')})"
+					>
+						<Home class="nav__icon" size={24} aria-hidden="true" />
+						<span class="nav__label">{homeLabel}</span>
+					</a>
+				{:else}
+					<a
+						class="nav__btn nav__btn--watch"
+						href={appPath('/videos')}
+						style:--btn-bg="url({assetUrl('/media/figma/nav/btn-watch.svg')})"
+					>
+						<img src={assetUrl('/media/figma/nav/icon-play.svg')} width="24" height="24" alt="" />
+						<span class="nav__label">{watchLabel}</span>
+					</a>
+				{/if}
 			</nav>
 		</div>
 	</header>
@@ -197,7 +213,8 @@
 		transform: translateY(-1px);
 	}
 
-	.nav__btn img {
+	.nav__btn img,
+	.nav__btn :global(.nav__icon) {
 		width: 1.5rem;
 		height: 1.5rem;
 		flex: none;

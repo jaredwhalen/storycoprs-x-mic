@@ -160,3 +160,26 @@ export function mostVisibleStage(vh: number): HTMLElement | null {
 	if (!best || bestVisible < vh * 0.12) return null;
 	return best;
 }
+
+/**
+ * Debug / inspection helper: same focus-line logic as FixedSource, but over
+ * every `.stage` (not just `.shell[data-source]`).
+ */
+export function activeStageByFocusLine(vh: number): HTMLElement | null {
+	if (typeof document === 'undefined' || vh <= 0) return null;
+
+	const stages = document.querySelectorAll<HTMLElement>('.stage');
+	const focusY = vh * 0.72;
+	let best: HTMLElement | null = null;
+
+	for (const el of stages) {
+		const pin = el.querySelector<HTMLElement>('.stage__pin') ?? el;
+		const r = pin.getBoundingClientRect();
+		if (r.top <= focusY && r.bottom > vh * 0.12) {
+			best = el;
+		}
+	}
+
+	if (best) return best;
+	return mostVisibleStage(vh);
+}

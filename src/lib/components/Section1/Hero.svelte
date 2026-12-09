@@ -3,7 +3,6 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import ScrollyStage from '#lib/components/shared/ScrollyStage.svelte';
 	import type { HeroMedia, SlideProps } from '#lib/components/shared/slide.ts';
-	import { type MarkSpec } from '#lib/content/rich.ts';
 
 	let {
 		section,
@@ -12,18 +11,6 @@
 	}: SlideProps & {
 		media: HeroMedia;
 	} = $props();
-
-	/** Bold whatever count the copy states ("37 videos") so it tracks `copy.aml`. */
-	const videoCountPhrase = $derived(section.body?.match(/\b\d+\s+videos\b/i)?.[0] ?? '37 videos');
-
-	const HERO_MARKS: MarkSpec[] = $derived([
-		{ phrase: videoCountPhrase, tone: 'bold' },
-		{
-			phrase:
-				'help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.',
-			tone: 'bold'
-		}
-	]);
 
 	/** Match `.hero__fade` duration so copy/squiggles start after the veil clears. */
 	const VEIL_DUR = 1.3;
@@ -50,12 +37,12 @@
 			<h1 class="hero__title">{section.headline}</h1>
 			{#if section.body}
 				<p class="hero__body hero__body--first">
-					<RichText text={section.body} marks={HERO_MARKS} />
+					<RichText text={section.body} />
 				</p>
 			{/if}
 			{#if section.dek}
 				<p class="hero__body hero__body--second">
-					<RichText text={section.dek} marks={HERO_MARKS} />
+					<RichText text={section.dek} />
 				</p>
 			{/if}
 		</div>

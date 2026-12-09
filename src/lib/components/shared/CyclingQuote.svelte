@@ -480,6 +480,12 @@
 			padding: 1.85rem 0.35rem 1.65rem 0.1rem;
 		}
 
+		/* Nudge the open mark slightly off the copy. */
+		.cycling-quote--corner :global(.bubble__marks--open) {
+			top: -0.15rem;
+			left: -0.2rem;
+		}
+
 		.cycling-quote--corner :global(.bubble--underline .bubble__outline) {
 			height: 2rem;
 		}

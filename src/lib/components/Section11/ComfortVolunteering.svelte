@@ -4,15 +4,7 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import { numberMarks, type MarkSpec } from '#lib/content/rich.ts';
-
 	let { section, height, divider }: SlideProps = $props();
-
-	const BODY_MARKS = $derived.by((): MarkSpec[] => [
-		{ phrase: 'Walls', tone: 'bold' },
-		{ phrase: 'Jelks & Drew', tone: 'olive' },
-		...numberMarks(section.body)
-	]);
 
 	const REVEAL_AT = 0.36;
 	const REVEAL_SPAN = 0.16;
@@ -46,7 +38,7 @@
 
 		{#if section.body}
 			<p class="comfort__body lead">
-				<RichText text={section.body} marks={BODY_MARKS} />
+				<RichText text={section.body} />
 			</p>
 		{/if}
 
@@ -56,7 +48,6 @@
 				label={section.chart_label}
 				bars={section.bars}
 				avatars
-				quotedTitle
 			/>
 		</div>
 	</div>
@@ -99,7 +90,7 @@
 		font-weight: var(--fw-bold);
 	}
 
-	.comfort__body :global(.mark--bold) {
+	.comfort__body :global(strong) {
 		font-weight: var(--fw-bold);
 	}
 

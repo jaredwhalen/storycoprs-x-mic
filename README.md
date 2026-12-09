@@ -32,7 +32,13 @@ Site copy is authored in ArchieML and loaded at build time from `src/content/cop
 
 **Source of truth:** [StoryCorps × More in Common — web copy (Google Doc)](https://docs.google.com/document/d/1Y8958c-axEqEOVjDJdRsMdWQqbgJsOw6K5MGqMSVizE/edit?usp=sharing)
 
-After editing the doc, sync the local fixture (`src/content/copy.aml`) so builds stay up to date. Optional env vars for a live fetch are documented in `.env.example` (`COPY_GOOGLE_DOC_ID`, `COPY_PUBLISHED_URL`).
+Sync the local fixture after editing the doc (doc must be shared as “Anyone with the link can view”):
+
+```sh
+npm run gdoc
+```
+
+That runs `tasks/fetch-google.js` using `google.config.js` and writes `src/content/copy.aml`.
 
 ## Project layout
 

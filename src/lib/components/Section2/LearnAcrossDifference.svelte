@@ -3,12 +3,9 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import { bindCountUp, parseStatValue } from '#lib/countUp.ts';
 
 	let { section, height }: SlideProps = $props();
-
-	const LABEL_MARKS: MarkSpec[] = [{ phrase: 'with people different from them.', tone: 'bold' }];
 
 	/** `--p` threshold where enter reveals begin. */
 	const REVEAL_AT = 0.4;
@@ -18,8 +15,9 @@
 	const revealLabelAt = REVEAL_AT + 0.05;
 	const revealBodyAt = REVEAL_AT + 0.1;
 	const revealRedSquiggleTo = REVEAL_AT + REVEAL_SPAN;
-	const revealOliveSquiggleFrom = REVEAL_AT + 0.05;
-	const revealOliveSquiggleTo = REVEAL_AT + 0.3;
+	/* Bottom flourish: draw after enter has brought the pin into view. */
+	const revealOliveSquiggleFrom = 0.55;
+	const revealOliveSquiggleTo = 0.78;
 
 	const statValue = $derived(section.stat_value ?? '');
 	let animated = $state('');
@@ -90,12 +88,12 @@
 		{/if}
 		{#if section.stat_label}
 			<p class="stat-slide__label">
-				<RichText text={section.stat_label} marks={LABEL_MARKS} />
+				<RichText text={section.stat_label} />
 			</p>
 		{/if}
 		{#if section.body}
 			<p class="stat-slide__body">
-				<span class="highlight-lines">{section.body}</span>
+				<span class="highlight-lines"><RichText text={section.body} /></span>
 			</p>
 		{/if}
 	</div>

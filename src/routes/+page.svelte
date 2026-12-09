@@ -3,6 +3,7 @@
 	import Footer from '#lib/components/shared/Footer.svelte';
 	import Nav from '#lib/components/shared/Nav.svelte';
 	import FixedSource from '#lib/components/shared/FixedSource.svelte';
+	import SectionDebug from '#lib/components/shared/SectionDebug.svelte';
 	import ExperimentChartBridge from '#lib/components/shared/ExperimentChartBridge.svelte';
 	import SquiggleDivider from '#lib/components/shared/SquiggleDivider.svelte';
 	import SurveyHeader from '#lib/components/shared/SurveyHeader.svelte';
@@ -72,6 +73,7 @@
 
 <Nav nav={copy.nav} />
 <FixedSource />
+<SectionDebug />
 <TypologyFocusBridge />
 <SurveyHeader title={surveyTitle} />
 <ExperimentChartBridge />

@@ -65,7 +65,7 @@
 			"squiggleBefore": true,
 			"squiggle": { "variant": "wave", "tone": "charcoal" },
 			"stage": {
-				"height": "240svh",
+				"height": "160svh",
 				"mode": "flow"
 			}
 		},

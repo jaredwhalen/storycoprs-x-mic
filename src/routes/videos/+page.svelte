@@ -7,7 +7,6 @@
 	import Nav from '#lib/components/shared/Nav.svelte';
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import VideoModal from '#lib/components/shared/VideoModal.svelte';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import { EXPERIMENT_FRAMES, type ExperimentFrame } from '#lib/experimentFrames.ts';
 	import { EXPERIMENT_CARD_IDS, experimentCardObjectPosition } from '#lib/experimentMedia.ts';
 	import { appPath, assetUrl, videoSharePath } from '#lib/paths.ts';
@@ -23,13 +22,6 @@
 	const headline = $derived(copyPage.headline ?? 'Watch the stories');
 	const body1 = $derived((copyPage.body_1 ?? '').replaceAll('{count}', String(count)));
 	const body2 = $derived(copyPage.body_2 ?? '');
-
-	const BODY_MARKS = $derived<MarkSpec[]>([
-		{ phrase: `${count} videos`, tone: 'bold' },
-		{ phrase: 'everyday acts of service', tone: 'bold' },
-		{ phrase: 'unexpected connections', tone: 'bold' },
-		{ phrase: 'Browse the collection below', tone: 'bold' }
-	]);
 
 	const objectPosition = experimentCardObjectPosition();
 
@@ -152,12 +144,12 @@
 			<h1>{headline}</h1>
 			{#if body1}
 				<p class="intro__body">
-					<RichText text={body1} marks={BODY_MARKS} />
+					<RichText text={body1} />
 				</p>
 			{/if}
 			{#if body2}
 				<p class="intro__body">
-					<RichText text={body2} marks={BODY_MARKS} />
+					<RichText text={body2} />
 				</p>
 			{/if}
 		</header>

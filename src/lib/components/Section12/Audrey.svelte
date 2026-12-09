@@ -4,15 +4,10 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import { assetUrl } from '#lib/paths.ts';
 	import type { QuoteFrameId } from '#lib/quoteFrames.ts';
 
 	let { section, height }: SlideProps = $props();
-
-	const HEAD_MARKS: MarkSpec[] = [
-		{ phrase: 'could begin with something small and familiar.', tone: 'bold' }
-	];
 
 	/** Underlined featured center, then open / close support bubbles. */
 	const FRAMES: QuoteFrameId[] = ['underlined', 'organic', 'rounded'];
@@ -41,7 +36,7 @@
 
 		<div class="audrey__lockup">
 			<p class="audrey__dek lead">
-				<RichText text={section.headline} marks={HEAD_MARKS} />
+				<RichText text={section.headline} />
 			</p>
 			<svg
 				class="audrey__photo"

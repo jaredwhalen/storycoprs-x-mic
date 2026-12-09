@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
+	import RichText from '#lib/components/shared/RichText.svelte';
 	import type { Column } from '#lib/content/types.ts';
 
 	let {
@@ -71,7 +72,7 @@
 			>
 				{column.title}
 			</h3>
-			<p class="method__body">{column.body}</p>
+			<p class="method__body"><RichText text={column.body} /></p>
 		</li>
 	{/each}
 </ul>

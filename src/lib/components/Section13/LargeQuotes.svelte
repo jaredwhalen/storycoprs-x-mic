@@ -3,14 +3,9 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import type { QuoteFrameId } from '#lib/quoteFrames.ts';
 
 	let { section, height }: SlideProps = $props();
-
-	const HEAD_MARKS: MarkSpec[] = [
-		{ phrase: 'appreciating stories that showed people helping one another.', tone: 'bold' }
-	];
 
 	/** Open marks on the left bubble; closing marks on the right. */
 	const FRAMES: QuoteFrameId[] = ['organic', 'rounded'];
@@ -26,7 +21,7 @@
 >
 	<div class="large">
 		<p class="large__dek lead">
-			<RichText text={section.headline} marks={HEAD_MARKS} />
+			<RichText text={section.headline} />
 		</p>
 
 		<div class="large__quotes">

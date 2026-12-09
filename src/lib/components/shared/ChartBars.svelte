@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Bar } from '#lib/content/types.ts';
 	import RichText from '#lib/components/shared/RichText.svelte';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import {
 		EXPERIMENT_AVATAR_OBJECT_FIT,
 		EXPERIMENT_RING_COLORS,
@@ -27,8 +26,6 @@
 		unit = '%',
 		/** Circular stills that morph in from Section 8 video cards. */
 		avatars = false,
-		/** Wrap the title in typographic quotes (survey statement charts). */
-		quotedTitle = false,
 		/**
 		 * Cream-slide chart: no white card, taller bars, left-square / right-radius.
 		 */
@@ -51,18 +48,10 @@
 		/** Fallback unit when a bar does not define one. */
 		unit?: string;
 		avatars?: boolean;
-		quotedTitle?: boolean;
 		flat?: boolean;
 		scaleMax?: number;
 		replayForward?: boolean;
 	} = $props();
-
-	/** Bold any quoted phrase in the chart label. */
-	const labelMarks = $derived.by((): MarkSpec[] => {
-		if (!label) return [];
-		const found = label.match(/[“"][^”"]+[”"]/g) ?? [];
-		return found.map((phrase) => ({ phrase, tone: 'bold' as const }));
-	});
 
 	const reducedMotion = new MediaQuery('(prefers-reduced-motion: reduce)');
 	let visible = $state(false);
@@ -248,7 +237,7 @@
 				<div class="chart__title-slot">
 					{#key title}
 						<p class={flat ? 'stat-title' : 'chart__title'} in:fade={{ duration: 280 }}>
-							{quotedTitle ? `“${title}”` : title}
+							{title}
 						</p>
 					{/key}
 				</div>
@@ -256,7 +245,7 @@
 			{#key label}
 				{#if label}
 					<p class="chart__label" in:fade={{ duration: 280 }}>
-						<RichText text={label} marks={labelMarks} />
+						<RichText text={label} />
 					</p>
 				{/if}
 			{/key}
@@ -382,7 +371,7 @@
 		font-size: 0.8125rem;
 	}
 
-	.chart__label :global(.mark--bold) {
+	.chart__label :global(strong) {
 		font-weight: var(--fw-semibold);
 		font-style: italic;
 		color: var(--color-charcoal);

@@ -4,14 +4,9 @@
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import TypologyChip from '#lib/components/shared/TypologyChip.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import { assetUrl } from '#lib/paths.ts';
 
 	let { section, height }: SlideProps = $props();
-
-	const BODY_MARKS: MarkSpec[] = [
-		{ phrase: 'as a way to build meaningful connections across differences', tone: 'bold' }
-	];
 </script>
 
 <SectionShell
@@ -33,7 +28,7 @@
 		<div class="focus__intro">
 			<div class="focus__split">
 				<p class="focus__body lead">
-					<RichText text={section.body} marks={BODY_MARKS} />
+					<RichText text={section.body} />
 				</p>
 				{#if section.background}
 					<img

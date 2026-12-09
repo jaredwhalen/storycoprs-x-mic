@@ -5,15 +5,7 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
-
 	let { section, height }: SlideProps = $props();
-
-	const BODY_MARKS: MarkSpec[] = [
-		{ phrase: '0.17% YouTube click-through rate', tone: 'bold' },
-		{ phrase: '0.12% nationally', tone: 'bold' },
-		{ phrase: '40% higher.', tone: 'bold' }
-	];
 
 	const REVEAL_AT = 0.36;
 	const REVEAL_SPAN = 0.16;
@@ -55,7 +47,7 @@
 		style:--reveal-chart-at={revealChartAt}
 	>
 		<p class="ctr__dek lead">
-			<RichText text={section.body} marks={BODY_MARKS} />
+			<RichText text={section.body} />
 		</p>
 
 		<div class="ctr__chart">

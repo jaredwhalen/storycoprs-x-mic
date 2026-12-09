@@ -4,7 +4,6 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import TypologyCards from './TypologyCards.svelte';
 
 	let { section, height }: SlideProps = $props();
@@ -17,13 +16,11 @@
 	const revealPromptAt = REVEAL_AT + 0.06;
 	const revealCardsAt = REVEAL_AT + 0.1;
 	const revealRedTo = REVEAL_AT + REVEAL_SPAN;
-	const revealOliveFrom = REVEAL_AT + 0.05;
-	const revealOliveTo = REVEAL_AT + 0.3;
+	/* Bottom-right flourish: start once the pin is mostly on screen. */
+	const revealOliveFrom = 0.55;
+	const revealOliveTo = 0.78;
 
 	const PROMPT = 'Select a card to explore each approach.';
-	const LEAD_MARKS: MarkSpec[] = [
-		{ phrase: 'six approaches to connecting across differences', tone: 'bold' }
-	];
 
 	const lead = $derived.by(() => {
 		const body = section.body?.trim() ?? '';
@@ -73,7 +70,7 @@
 	>
 		<div class="typology__copy">
 			<p class="typology__lead">
-				<RichText text={lead} marks={LEAD_MARKS} />
+				<RichText text={lead} />
 			</p>
 			<p class="typology__prompt">
 				<ClickIcon class="typology__click" />

@@ -3,12 +3,9 @@
 	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 	import RegionalPicker from './RegionalPicker.svelte';
 
 	let { section, height, divider }: SlideProps = $props();
-
-	const BODY_MARKS: MarkSpec[] = [{ phrase: '14 stories on Meta and YouTube', tone: 'bold' }];
 
 	/** Enter reveals — timing aligned with Section 8 experiment cards. */
 	const REVEAL_AT = 0.36;
@@ -53,7 +50,7 @@
 		style:--reveal-card-step={revealCardStep}
 	>
 		<p class="markets__intro lead">
-			<RichText text={section.body} marks={BODY_MARKS} />
+			<RichText text={section.body} />
 		</p>
 
 		<RegionalPicker markets={section.markets} stagger />

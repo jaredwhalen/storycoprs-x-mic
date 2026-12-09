@@ -10,10 +10,15 @@ export type Segment = {
 	tone?: MarkTone;
 };
 
+/** True when copy contains HTML tags (e.g. `<strong>`, `<em>`, `<a href>`, `<br>`, `</p>`). */
+export function containsHtml(text: string | undefined): boolean {
+	return !!text && /<\/?[a-z][a-z0-9-]*(?:\s[^<>]*)?\/?>/i.test(text);
+}
+
 /**
  * Split copy into plain / emphasized segments by matching known phrases (case-insensitive,
- * first occurrence each). Lets us keep ArchieML copy as plain strings while still rendering
- * bold spans and rectangular highlight marks without `{@html}`.
+ * first occurrence each). Prefer authoring `<strong>` / `<mark class="mark mark--…">` in
+ * ArchieML so copy edits stay in sync; use phrase marks only for legacy plain strings.
  */
 export function segmentText(text: string | undefined, marks: MarkSpec[] = []): Segment[] {
 	if (!text) return [];
@@ -51,11 +56,4 @@ export function splitAttribution(attribution: string | undefined): {
 	if (!attribution) return { who: '', segment: '' };
 	const [who, segment] = attribution.split('·').map((part) => part.trim());
 	return { who: who ?? '', segment: segment ?? '' };
-}
-
-/** Bold the figures in a sentence ("68%", "13-percentage-point", "0.17%") without touching copy. */
-export function numberMarks(text: string | undefined): MarkSpec[] {
-	if (!text) return [];
-	const found = text.match(/\d[\d,.]*(?:%|-percentage-point)/g) ?? [];
-	return [...new Set(found)].map((phrase) => ({ phrase, tone: 'bold' as const }));
 }

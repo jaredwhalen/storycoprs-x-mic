@@ -6,7 +6,6 @@
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
 	import type { Section } from '#lib/content/types.ts';
-	import { numberMarks, type MarkSpec } from '#lib/content/rich.ts';
 	import { experimentBridge } from '#lib/experimentBridge.svelte.ts';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { fade } from 'svelte/transition';
@@ -77,19 +76,6 @@
 		return top || 1;
 	});
 
-	const BODY_MARKS = $derived.by((): MarkSpec[] => {
-		const marks: MarkSpec[] = [...numberMarks(active.body)];
-		if (active.slug === 'comfort-volunteering') {
-			marks.unshift(
-				{ phrase: 'Walls', tone: 'bold' },
-				{ phrase: 'Jelks & Drew', tone: 'olive' }
-			);
-		} else {
-			marks.unshift({ phrase: 'Griffin', tone: 'oxblood' });
-		}
-		return marks;
-	});
-
 	/** Hide credit + corner quotes until Experiment → chart morph has finished. */
 	const bridgeDone = $derived(experimentBridge.p >= 0.995);
 </script>
@@ -136,7 +122,7 @@
 			<div class="positive__body-slot">
 				{#key active.slug}
 					<p class="positive__body lead" in:fade={{ duration: 280 }}>
-						<RichText text={active.body} marks={BODY_MARKS} />
+						<RichText text={active.body} />
 					</p>
 				{/key}
 			</div>
@@ -148,7 +134,6 @@
 				label={active.chart_label}
 				bars={active.bars}
 				avatars
-				quotedTitle
 				scaleMax={chartScaleMax}
 			/>
 		</div>
@@ -215,7 +200,7 @@
 		font-weight: var(--fw-bold);
 	}
 
-	.positive__body :global(.mark--bold) {
+	.positive__body :global(strong) {
 		font-weight: var(--fw-bold);
 	}
 

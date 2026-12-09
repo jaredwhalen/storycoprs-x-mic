@@ -4,13 +4,8 @@
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import StatCallout from '#lib/components/shared/StatCallout.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
-	import type { MarkSpec } from '#lib/content/rich.ts';
 
 	let { section, height, divider }: SlideProps = $props();
-
-	const BODY_MARKS: MarkSpec[] = [
-		{ phrase: 'in connecting across differences.', tone: 'bold' }
-	];
 
 	/** Match Section 5 enter timing so fades/draws read on approach. */
 	const REVEAL_AT = 0.35;
@@ -20,6 +15,9 @@
 	const revealStatsAt = REVEAL_AT + 0.08;
 	const revealSquiggleFrom = REVEAL_AT + 0.05;
 	const revealSquiggleTo = REVEAL_AT + 0.36;
+	/* Bottom-right flourish: draw after enter has settled the pin. */
+	const revealLowerSquiggleFrom = 0.55;
+	const revealLowerSquiggleTo = 0.78;
 </script>
 
 <SectionShell
@@ -48,8 +46,8 @@
 				shape="belongBr"
 				stroke="#5D6844"
 				width="clamp(14rem, 30vw, 23rem)"
-				from={revealSquiggleFrom}
-				to={revealSquiggleTo}
+				from={revealLowerSquiggleFrom}
+				to={revealLowerSquiggleTo}
 			/>
 		</div>
 	{/snippet}
@@ -62,7 +60,7 @@
 		style:--reveal-stats-at={revealStatsAt}
 	>
 		<p class="belong__lead lead">
-			<RichText text={section.body} marks={BODY_MARKS} />
+			<RichText text={section.body} />
 		</p>
 
 		{#if section.headline}

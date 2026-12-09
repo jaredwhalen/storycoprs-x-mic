@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RichText from '#lib/components/shared/RichText.svelte';
 	import SectionShell from '#lib/components/shared/SectionShell.svelte';
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
 	import { assetUrl } from '#lib/paths.ts';
@@ -135,10 +136,10 @@
 					<h2 class="close__headline">{section.headline}</h2>
 				{/if}
 				{#if section.body}
-					<p class="close__body">{section.body}</p>
+					<p class="close__body"><RichText text={section.body} /></p>
 				{/if}
 				{#if section.dek}
-					<p class="close__body">{section.dek}</p>
+					<p class="close__body"><RichText text={section.dek} /></p>
 				{/if}
 				{#if section.cta_label}
 					<a

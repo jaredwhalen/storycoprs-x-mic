@@ -90,6 +90,7 @@ export type SiteCopy = {
 	nav?: {
 		watch_label?: string;
 		watch_href?: string;
+		home_label?: string;
 		download_label?: string;
 		download_href?: string;
 	};
