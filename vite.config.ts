@@ -25,7 +25,13 @@ export default defineConfig({
 				strict: true
 			}),
 			paths: {
-				base
+				base,
+				/*
+				 * Absolute (base-prefixed) asset URLs. Relative ones break when used in
+				 * CSS `url()` via custom properties — browsers resolve them against the
+				 * stylesheet (`_app/immutable/assets/…`), not the page.
+				 */
+				relative: false
 			}
 		})
 	],
