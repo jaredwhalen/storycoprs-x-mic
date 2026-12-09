@@ -45,6 +45,7 @@
 
 	/* Layout */
 	--nav-height: 5rem;
+	--progress-height: 0.25rem;
 	--frame-max: 90rem; /* 1440 */
 	--column: 46.875rem; /* 750 */
 	--wide: 68rem;

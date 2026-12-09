@@ -2,6 +2,7 @@
 	import type { DecorName } from '#lib/components/shared/Decor.svelte';
 	import Footer from '#lib/components/shared/Footer.svelte';
 	import Nav from '#lib/components/shared/Nav.svelte';
+	import StoryProgressBar from '#lib/components/shared/StoryProgressBar.svelte';
 	import FixedSource from '#lib/components/shared/FixedSource.svelte';
 	import SectionDebug from '#lib/components/shared/SectionDebug.svelte';
 	import ExperimentChartBridge from '#lib/components/shared/ExperimentChartBridge.svelte';
@@ -81,34 +82,52 @@
 <main>
 	{#each sections as section (section.id ?? section.slug)}
 		{@const slug = section.slug}
-		{@const divider = slug ? DIVIDER_BEFORE[slug] : undefined}
 		{@const resolved = resolveSectionLayout(data.layout, section)}
 		{@const height = resolved.stage.height}
-		{@const Slide = slug && DIRECT_SLIDES.has(slug) ? undefined : slideFor(section)}
-		{@const squiggleIndex = slug ? dividerIndexBySlug.get(slug) : undefined}
 
-		{#if slug && FOLDED_SLIDES.has(slug)}
-			<!-- Content rendered inside PositiveDifference. -->
-		{:else}
-			{#if resolved.squiggleBefore && squiggleIndex != null}
-				<SquiggleDivider
-					index={squiggleIndex}
-					variant={resolved.squiggle.variant}
-					tone={resolved.squiggle.tone}
-				/>
-			{/if}
-
-			{#if slug === 'hero'}
-				<Hero {section} {height} media={heroMedia} />
-			{:else if slug === 'experiment-setup'}
-				<ExperimentSetup {section} {height} {divider} />
-			{:else if slug === 'positive-difference'}
-				<PositiveDifference {section} steps={surveySteps} {height} {divider} />
-			{:else if Slide}
-				<Slide {section} {height} {divider} />
-			{/if}
+		{#if slug === 'hero'}
+			<Hero {section} {height} media={heroMedia} />
 		{/if}
 	{/each}
+
+	<div class="story-progress-region">
+		<StoryProgressBar />
+
+		{#each sections as section (section.id ?? section.slug)}
+			{@const slug = section.slug}
+			{@const divider = slug ? DIVIDER_BEFORE[slug] : undefined}
+			{@const resolved = resolveSectionLayout(data.layout, section)}
+			{@const height = resolved.stage.height}
+			{@const Slide = slug && DIRECT_SLIDES.has(slug) ? undefined : slideFor(section)}
+			{@const squiggleIndex = slug ? dividerIndexBySlug.get(slug) : undefined}
+
+			{#if slug === 'hero' || (slug && FOLDED_SLIDES.has(slug))}
+				<!-- Hero above; folded beats live in PositiveDifference. -->
+			{:else}
+				{#if resolved.squiggleBefore && squiggleIndex != null}
+					<SquiggleDivider
+						index={squiggleIndex}
+						variant={resolved.squiggle.variant}
+						tone={resolved.squiggle.tone}
+					/>
+				{/if}
+
+				{#if slug === 'experiment-setup'}
+					<ExperimentSetup {section} {height} {divider} />
+				{:else if slug === 'positive-difference'}
+					<PositiveDifference {section} steps={surveySteps} {height} {divider} />
+				{:else if Slide}
+					<Slide {section} {height} {divider} />
+				{/if}
+			{/if}
+		{/each}
+	</div>
 </main>
 
 <Footer />
+
+<style>
+	.story-progress-region {
+		position: relative;
+	}
+</style>

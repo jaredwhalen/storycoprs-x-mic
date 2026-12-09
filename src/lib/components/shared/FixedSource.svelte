@@ -30,7 +30,8 @@
 	function activeSource(vh: number): Active {
 		if (typeof document === 'undefined' || vh <= 0) return EMPTY;
 
-		const stages = document.querySelectorAll<HTMLElement>('.shell[data-source]');
+		/* All stages — including slides with no credit — so empty sources clear the chip. */
+		const stages = document.querySelectorAll<HTMLElement>('.stage');
 		/*
 		 * Prefer the deepest stage whose top has crossed a mid-viewport focus
 		 * line. Area-based “most visible” keeps a tall pinned slide’s credit

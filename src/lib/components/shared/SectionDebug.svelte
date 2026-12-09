@@ -2,25 +2,15 @@
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
-	import { activeStageByFocusLine } from '#lib/cornerOverlap.ts';
+	import { activeLogicalSection } from '#lib/storySections.ts';
 
 	const enabled = $derived(browser && page.url.searchParams.has('debug'));
 
-	type Info = { id: string; progress: string | null; index: number; total: number };
-
-	const info = $derived.by((): Info | null => {
+	const info = $derived.by(() => {
 		if (!enabled) return null;
 		void scrollY.current;
 		const vh = innerHeight.current ?? 0;
-		const el = activeStageByFocusLine(vh);
-		if (!el) return null;
-		const stages = [...document.querySelectorAll<HTMLElement>('.stage')];
-		return {
-			id: el.id || '(no id)',
-			progress: el.dataset.progress ?? null,
-			index: stages.indexOf(el) + 1,
-			total: stages.length
-		};
+		return vh > 0 ? activeLogicalSection(vh) : null;
 	});
 </script>
 
@@ -33,9 +23,15 @@
 				{info.id}
 			</span>
 			<span class="section-debug__row">
-				<span class="section-debug__key">stage</span>
+				<span class="section-debug__key">section</span>
 				{info.index}/{info.total}
 			</span>
+			{#if info.stageId !== info.id}
+				<span class="section-debug__row">
+					<span class="section-debug__key">stage</span>
+					{info.stageId}
+				</span>
+			{/if}
 			{#if info.progress != null}
 				<span class="section-debug__row">
 					<span class="section-debug__key">progress</span>
@@ -43,7 +39,7 @@
 				</span>
 			{/if}
 		{:else}
-			<span class="section-debug__row">no active stage</span>
+			<span class="section-debug__row">no active section</span>
 		{/if}
 	</div>
 {/if}

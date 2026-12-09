@@ -30,8 +30,11 @@ body {
 	/* No overflow on body/html — it makes position:fixed nav scroll/clip on iOS. */
 }
 
-/* Sideways overflow from scrub transforms lives under main, not around the nav. */
-main {
+/*
+ * Sideways overflow from scrub transforms — clip on stages, not on `main` or
+ * `.story-progress-region`, so the sticky progress bar can pin to the viewport.
+ */
+.stage {
 	overflow-x: clip;
 }
 

@@ -7,6 +7,7 @@
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
 	import type { Section } from '#lib/content/types.ts';
 	import { experimentBridge } from '#lib/experimentBridge.svelte.ts';
+	import { surveyChartBeatIndex } from '#lib/surveyChartBeats.ts';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { fade } from 'svelte/transition';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
@@ -32,12 +33,6 @@
 
 	const beats = $derived([section, ...steps].filter((s): s is Section => !!s?.slug));
 
-	/**
-	 * Enter-mode progress thresholds to advance beats after the chart has landed.
-	 * Tuned for three beats on the combined sticky stage.
-	 */
-	const BEAT_THRESHOLDS = [0.48, 0.7];
-
 	const progress = $derived.by(() => {
 		void scrollY.current;
 		const vh = innerHeight.current;
@@ -52,16 +47,7 @@
 		return Math.min(1, Math.max(0, traveled / total));
 	});
 
-	const beatIndex = $derived.by(() => {
-		const n = beats.length;
-		if (n <= 1) return 0;
-		const limits = BEAT_THRESHOLDS.slice(0, n - 1);
-		let i = 0;
-		for (let t = 0; t < limits.length; t++) {
-			if (progress >= limits[t]!) i = t + 1;
-		}
-		return i;
-	});
+	const beatIndex = $derived(surveyChartBeatIndex(progress));
 
 	const active = $derived(beats[beatIndex] ?? section);
 
