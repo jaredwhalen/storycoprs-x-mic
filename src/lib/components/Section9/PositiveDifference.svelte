@@ -7,6 +7,7 @@
 	import type { SlideProps } from '#lib/components/shared/slide.ts';
 	import type { Section } from '#lib/content/types.ts';
 	import { numberMarks, type MarkSpec } from '#lib/content/rich.ts';
+	import { experimentBridge } from '#lib/experimentBridge.svelte.ts';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { fade } from 'svelte/transition';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
@@ -88,6 +89,9 @@
 		}
 		return marks;
 	});
+
+	/** Hide credit + corner quotes until Experiment → chart morph has finished. */
+	const bridgeDone = $derived(experimentBridge.p >= 0.995);
 </script>
 
 <SectionShell
@@ -95,7 +99,7 @@
 	{height}
 	{divider}
 	width="wide"
-	source={active.source}
+	source={bridgeDone ? active.source : undefined}
 	animatePanel={false}
 	progressMode="enter"
 	narrowMode="pin"
@@ -113,7 +117,7 @@
 			/>
 		</div>
 
-		{#if active.quotes?.length}
+		{#if bridgeDone && active.quotes?.length}
 			{#key active.slug}
 				<CyclingQuote quotes={active.quotes} placement="corner" />
 			{/key}

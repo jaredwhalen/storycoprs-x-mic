@@ -6,12 +6,17 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { mostVisibleStage, overlapsMainContent } from '#lib/cornerOverlap.ts';
 
-	type Active = { text: string; light: boolean };
+	type Active = { text: string; light: boolean; stageId: string };
 
-	const EMPTY: Active = { text: '', light: false };
+	const EMPTY: Active = { text: '', light: false, stageId: '' };
 	const FADE_MS = 220;
 	const AUTO_CLOSE_MS = 4500;
 	const PANEL_ID = 'fixed-source-panel';
+
+	/** Desktop overlap → chip on experiment setup (slide 8). */
+	const OVERLAP_STAGE_IDS = new Set(['experiment-setup']);
+	/** Long survey footnotes (slides 9–11) always use the collapsed chip on desktop. */
+	const ALWAYS_CHIP_STAGE_IDS = new Set(['positive-difference']);
 
 	const reducedMotion = new MediaQuery('(prefers-reduced-motion: reduce)');
 	const isMobile = new MediaQuery('(max-width: 720px)');
@@ -26,23 +31,43 @@
 		if (typeof document === 'undefined' || vh <= 0) return EMPTY;
 
 		const stages = document.querySelectorAll<HTMLElement>('.shell[data-source]');
+		/*
+		 * Prefer the deepest stage whose top has crossed a mid-viewport focus
+		 * line. Area-based “most visible” keeps a tall pinned slide’s credit
+		 * stuck while the next flow section (e.g. Audrey) is already readable.
+		 */
+		const focusY = vh * 0.72;
 		let best: HTMLElement | null = null;
-		let bestVisible = 0;
 
 		for (const el of stages) {
 			const pin = el.querySelector('.stage__pin') ?? el;
 			const r = pin.getBoundingClientRect();
-			const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-			if (visible > bestVisible) {
-				bestVisible = visible;
+			if (r.top <= focusY && r.bottom > vh * 0.12) {
 				best = el;
 			}
 		}
 
-		if (!best || bestVisible < vh * 0.12) return EMPTY;
+		if (!best) {
+			let bestVisible = 0;
+			for (const el of stages) {
+				const pin = el.querySelector('.stage__pin') ?? el;
+				const r = pin.getBoundingClientRect();
+				const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+				if (visible > bestVisible) {
+					bestVisible = visible;
+					best = el;
+				}
+			}
+			if (!best || bestVisible < vh * 0.12) return EMPTY;
+		}
+
 		const text = best.dataset.source?.trim() ?? '';
 		if (!text) return EMPTY;
-		return { text, light: best.dataset.sourceTone === 'light' };
+		return {
+			text,
+			light: best.dataset.sourceTone === 'light',
+			stageId: best.id ?? ''
+		};
 	}
 
 	const active = $derived.by(() => {
@@ -51,7 +76,12 @@
 		return activeSource(vh);
 	});
 
-	const desktopChip = $derived(!isMobile.current && overlaps && Boolean(active.text));
+	const forceDesktopChip = $derived(ALWAYS_CHIP_STAGE_IDS.has(active.stageId));
+	const desktopChip = $derived(
+		!isMobile.current &&
+			Boolean(active.text) &&
+			(forceDesktopChip || overlaps)
+	);
 	const useChip = $derived(Boolean(isMobile.current && active.text) || desktopChip);
 	const showMobileChip = $derived(Boolean(isMobile.current && active.text));
 
@@ -77,9 +107,16 @@
 		}
 	});
 
-	/** Desktop: collapse to icon when full footnote would cover stage content. */
+	/** Start collapsed on stage / beat credit changes (esp. long 9–11 footnotes). */
 	$effect(() => {
-		if (isMobile.current || !active.text) {
+		void active.stageId;
+		void active.text;
+		expanded = false;
+	});
+
+	/** Desktop: collapse to icon when footnote would cover experiment-setup content. */
+	$effect(() => {
+		if (isMobile.current || !active.text || forceDesktopChip) {
 			overlaps = false;
 			return;
 		}
@@ -88,6 +125,12 @@
 		void innerHeight.current;
 		const vh = innerHeight.current ?? 0;
 		const host = mostVisibleStage(vh);
+		const hostId = host?.id ?? '';
+
+		if (!OVERLAP_STAGE_IDS.has(hostId)) {
+			overlaps = false;
+			return;
+		}
 
 		let cancelled = false;
 		const check = () => {
@@ -104,7 +147,12 @@
 					})
 				: null;
 		if (footprintEl) ro?.observe(footprintEl);
-		if (host) ro?.observe(host);
+		if (host) {
+			ro?.observe(host);
+			for (const chart of host.querySelectorAll<HTMLElement>('[class*="__chart"], .chart')) {
+				ro?.observe(chart);
+			}
+		}
 
 		window.addEventListener('resize', check);
 

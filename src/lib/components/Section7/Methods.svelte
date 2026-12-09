@@ -23,6 +23,7 @@
 	source={section.source}
 	animatePanel={false}
 	progressMode="enter"
+	panelAlign="start"
 >
 	{#snippet decor()}
 		<div class="flourish flourish--tl">
@@ -92,8 +93,10 @@
 		z-index: 1;
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-7);
+		gap: var(--space-5);
 		width: 100%;
+		/* Room under the cards when the stage grows for tall content. */
+		padding-bottom: var(--space-5);
 		--in-head: clamp(0, (var(--p) - var(--reveal-head-at)) / var(--reveal-span), 1);
 		--in-body: clamp(0, (var(--p) - var(--reveal-body-at)) / var(--reveal-span), 1);
 	}

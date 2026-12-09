@@ -82,7 +82,6 @@
 			{shape}
 			{stroke}
 			width="100%"
-			matchStroke
 			duration={1.15}
 		/>
 	{/if}

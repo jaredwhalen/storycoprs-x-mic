@@ -154,11 +154,12 @@
 	import type { Attachment } from 'svelte/attachments';
 	import type { ClassValue } from 'svelte/elements';
 
-	/** Classic full-bleed divider viewBox width + stroke — reference for matched weight. */
+	/**
+	 * Shared visual weight: scale stroke by each shape’s viewBox width so every
+	 * squiggle looks the same thickness when drawn at the same CSS size.
+	 */
 	const STROKE_REF_WIDTH = 1084;
-	const STROKE_REF = 4;
-	/** Slightly heavier than flourish artwork when `matchStroke` (section dividers). */
-	const STROKE_MATCH_REF = 5.5;
+	const STROKE_REF = 7;
 
 	let {
 		shape,
@@ -174,11 +175,6 @@
 		rotate = 0,
 		stretch = false,
 		stroke = '#f5f0e8',
-		/**
-		 * Scale stroke by viewBox width so shapes rendered at the same CSS size
-		 * share one visual weight (dividers). Leave off for hero/flourish artwork.
-		 */
-		matchStroke = false,
 		class: className
 	}: {
 		shape: SquiggleShape;
@@ -207,15 +203,12 @@
 		stretch?: boolean;
 		/** Stroke color (defaults to cream for hero / dark panels). */
 		stroke?: string;
-		matchStroke?: boolean;
 		class?: ClassValue;
 	} = $props();
 
 	const spec = $derived(SHAPES[shape]);
 	const span = $derived(Math.max(0.001, to - from));
-	const strokeWidth = $derived(
-		matchStroke ? (STROKE_MATCH_REF * spec.width) / STROKE_REF_WIDTH : STROKE_REF
-	);
+	const strokeWidth = $derived((STROKE_REF * spec.width) / STROKE_REF_WIDTH);
 
 	let length = $state(0);
 	let reduced = $state(false);
@@ -270,6 +263,12 @@
 		max-width: 100%;
 		height: auto;
 		overflow: visible;
+	}
+
+	@media (min-width: 721px) {
+		.squiggle {
+			opacity: 0.5;
+		}
 	}
 
 	/* Hidden until measured so the full stroke never flashes before the draw-in. */

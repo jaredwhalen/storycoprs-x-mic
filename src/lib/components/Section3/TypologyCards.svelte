@@ -212,9 +212,10 @@
 <style>
 	.cards {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+		/* Six equal tracks — avoid auto-fit wrapping the last card on desktop. */
+		grid-template-columns: repeat(6, minmax(0, 1fr));
 		align-items: start;
-		gap: var(--space-4);
+		gap: var(--space-3);
 		width: 100%;
 		margin: 0;
 		padding: 0;

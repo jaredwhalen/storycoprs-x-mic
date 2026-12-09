@@ -1,5 +1,8 @@
 /** Shared geometry helpers for corner source / quote vs main stage content. */
 
+/** Chart column wrappers used across scrolly sections. */
+const CHART_SELECTOR = '[class*="__chart"], .chart, .chart-slide';
+
 export function rectsOverlap(
 	a: DOMRectReadOnly,
 	b: DOMRectReadOnly,
@@ -18,6 +21,27 @@ export function rectsOverlap(
 	if (aR <= aL || aB <= aT || bR <= bL || bB <= bT) return false;
 
 	return !(aR <= bL || aL >= bR || aB <= bT || aT >= bB);
+}
+
+/** Union of an element’s box and overflowing descendants (quote marks, etc.). */
+export function visualRect(el: HTMLElement): DOMRect {
+	const base = el.getBoundingClientRect();
+	let left = base.left;
+	let right = base.right;
+	let top = base.top;
+	let bottom = base.bottom;
+
+	for (const node of el.querySelectorAll('*')) {
+		if (!(node instanceof Element)) continue;
+		const r = node.getBoundingClientRect();
+		if (r.width < 1 || r.height < 1) continue;
+		left = Math.min(left, r.left);
+		right = Math.max(right, r.right);
+		top = Math.min(top, r.top);
+		bottom = Math.max(bottom, r.bottom);
+	}
+
+	return new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
 }
 
 function isSkippable(el: HTMLElement): boolean {
@@ -41,6 +65,8 @@ function contentRects(inner: HTMLElement): DOMRect[] {
 		for (const child of el.children) {
 			if (!(child instanceof HTMLElement)) continue;
 			if (isSkippable(child)) continue;
+			// Charts are handled separately with a stricter rule.
+			if (child.matches(CHART_SELECTOR)) continue;
 
 			const r = child.getBoundingClientRect();
 			if (r.width < 12 || r.height < 12) continue;
@@ -48,7 +74,10 @@ function contentRects(inner: HTMLElement): DOMRect[] {
 			// Wide layout wrappers (comfort/positive/ctr columns) — descend once.
 			const mostlyFullWidth = r.width > innerW * 0.82;
 			const looksLikeWrapper =
-				depth < 2 && mostlyFullWidth && child.children.length > 0 && !child.matches('p, h1, h2, h3, blockquote, figure, table, ul, ol');
+				depth < 2 &&
+				mostlyFullWidth &&
+				child.children.length > 0 &&
+				!child.matches('p, h1, h2, h3, blockquote, figure, table, ul, ol');
 
 			if (looksLikeWrapper) {
 				walk(child, depth + 1);
@@ -63,9 +92,20 @@ function contentRects(inner: HTMLElement): DOMRect[] {
 	return rects;
 }
 
+function chartRects(stage: HTMLElement): DOMRect[] {
+	const rects: DOMRect[] = [];
+	for (const el of stage.querySelectorAll<HTMLElement>(CHART_SELECTOR)) {
+		if (isSkippable(el)) continue;
+		const r = el.getBoundingClientRect();
+		if (r.width < 12 || r.height < 12) continue;
+		rects.push(r);
+	}
+	return rects;
+}
+
 /**
- * True when `el` intersects real stage content (body/chart blocks), not just
- * empty corner space inside the shell column.
+ * True when `el` intersects real stage content — especially `__chart` wrappers.
+ * Uses the visual footprint (including overflowing quote marks).
  */
 export function overlapsMainContent(
 	el: HTMLElement | null | undefined,
@@ -79,15 +119,19 @@ export function overlapsMainContent(
 		stage?.querySelector<HTMLElement>('.shell__inner') ??
 		host?.querySelector?.('.shell__inner') ??
 		null;
-	if (!inner) return false;
+	if (!stage || !inner) return false;
 
-	const a = el.getBoundingClientRect();
+	const a = visualRect(el);
 	if (a.width < 1 || a.height < 1) return false;
 
-	// Inset the footprint so a grazing touch on padding doesn’t collapse the corner.
-	const inset = 12;
+	// Charts: any real intersection collapses the corner (marks often clip the column).
+	for (const b of chartRects(stage)) {
+		if (rectsOverlap(a, b, 0)) return true;
+	}
+
+	// Other body/dek copy: mild inset so empty corner gutters don’t trip.
 	for (const b of contentRects(inner)) {
-		if (rectsOverlap(a, b, inset)) return true;
+		if (rectsOverlap(a, b, 8)) return true;
 	}
 	return false;
 }

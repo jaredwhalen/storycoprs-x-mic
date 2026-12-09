@@ -10,6 +10,7 @@
 		type ExperimentCardId
 	} from '#lib/experimentMedia.ts';
 	import { EXPERIMENT_FRAMES, morphExperimentFrame } from '#lib/experimentFrames.ts';
+	import { experimentBridge } from '#lib/experimentBridge.svelte.ts';
 	import { assetUrl } from '#lib/paths.ts';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 
@@ -287,6 +288,7 @@
 	// Apply CSS vars before paint so source hard-cut and clones share a frame.
 	$effect.pre(() => {
 		const f = frame;
+		experimentBridge.p = f.p;
 		const root = document.documentElement;
 		root.style.setProperty('--experiment-bridge-p', String(f.p));
 		root.style.setProperty('--experiment-card-o', String(f.sourceO));
@@ -296,6 +298,7 @@
 
 	$effect(() => {
 		return () => {
+			experimentBridge.p = 0;
 			const root = document.documentElement;
 			for (const key of [
 				'--experiment-bridge-p',

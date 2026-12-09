@@ -5,6 +5,20 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { innerHeight, scrollY } from 'svelte/reactivity/window';
 
+	/** Resolve layout height strings like `180svh` / `200vh` / `1200px` to px. */
+	function heightToPx(value: string, vh: number): number {
+		const raw = value.trim();
+		const svh = raw.match(/^([\d.]+)svh$/i);
+		if (svh) return (Number(svh[1]) / 100) * vh;
+		const dvh = raw.match(/^([\d.]+)dvh$/i);
+		if (dvh) return (Number(dvh[1]) / 100) * vh;
+		const hvh = raw.match(/^([\d.]+)vh$/i);
+		if (hvh) return (Number(hvh[1]) / 100) * vh;
+		const px = raw.match(/^([\d.]+)px$/i);
+		if (px) return Number(px[1]);
+		return vh * 1.5;
+	}
+
 	let {
 		height = '150svh',
 		id,
@@ -59,10 +73,36 @@
 	} = $props();
 
 	let stageEl: HTMLElement | undefined = $state();
+	let panelEl: HTMLElement | undefined = $state();
+	/** Natural panel content height (px). */
+	let contentH = $state(0);
 
 	const isNarrow = new MediaQuery('(max-width: 720px)');
 	const narrowUnpin = $derived(isNarrow.current && narrowMode === 'unpin' && reveal !== 'immediate');
 	const narrowPin = $derived(isNarrow.current && narrowMode === 'pin' && reveal !== 'immediate');
+
+	/**
+	 * Desktop sticky slides whose content taller than one viewport: grow the
+	 * scroll track and unclip the pin so readers can scroll through before the
+	 * next bridge / stage handoff.
+	 */
+	const tall = $derived.by(() => {
+		if (reveal === 'immediate' || narrowUnpin || narrowPin) return false;
+		const vh = innerHeight.current ?? 0;
+		if (vh <= 0 || contentH <= 0) return false;
+		return contentH > vh + 12;
+	});
+
+	const resolvedHeight = $derived.by(() => {
+		const vh = innerHeight.current ?? 0;
+		if (!tall || vh <= 0) return height;
+
+		const layoutPx = heightToPx(height, vh);
+		// Keep the configured scrub tail after the content has been scrolled through.
+		const scrubTail = Math.max(layoutPx - vh, vh * 0.75);
+		const needed = contentH + scrubTail;
+		return `${Math.ceil(Math.max(layoutPx, needed))}px`;
+	});
 
 	const bindStage: Attachment = (el) => {
 		stageEl = el as HTMLElement;
@@ -70,6 +110,27 @@
 			stageEl = undefined;
 		};
 	};
+
+	$effect(() => {
+		const panel = panelEl;
+		if (!panel || reveal === 'immediate' || narrowUnpin) {
+			contentH = 0;
+			return;
+		}
+
+		const measure = () => {
+			contentH = Math.ceil(panel.scrollHeight);
+		};
+
+		measure();
+		const ro =
+			typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => measure()) : null;
+		ro?.observe(panel);
+
+		return () => {
+			ro?.disconnect();
+		};
+	});
 
 	const progress = $derived.by(() => {
 		if (reveal === 'immediate' || narrowUnpin) return 1;
@@ -109,11 +170,12 @@
 		reveal === 'immediate' && 'stage--immediate',
 		narrowUnpin && 'stage--narrow-unpin',
 		narrowPin && 'stage--narrow-pin',
+		tall && 'stage--tall',
 		!animatePanel && reveal === 'scroll' && 'stage--panel-static',
-		panelAlign === 'start' && 'stage--align-start',
+		(panelAlign === 'start' || tall) && 'stage--align-start',
 		className
 	]}
-	style:--stage-h={height}
+	style:--stage-h={resolvedHeight}
 	style:--p={progress}
 	data-progress={progress.toFixed(3)}
 	data-source={source || undefined}
@@ -126,7 +188,7 @@
 				{@render backdrop()}
 			</div>
 		{/if}
-		<div class="stage__panel">
+		<div class="stage__panel" bind:this={panelEl}>
 			{@render children()}
 		</div>
 	</div>
@@ -171,6 +233,28 @@
 		opacity: var(--reveal);
 		transform: translate3d(0, calc((1 - var(--reveal)) * 1.75rem), 0);
 		will-change: opacity, transform;
+	}
+
+	/*
+	 * Content taller than one viewport: unclip the pin and size the track to the
+	 * content + scrub tail so readers can scroll through before the next handoff.
+	 */
+	.stage--tall .stage__pin {
+		height: auto;
+		min-height: 100svh;
+		overflow: visible;
+	}
+
+	.stage--tall .stage__panel {
+		height: auto;
+		min-height: 100svh;
+	}
+
+	.stage--tall .stage__backdrop {
+		/* Follow the tall pin instead of a 100svh clip. */
+		inset: 0;
+		height: 100%;
+		overflow: visible;
 	}
 
 	/*

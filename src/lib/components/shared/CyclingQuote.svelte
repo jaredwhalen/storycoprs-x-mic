@@ -161,7 +161,12 @@
 					})
 				: null;
 		if (footprintEl) ro?.observe(footprintEl);
-		if (host) ro?.observe(host);
+		if (host) {
+			ro?.observe(host);
+			for (const chart of host.querySelectorAll<HTMLElement>('[class*="__chart"], .chart')) {
+				ro?.observe(chart);
+			}
+		}
 
 		window.addEventListener('resize', check);
 

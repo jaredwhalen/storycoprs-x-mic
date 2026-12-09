@@ -121,12 +121,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 4.5rem;
+		min-height: 3.25rem;
 		margin: 0;
-		padding: var(--space-4) var(--space-5);
+		padding: var(--space-2) var(--space-3);
 		background: var(--header);
 		color: var(--color-white);
-		font-size: 1.125rem;
+		font-size: 1.0625rem;
 		font-weight: var(--fw-bold);
 		line-height: 1.2;
 		text-align: center;
@@ -139,10 +139,10 @@
 
 	.method__body {
 		margin: 0;
-		padding: var(--space-5);
-		font-size: 0.9375rem;
+		padding: var(--space-3);
+		font-size: 0.875rem;
 		font-weight: var(--fw-regular);
-		line-height: 1.55;
+		line-height: 1.45;
 		color: var(--color-charcoal);
 		text-align: left;
 		text-wrap: pretty;

@@ -32,14 +32,12 @@
 	progressMode="enter"
 >
 	{#snippet decor()}
-		<div class="flourish flourish--top" aria-hidden="true">
+		<div class="flourish flourish--tr" aria-hidden="true">
 			<DrawSquiggle
 				drive="progress"
-				shape="ctrDivider"
+				shape="ctrCorner"
 				stroke="var(--color-oxblood)"
-				width="min(110vw, 55.4rem)"
-				height="5.4rem"
-				stretch
+				width="clamp(12rem, 28vw, 21.5rem)"
 				from={revealSquiggleFrom}
 				to={revealSquiggleTo}
 			/>
@@ -67,20 +65,13 @@
 </SectionShell>
 
 <style>
-	.flourish--top {
+	.flourish--tr {
 		position: absolute;
-		/* Clear the fixed nav — content-aware top placement. */
-		top: calc(var(--nav-height) + clamp(1.25rem, 3vh, 2.25rem));
-		left: 0;
-		width: min(110vw, 55.4rem);
+		top: calc(var(--nav-height) + clamp(0.5rem, 1.5vh, 1.25rem));
+		right: clamp(0.75rem, 2.5vw, 2rem);
 		pointer-events: none;
 		z-index: 0;
 		overflow: visible;
-	}
-
-	.flourish--top :global(.squiggle) {
-		overflow: visible;
-		max-width: none;
 	}
 
 	.ctr {
@@ -119,9 +110,10 @@
 	}
 
 	@media (max-width: 720px) {
-		.flourish--top {
-			width: min(100vw, 40rem);
-			top: calc(var(--nav-height) + var(--space-3));
+		.flourish--tr {
+			top: calc(var(--nav-height) + var(--space-2));
+			right: var(--gutter);
+			width: clamp(9rem, 42vw, 14rem);
 		}
 
 		.ctr {
