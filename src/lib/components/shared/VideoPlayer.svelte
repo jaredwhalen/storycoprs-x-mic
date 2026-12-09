@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { Pause, Play, Share2, Square } from '@lucide/svelte';
-	import { assetUrl } from '#lib/paths.ts';
+	import { absoluteUrl, assetUrl } from '#lib/paths.ts';
 
 	let {
 		src,
 		poster,
 		caption,
 		title = 'Story video',
+		/** Path or absolute URL that opens this video (e.g. `/videos?v=walls`). */
+		shareUrl,
 		autoplay = false,
 		class: className = ''
 	}: {
@@ -14,13 +16,13 @@
 		poster?: string;
 		caption?: string;
 		title?: string;
+		shareUrl?: string;
 		autoplay?: boolean;
 		class?: string;
 	} = $props();
 
 	const resolvedSrc = $derived(assetUrl(src));
 	const resolvedPoster = $derived(poster ? assetUrl(poster) : undefined);
-	const logoSrc = assetUrl('/media/figma/nav/logo-storycorps.svg');
 
 	let videoEl = $state<HTMLVideoElement | null>(null);
 	let playing = $state(false);
@@ -82,14 +84,19 @@
 	}
 
 	async function share() {
-		const url = typeof window !== 'undefined' ? window.location.href : '';
-		const shareData = { title, url };
+		const url =
+			typeof window !== 'undefined'
+				? absoluteUrl(shareUrl?.trim() || window.location.href)
+				: (shareUrl?.trim() ?? '');
+		if (!url) return;
+
+		const shareData = { title, url, text: title };
 		if (typeof navigator !== 'undefined' && navigator.share) {
 			try {
 				await navigator.share(shareData);
 				return;
 			} catch {
-				/* user cancelled */
+				/* user cancelled or share failed — fall through to clipboard */
 			}
 		}
 		if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
@@ -144,17 +151,6 @@
 	></video>
 
 	<div class="player__chrome">
-		<header class="player__top">
-			<a class="player__logo" href="https://storycorps.org/" target="_blank" rel="noreferrer">
-				<img src={logoSrc} width="120" height="28" alt="StoryCorps" />
-			</a>
-			<nav class="player__links" aria-label="StoryCorps links">
-				<a href="https://storycorps.org/subscribe/" target="_blank" rel="noreferrer">Subscribe</a>
-				<span class="player__links-sep" aria-hidden="true">·</span>
-				<a href="https://storycorps.org/donate/" target="_blank" rel="noreferrer">Support</a>
-			</nav>
-		</header>
-
 		{#if caption}
 			<p class="player__caption">{caption}</p>
 		{/if}
@@ -241,62 +237,15 @@
 		pointer-events: none;
 		background: linear-gradient(
 			180deg,
-			rgba(0, 0, 0, 0.55) 0%,
-			transparent 22%,
+			transparent 0%,
 			transparent 62%,
 			rgba(0, 0, 0, 0.35) 78%,
 			rgba(0, 0, 0, 0.72) 100%
 		);
 	}
 
-	.player__top {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: var(--space-3);
-		padding: var(--space-4) var(--space-4) 0;
-		pointer-events: auto;
-	}
-
-	.player__logo {
-		display: block;
-		line-height: 0;
-		opacity: 0.95;
-	}
-
-	.player__logo img {
-		display: block;
-		width: clamp(5.5rem, 28vw, 7.5rem);
-		height: auto;
-	}
-
-	.player__links {
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-size: var(--fs-xs);
-		font-weight: var(--fw-semibold);
-		letter-spacing: 0.02em;
-		text-transform: uppercase;
-		opacity: 0.82;
-	}
-
-	.player__links a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.player__links a:hover {
-		text-decoration: underline;
-		text-underline-offset: 2px;
-	}
-
-	.player__links-sep {
-		opacity: 0.5;
-	}
-
 	.player__caption {
-		margin: 0 var(--space-5);
+		margin: auto var(--space-5) 0;
 		padding: var(--space-3) var(--space-4);
 		font-size: clamp(0.8125rem, 2.5vw, 0.9375rem);
 		line-height: var(--lh-snug);

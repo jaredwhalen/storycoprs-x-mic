@@ -8,6 +8,18 @@ export function appPath(route: '/' | '/videos'): string {
 	return (resolve as (id: typeof route, params?: Record<string, never>) => string)(route, {});
 }
 
+/** Deep link into `/videos?v=<id>` for share / open-from-URL. */
+export function videoSharePath(videoId: string): string {
+	return `${appPath('/videos')}?v=${encodeURIComponent(videoId)}`;
+}
+
+/** Absolute URL for Web Share / clipboard (client-only; falls back to the path). */
+export function absoluteUrl(pathOrUrl: string): string {
+	if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(pathOrUrl)) return pathOrUrl;
+	if (typeof window === 'undefined') return pathOrUrl;
+	return new URL(pathOrUrl, window.location.origin).href;
+}
+
 /**
  * Resolve a `static/` file (e.g. `/media/figma/decor/x.svg`) with the configured base path.
  * Accepts paths coming from ArchieML copy, so the argument is a plain string.

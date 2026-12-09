@@ -12,7 +12,7 @@
 		experimentCardObjectPosition,
 		type ExperimentCardId
 	} from '#lib/experimentMedia.ts';
-	import { assetUrl } from '#lib/paths.ts';
+	import { assetUrl, videoSharePath } from '#lib/paths.ts';
 
 	let {
 		cards = [],
@@ -27,6 +27,7 @@
 		src: string;
 		title: string;
 		caption?: string;
+		shareUrl?: string;
 	} | null>(null);
 
 	const FALLBACK_FRAMES = Object.values(EXPERIMENT_FRAMES);
@@ -59,10 +60,12 @@
 		const src = realText(card.video_src);
 		if (!src || !/^(\/|https?:)/.test(src)) return;
 		const caption = realText(card.video_caption);
+		const id = card.id?.trim();
 		activeVideo = {
 			src,
 			title: card.label ?? 'Story video',
-			caption: caption || undefined
+			caption: caption || undefined,
+			shareUrl: id && id !== 'control' ? videoSharePath(id) : undefined
 		};
 		videoOpen = true;
 	}
@@ -100,6 +103,7 @@
 		src={activeVideo.src}
 		title={activeVideo.title}
 		caption={activeVideo.caption}
+		shareUrl={activeVideo.shareUrl}
 	/>
 {/if}
 

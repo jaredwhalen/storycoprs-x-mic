@@ -55,7 +55,8 @@ function normalizeCopy(copy: SiteCopy): SiteCopy {
 			src: usableHref(video.src),
 			poster: usableHref(video.poster)
 		})),
-		nav: copy.nav ?? {}
+		nav: copy.nav ?? {},
+		videos_page: copy.videos_page ?? {}
 	};
 }
 

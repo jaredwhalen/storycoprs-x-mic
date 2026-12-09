@@ -3,7 +3,14 @@
 	import VideoModal from '#lib/components/shared/VideoModal.svelte';
 	import type { Market } from '#lib/content/types.ts';
 	import { realText } from '#lib/content/text.ts';
-	import { assetUrl } from '#lib/paths.ts';
+	import { assetUrl, videoSharePath } from '#lib/paths.ts';
+
+	/** Market id → curated `/videos` catalog id for share deep links. */
+	const MARKET_VIDEO_IDS: Record<string, string> = {
+		la: 'friendship-house',
+		fl: 'griffin',
+		ar: 'walls'
+	};
 
 	let {
 		markets = [],
@@ -20,6 +27,7 @@
 		src: string;
 		title: string;
 		caption?: string;
+		shareUrl?: string;
 	} | null>(null);
 
 	function silhouetteSrc(market: Market): string | undefined {
@@ -32,10 +40,12 @@
 		const src = realText(market.video_src);
 		if (!src || !/^(\/|https?:)/.test(src)) return;
 		const caption = realText(market.video_caption);
+		const catalogId = market.id ? MARKET_VIDEO_IDS[market.id] : undefined;
 		activeVideo = {
 			src,
 			title: market.label ?? 'Regional story',
-			caption: caption || undefined
+			caption: caption || undefined,
+			shareUrl: catalogId ? videoSharePath(catalogId) : undefined
 		};
 		videoOpen = true;
 	}
@@ -78,6 +88,7 @@
 			src={activeVideo.src}
 			title={activeVideo.title}
 			caption={activeVideo.caption}
+			shareUrl={activeVideo.shareUrl}
 		/>
 	{/if}
 {/if}

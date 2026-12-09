@@ -93,6 +93,11 @@ export type SiteCopy = {
 		download_label?: string;
 		download_href?: string;
 	};
+	videos_page?: {
+		headline?: string;
+		body_1?: string;
+		body_2?: string;
+	};
 	sections?: Section[];
 	videos?: VideoItem[];
 };

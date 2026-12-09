@@ -9,12 +9,80 @@ nav.watch_href: /videos
 nav.download_label: Download the report
 nav.download_href: #download-report
 
+videos_page.headline: Watch the stories
+videos_page.body_1: StoryCorps developed {count} videos to share stories of Americans helping one another and building relationships across differences through volunteering and community involvement. From delivering meals to supporting neighbors after a disaster, the stories capture everyday acts of service and the unexpected connections that can grow from them.
+videos_page.body_2: Together, StoryCorps and More in Common explored how these stories resonate with Americans and whether they help viewers imagine contributing in their own communities. Browse the collection below to meet the people behind the research, explore different storytelling approaches, and watch the stories that informed this report.
+
+# Curated videos page catalog — one cut per person/name. Swap `src` to change which cut shows.
+[.videos]
+id: aguilar
+title: Aguilar
+src: /media/videos/Aguilar_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/aguilar.jpg
+id: corron-noponen
+title: Corron & Noponen
+src: /media/videos/Corron&Noponen_Documentary_Clip_7.29.26.mp4
+poster: /media/videos/posters/corron-noponen.jpg
+id: drew
+title: Drew
+src: /media/videos/Drew_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/drew.jpg
+id: encinas
+title: Encinas
+src: /media/videos/Encinas_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/encinas.jpg
+id: friendship-house
+title: Friendship House
+src: /media/videos/Friendship House Montage_Documentary_Final_7.26.29.mp4
+poster: /media/videos/posters/friendship-house.jpg
+id: griffin
+title: Griffin
+src: /media/videos/Griffin_Documentary_Short_Final_7.29.2026.mp4
+poster: /media/videos/posters/griffin.jpg
+id: hunte-hagbloom
+title: Hunte & Hagbloom
+src: /media/videos/Hunte&Hagbloom_Short_Animation_Final_7.29.26.mp4
+poster: /media/videos/posters/hunte-hagbloom.jpg
+id: hunte
+title: Hunte
+src: /media/videos/Hunte_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/hunte.jpg
+id: jelks-drew
+title: Jelks & Drew
+src: /media/videos/Jelks&Drew_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/jelks-drew.jpg
+id: lay-drew
+title: Lay & Drew
+src: /media/videos/Lay&Drew_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/lay-drew.jpg
+id: lynn-lashay
+title: Lynn & Lashay
+src: /media/videos/Lynn & Lashay_Animation_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/lynn-lashay.jpg
+id: sabbath-robertson
+title: Sabbath & Robertson
+src: /media/videos/Sabbath & Robertson_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/sabbath-robertson.jpg
+id: sabbath-titlow
+title: Sabbath & Titlow
+src: /media/videos/Sabbath&TItlow_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/sabbath-titlow.jpg
+id: sharp
+title: Sharp
+src: /media/videos/Sharp_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/sharp.jpg
+id: walls
+title: Walls
+src: /media/videos/Walls_Documentary_Long_Final_7.29.26.mp4
+poster: /media/videos/posters/walls.jpg
+[]
+
 [.sections]
 id: 1
 slug: hero
 role: hero
 headline: Can seeing someone else make a difference help us imagine doing the same?
-body: StoryCorps developed 26 videos featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement.
+body: StoryCorps developed 37 videos featuring Americans sharing stories of service and relationships formed across differences through volunteering and community involvement.
 dek: Together, StoryCorps and More in Common explored which stories could help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.
 
 id: 2
@@ -419,16 +487,4 @@ dek: Explore the report and practical playbook for findings on audience response
 background: true
 cta_label: Download the report
 cta_href: #download-report
-[]
-
-[.videos]
-id: sample-1
-poster: [Placeholder: video poster]
-src: [Placeholder: video src URL]
-id: sample-2
-poster: [Placeholder: video poster]
-src: [Placeholder: video src URL]
-id: sample-3
-poster: [Placeholder: video poster]
-src: [Placeholder: video src URL]
 []

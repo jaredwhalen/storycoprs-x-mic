@@ -13,14 +13,17 @@
 		media: HeroMedia;
 	} = $props();
 
-	const HERO_MARKS: MarkSpec[] = [
-		{ phrase: '26 videos', tone: 'bold' },
+	/** Bold whatever count the copy states ("37 videos") so it tracks `copy.aml`. */
+	const videoCountPhrase = $derived(section.body?.match(/\b\d+\s+videos\b/i)?.[0] ?? '37 videos');
+
+	const HERO_MARKS: MarkSpec[] = $derived([
+		{ phrase: videoCountPhrase, tone: 'bold' },
 		{
 			phrase:
 				'help Americans see volunteering as an accessible and meaningful way to connect with people whose backgrounds and beliefs differ from their own.',
 			tone: 'bold'
 		}
-	];
+	]);
 
 	/** Match `.hero__fade` duration so copy/squiggles start after the veil clears. */
 	const VEIL_DUR = 1.3;

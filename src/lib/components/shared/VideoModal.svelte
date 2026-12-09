@@ -8,6 +8,7 @@
 		poster,
 		caption,
 		title = 'Story video',
+		shareUrl,
 		onclose
 	}: {
 		open?: boolean;
@@ -15,6 +16,7 @@
 		poster?: string;
 		caption?: string;
 		title?: string;
+		shareUrl?: string;
 		onclose?: () => void;
 	} = $props();
 
@@ -95,7 +97,7 @@
 
 			<div class="modal__player">
 				{#key src}
-					<VideoPlayer {src} {poster} {caption} {title} autoplay />
+					<VideoPlayer {src} {poster} {caption} {title} {shareUrl} autoplay />
 				{/key}
 			</div>
 		</div>
