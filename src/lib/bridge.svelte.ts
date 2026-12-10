@@ -1,6 +1,10 @@
 /** Shared Section 3→4 bridge progress (0→1). */
 export const typologyBridge = $state({
-	p: 0
+	p: 0,
+	/** Section 3→4 card scrub progress (0 until morph window opens). */
+	morph: 0,
+	/** True when bridge skips motion (cards stay interactive). */
+	reduced: false
 });
 
 /**

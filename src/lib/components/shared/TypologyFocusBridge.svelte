@@ -173,6 +173,8 @@
 	$effect(() => {
 		const f = frame;
 		typologyBridge.p = f.p;
+		typologyBridge.morph = f.morph;
+		typologyBridge.reduced = f.reduced;
 		const root = document.documentElement;
 		root.style.setProperty('--bridge-p', String(f.p));
 		root.style.setProperty('--bridge-fade', String(f.fade));
@@ -183,6 +185,8 @@
 
 		return () => {
 			typologyBridge.p = 0;
+			typologyBridge.morph = 0;
+			typologyBridge.reduced = false;
 			for (const key of [
 				'--bridge-p',
 				'--bridge-fade',

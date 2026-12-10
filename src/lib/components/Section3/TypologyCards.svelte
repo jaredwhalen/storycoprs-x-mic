@@ -20,9 +20,14 @@
 	/** Keeps the grid tall enough for one open summary so sticky centering doesn’t jump. */
 	let reservePx = $state<number | null>(null);
 
-	/** Collapse any open card before the Section 3→4 scrub begins. */
+	/** Lock interaction once morph visibly starts (not merely bridge p > 0). */
+	const morphLocksCards = $derived(
+		typologyBridge.morph > 0 && !typologyBridge.reduced
+	);
+
+	/** Collapse any open card when the Section 3→4 morph scrub begins. */
 	$effect(() => {
-		if (typologyBridge.p > 0 && selectedId !== null) {
+		if (morphLocksCards && selectedId !== null) {
 			selectedId = null;
 		}
 	});
@@ -158,7 +163,7 @@
 	}
 
 	function toggle(id: string) {
-		if (typologyBridge.p > 0) return;
+		if (morphLocksCards) return;
 		const opening = selectedId !== id;
 		if (!opening) {
 			selectedId = null;
@@ -188,7 +193,12 @@
 		<li class={['cards__item', open && 'cards__item--open', !isFocus && 'cards__item--fade']}>
 			<button
 				type="button"
-				class={['card', open && 'card--open', isFocus && 'card--focus']}
+				class={[
+					'card',
+					open && 'card--open',
+					isFocus && 'card--focus',
+					morphLocksCards && 'card--bridge-locked'
+				]}
 				style:--accent={typologyAccent(card.id)}
 				data-typology-id={id}
 				aria-expanded={open}
@@ -267,6 +277,15 @@
 
 	.card--open {
 		box-shadow: var(--shadow-card-active);
+	}
+
+	.card--bridge-locked {
+		cursor: default;
+	}
+
+	.card--bridge-locked:hover {
+		transform: none;
+		box-shadow: var(--shadow-card);
 	}
 
 	.card__icon {
